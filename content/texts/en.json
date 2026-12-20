@@ -1,0 +1,251 @@
+{
+  "home": {
+    "lead": "Mindorio is a free home for classic mind games: solitaire and card games, sudoku and number puzzles, word games, quizzes, riddles and a free IQ-style brain test. Everything runs in your browser, in your own language.",
+    "sections": [
+      {
+        "h2": "Why Mindorio",
+        "paragraphs": [
+          "We build the games people have enjoyed for generations and keep them calm, fast and easy to read. There is nothing to install and no account to create: open a game and play.",
+          "Your progress, settings and streak are saved on your own device. We do not ask for your email, and the brain test never asks for payment."
+        ]
+      },
+      {
+        "h2": "What you can play",
+        "paragraphs": [
+          "Pick a card game such as Klondike Solitaire, work through a sudoku, hunt for words, or test yourself with riddles of increasing difficulty. Every day there is a fresh challenge shared by all players, so you can compare how you did."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is Mindorio really free?",
+        "a": "Yes. All games and the brain test are free to play. The site is supported by advertising, and we keep ads out of the way of the game."
+      },
+      {
+        "q": "Do I need to create an account?",
+        "a": "No. Your streak and settings are stored on your device, so there is nothing to sign up for."
+      },
+      {
+        "q": "Which languages are available?",
+        "a": "English, Turkish, Italian, Polish and Brazilian Portuguese. Use the language switcher in the header to change language at any time."
+      }
+    ]
+  },
+  "hub-games": {
+    "lead": "Classic card games, puzzles and word games, free to play in your browser. Choose a game below and start playing straight away.",
+    "sections": [
+      {
+        "h2": "How our games work",
+        "paragraphs": [
+          "Each game has clear rules, unlimited undo where the rules allow it, and a daily challenge so everyone plays the same deal. Games are designed to be readable on phones and tablets as well as on large screens."
+        ]
+      }
+    ]
+  },
+  "hub-quiz": {
+    "lead": "Test your wits with quizzes and riddles, from gentle warm-ups to proper head-scratchers.",
+    "sections": [
+      {
+        "h2": "Quizzes and riddles",
+        "paragraphs": [
+          "Riddles come with answers and hints, and every day there is a new riddle of the day. Quizzes cover general knowledge, flags and logic. Play at your own pace; there is no timer pressure unless you want it."
+        ]
+      }
+    ]
+  },
+  "hub-brain": {
+    "lead": "A free IQ-style brain test with logic, number, word and memory questions. Your result appears instantly, with no email, no payment and no account.",
+    "sections": [
+      {
+        "h2": "About the brain test",
+        "paragraphs": [
+          "The Mindorio brain test is a fun way to exercise your reasoning. It is an entertainment test, not a clinical or certified IQ assessment, and results should be read as a playful indication only.",
+          "Answers are stored anonymously to improve the difficulty of questions. We never store your name or email."
+        ]
+      }
+    ]
+  },
+  "game-klondike": {
+    "lead": "Klondike is the classic solitaire most people picture first: build four foundations from Ace to King, one suit each, by moving cards between seven tableau columns.",
+    "sections": [
+      {
+        "h2": "How to play Klondike Solitaire",
+        "paragraphs": [
+          "Seven columns are dealt, with only the top card of each face up. Build columns downward in alternating colours, for example a red 6 on a black 7. Move any Ace to a foundation, then build each foundation upward in the same suit.",
+          "Turn cards from the stock to the waste pile, one at a time or three at a time. Only the top waste card can be played. Empty columns can be filled with a King."
+        ]
+      },
+      {
+        "h2": "Tips for winning more deals",
+        "paragraphs": [
+          "Uncover face-down cards first, keep columns balanced, and avoid moving cards to the foundations too early if you may need them to build columns."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between draw 1 and draw 3?",
+        "a": "Draw 1 turns one card at a time and is easier. Draw 3 turns three cards at once and only the top one is playable, which is harder."
+      },
+      {
+        "q": "Can every Klondike deal be won?",
+        "a": "No. Some deals have no winning line, which is part of the challenge."
+      }
+    ]
+  },
+  "quiz-riddles": {
+    "lead": "Solve riddles with answers across many levels, from easy to tricky. Read the riddle, think it over, then reveal the answer.",
+    "sections": [
+      {
+        "h2": "How riddles work",
+        "paragraphs": [
+          "Each level gives you one riddle. You can ask for a hint, and the answer is revealed when you are ready. A new riddle of the day is shared by every player."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are the riddles suitable for children?",
+        "a": "Most are family friendly, and harder levels are marked so you can choose your difficulty."
+      }
+    ]
+  },
+  "brain-quick": {
+    "lead": "The quick brain test takes about five minutes and mixes logic, number, pattern and word questions. Your result is free and instant.",
+    "sections": [
+      {
+        "h2": "What to expect",
+        "paragraphs": [
+          "You will answer a short series of questions that get progressively harder. There is no sign-up and no email, and we never ask for payment to see your result.",
+          "The test is for entertainment and self-reflection. It is not a medical or professional IQ assessment."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the brain test really free?",
+        "a": "Yes. You see the full result for free, with no email and no payment."
+      },
+      {
+        "q": "Is the result an official IQ score?",
+        "a": "No. It is an IQ-style estimate for fun, not a clinical measurement."
+      }
+    ]
+  },
+  "legal-privacy": {
+    "lead": "This policy explains what Mindorio stores and why. We aim to collect as little as possible.",
+    "sections": [
+      {
+        "h2": "What is stored on your device",
+        "paragraphs": [
+          "Mindorio saves settings such as large text, your streak and game progress in your browser’s local storage. This data stays on your device and is never sent to us."
+        ]
+      },
+      {
+        "h2": "Anonymous data",
+        "paragraphs": [
+          "When you take the brain test we store your answers together with a random session identifier, response time and language, to calibrate question difficulty. This data contains no name, email address or other personal information."
+        ]
+      },
+      {
+        "h2": "Advertising",
+        "paragraphs": [
+          "Mindorio is supported by advertising. When ads are enabled, advertising partners may use cookies to show and measure ads. Where required, we will ask for your consent first. See the cookie policy for details."
+        ]
+      },
+      {
+        "h2": "Your rights",
+        "paragraphs": [
+          "You can clear all data stored by Mindorio at any time by clearing site data in your browser. For any privacy question, use the contact page."
+        ]
+      }
+    ]
+  },
+  "legal-cookies": {
+    "lead": "This page explains how Mindorio uses cookies and similar technologies such as local storage.",
+    "sections": [
+      {
+        "h2": "Strictly necessary storage",
+        "paragraphs": [
+          "We use your browser’s local storage to remember preferences like large text, your streak and saved games. This is needed for the site to work as you expect."
+        ]
+      },
+      {
+        "h2": "Advertising and measurement",
+        "paragraphs": [
+          "Advertising is not enabled yet. When it is, partners may set cookies for ad delivery and measurement, and we will provide a way to accept or decline non-essential cookies."
+        ]
+      },
+      {
+        "h2": "Managing cookies",
+        "paragraphs": [
+          "You can block or delete cookies and site data in your browser settings. Blocking storage will not stop the games from working, but progress will not be remembered."
+        ]
+      }
+    ]
+  },
+  "legal-terms": {
+    "lead": "By using Mindorio you agree to these terms. They are written to be short and readable.",
+    "sections": [
+      {
+        "h2": "Using the site",
+        "paragraphs": [
+          "Mindorio is free for personal, non-commercial use. Please do not attempt to disrupt the site, scrape it at scale or misuse the brain test results."
+        ]
+      },
+      {
+        "h2": "No warranty",
+        "paragraphs": [
+          "Games, quizzes and tests are provided as is, for entertainment. The brain test is not a clinical or certified IQ assessment. We do our best to keep the site available and accurate but cannot guarantee it."
+        ]
+      },
+      {
+        "h2": "Intellectual property",
+        "paragraphs": [
+          "The Mindorio name, design and original content belong to Mindorio. Open-source components keep their own licenses, listed on the licenses page."
+        ]
+      }
+    ]
+  },
+  "legal-about": {
+    "lead": "Mindorio is a free, multilingual home for classic mind games, made for people who like to think.",
+    "sections": [
+      {
+        "h2": "Our idea",
+        "paragraphs": [
+          "We think classic games deserve a beautiful, calm and fast place to be played. Cards, puzzles, words, riddles and a friendly brain test, with no sign-up and no download.",
+          "Mindorio is available in English, Turkish, Italian, Polish and Brazilian Portuguese, and we plan to keep adding games and languages."
+        ]
+      }
+    ]
+  },
+  "legal-contact": {
+    "lead": "Questions, feedback or a bug to report? We would like to hear from you.",
+    "sections": [
+      {
+        "h2": "Get in touch",
+        "paragraphs": [
+          "Email us at hello@mindorio.com. Please tell us which page you were on and what device and browser you use if you are reporting a problem.",
+          "We read every message, though we may take a few days to reply."
+        ]
+      }
+    ]
+  },
+  "legal-licenses": {
+    "lead": "Mindorio is built on free and open-source software. Thank you to the people who make it.",
+    "sections": [
+      {
+        "h2": "Software",
+        "paragraphs": [
+          "Next.js, React, Tailwind CSS, next-intl, zustand and pure-rand are released under the MIT license."
+        ]
+      },
+      {
+        "h2": "Fonts",
+        "paragraphs": [
+          "Playfair Display and Inter are released under the SIL Open Font License 1.1 and are self-hosted by this site."
+        ]
+      }
+    ]
+  }
+}

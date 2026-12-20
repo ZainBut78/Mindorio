@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "status": "todo-translate",
+    "note": "Draft translation, needs review by a native speaker."
+  },
+  "common": {
+    "brand": "MINDORIO",
+    "skipToContent": "İçeriğe geç",
+    "mainNav": "Ana gezinme",
+    "menu": "Menü",
+    "nav": {
+      "games": "Oyunlar",
+      "quiz": "Bilmeceler ve Quiz",
+      "brain": "Zeka Testi"
+    },
+    "largeText": "Büyük yazı",
+    "largeTextShort": "A+",
+    "language": "Dil",
+    "breadcrumb": "Sayfa yolu",
+    "advertisement": "Reklam",
+    "play": "Oyna",
+    "todoTranslate": "TODO-translate: Bu sayfanın metni henüz çevrilmedi, bu yüzden aşağıda İngilizce metin gösteriliyor."
+  },
+  "footer": {
+    "tagline": "Ücretsiz klasik zeka oyunları, özenle hazırlandı.",
+    "explore": "Keşfet",
+    "legal": "Yasal",
+    "company": "Mindorio",
+    "copyright": "© {year} Mindorio. Oynaması ücretsiz, üyelik yok."
+  },
+  "home": {
+    "eyebrow": "Ücretsiz · Üyelik yok · İndirme yok",
+    "lead": "Solitaire, sudoku, kelime avı, bilmeceler ve ücretsiz zeka testi. Tarayıcında anında, kendi dilinde oyna.",
+    "ctaDaily": "Bugünün meydan okumasını oyna",
+    "ctaBrain": "Ücretsiz zeka testini çöz",
+    "catGamesTitle": "Kart oyunları, sudoku ve dahası",
+    "catGamesSub": "15 oyun · bilgisayara karşı oyna",
+    "catQuizTitle": "200 seviyelik bilmece",
+    "catQuizSub": "Genel kültür · bayraklar · mantık",
+    "catBrainTitle": "Ücretsiz IQ tarzı test",
+    "catBrainSub": "Ücretsiz sonuç · e-posta yok · ödeme yok",
+    "beta": "Beta",
+    "popular": "Popüler oyunlar",
+    "seeAll": "Tüm oyunları gör",
+    "klondike": "Klondike Solitaire",
+    "klondikeSub": "Klasik · 1 veya 3 kart çek",
+    "spider": "Örümcek Solitaire",
+    "spiderSub": "1, 2 veya 4 takım",
+    "killer": "Killer Sudoku",
+    "killerSub": "Kolaydan çok zora",
+    "wordsearch": "Kelime Avı",
+    "wordsearchSub": "Temalar · yazdır",
+    "todayTitle": "Bugünün meydan okumaları",
+    "todaySpider": "Örümcek · 2 takım",
+    "todayKiller": "Killer Sudoku · Zor",
+    "todayRiddle": "Günün bilmecesi",
+    "streakTitle": "Serin",
+    "streakDays": "{days, plural, one {# gün} other {# gün}}",
+    "streakNote": "Bu cihazda saklanır. Hesap gerekmez.",
+    "faq": "Sık sorulan sorular"
+  },
+  "page": {
+    "inSection": "Bu bölümde",
+    "open": "Aç",
+    "faq": "Sık sorulan sorular",
+    "gameArea": "Oyun alanı",
+    "comingSoon": "Bu oyun yakında geliyor. Oynanabilir oyun burada görünecek.",
+    "toolbarNew": "Yeni oyun",
+    "toolbarUndo": "Geri al",
+    "toolbarHint": "İpucu",
+    "time": "Süre",
+    "moves": "Hamle",
+    "riddleSoon": "Bilmeceler yakında geliyor. Günün bilmecesi burada görünecek.",
+    "brainSoon": "Zeka testi yakında geliyor. Buradan başlatabileceksin.",
+    "brainStart": "Testi başlat",
+    "brainNote": "Ücretsiz sonuç · e-posta yok · ödeme yok"
+  }
+}

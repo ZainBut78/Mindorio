@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "status": "todo-translate",
+    "note": "Draft translation, needs review by a native speaker."
+  },
+  "common": {
+    "brand": "MINDORIO",
+    "skipToContent": "Ir para o conteúdo",
+    "mainNav": "Navegação principal",
+    "menu": "Menu",
+    "nav": {
+      "games": "Jogos",
+      "quiz": "Charadas e Quiz",
+      "brain": "Teste de QI"
+    },
+    "largeText": "Texto grande",
+    "largeTextShort": "A+",
+    "language": "Idioma",
+    "breadcrumb": "Caminho da página",
+    "advertisement": "Publicidade",
+    "play": "Jogar",
+    "todoTranslate": "TODO-translate: o texto desta página ainda não foi traduzido, por isso o texto em inglês aparece abaixo."
+  },
+  "footer": {
+    "tagline": "Jogos mentais clássicos grátis, feitos com elegância.",
+    "explore": "Explorar",
+    "legal": "Legal",
+    "company": "Mindorio",
+    "copyright": "© {year} Mindorio. Grátis, sem cadastro."
+  },
+  "home": {
+    "eyebrow": "Grátis · Sem cadastro · Sem download",
+    "lead": "Paciência, sudoku, caça-palavras, charadas e um teste de QI grátis. Jogue na hora no navegador, no seu idioma.",
+    "ctaDaily": "Jogar o desafio de hoje",
+    "ctaBrain": "Fazer o teste de QI grátis",
+    "catGamesTitle": "Cartas, sudoku e mais",
+    "catGamesSub": "15 jogos · jogue contra o computador",
+    "catQuizTitle": "200 níveis de charadas",
+    "catQuizSub": "Conhecimentos gerais · bandeiras · lógica",
+    "catBrainTitle": "Teste grátis estilo QI",
+    "catBrainSub": "Resultado grátis · sem e-mail · sem pagamento",
+    "beta": "Beta",
+    "popular": "Jogos populares",
+    "seeAll": "Ver todos os jogos",
+    "klondike": "Paciência Klondike",
+    "klondikeSub": "Clássico · compre 1 ou 3",
+    "spider": "Paciência Spider",
+    "spiderSub": "1, 2 ou 4 naipes",
+    "killer": "Killer Sudoku",
+    "killerSub": "Do fácil ao diabólico",
+    "wordsearch": "Caça-palavras",
+    "wordsearchSub": "Temas · imprimir",
+    "todayTitle": "Desafios de hoje",
+    "todaySpider": "Spider · 2 naipes",
+    "todayKiller": "Killer Sudoku · Difícil",
+    "todayRiddle": "Charada do dia",
+    "streakTitle": "Sua sequência",
+    "streakDays": "{days, plural, one {# dia} other {# dias}}",
+    "streakNote": "Salva neste dispositivo. Sem conta.",
+    "faq": "Perguntas frequentes"
+  },
+  "page": {
+    "inSection": "Nesta seção",
+    "open": "Abrir",
+    "faq": "Perguntas frequentes",
+    "gameArea": "Área do jogo",
+    "comingSoon": "Este jogo chega em breve. O jogo jogável aparecerá aqui.",
+    "toolbarNew": "Novo jogo",
+    "toolbarUndo": "Desfazer",
+    "toolbarHint": "Dica",
+    "time": "Tempo",
+    "moves": "Jogadas",
+    "riddleSoon": "As charadas chegam em breve. A charada do dia aparecerá aqui.",
+    "brainSoon": "O teste chega em breve. Você poderá começar por aqui.",
+    "brainStart": "Começar o teste",
+    "brainNote": "Resultado grátis · sem e-mail · sem pagamento"
+  }
+}

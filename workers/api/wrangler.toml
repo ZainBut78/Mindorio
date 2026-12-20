@@ -1,0 +1,11 @@
+name = "mindorio-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Create the database once with:  wrangler d1 create mindorio
+# then paste the returned id below. Apply migrations with:  pnpm db:migrate:local  (or --remote).
+[[d1_databases]]
+binding = "DB"
+database_name = "mindorio"
+database_id = "00000000-0000-0000-0000-000000000000" # TODO: replace after `wrangler d1 create mindorio`
+migrations_dir = "migrations"

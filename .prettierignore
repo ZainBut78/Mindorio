@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+dist
+test-results
+playwright-report
+pnpm-lock.yaml
+*.sql
+apps/web/public/og-default.png
+lighthouse-reports/*.json

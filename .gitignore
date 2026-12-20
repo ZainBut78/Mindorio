@@ -1,0 +1,25 @@
+# dependencies & build output
+node_modules
+.next
+out
+dist
+.wrangler
+*.tsbuildinfo
+next-env.d.ts
+
+# test & audit output
+test-results
+playwright-report
+lighthouse-reports
+
+# environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea

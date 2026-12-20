@@ -1,0 +1,71 @@
+import type { Locale } from '@mindorio/core';
+import { DEFAULT_LOCALE, LOCALES } from '@mindorio/core';
+import routesJson from './routes.json';
+import type { LocaleRoute, RouteEntry } from './types';
+
+export const registry = routesJson as unknown as RouteEntry[];
+
+/** Absolute path of a page, always prefixed and with a trailing slash. */
+export function routePath(locale: Locale, slug: string): string {
+  return slug === '' ? `/${locale}/` : `/${locale}/${slug}/`;
+}
+
+export function pathOf(entry: RouteEntry, locale: Locale): string {
+  return routePath(locale, entry.locales[locale].slug);
+}
+
+export function getEntryById(id: string, entries: RouteEntry[] = registry): RouteEntry | undefined {
+  return entries.find((e) => e.id === id);
+}
+
+/** Resolve (locale, slug segments from the URL) to a registry entry. */
+export function findEntry(
+  locale: Locale,
+  slugParts: readonly string[] | undefined,
+  entries: RouteEntry[] = registry,
+): RouteEntry | undefined {
+  const slug = (slugParts ?? []).join('/');
+  return entries.find((e) => e.locales[locale].slug === slug);
+}
+
+export function childrenOf(parentId: string, entries: RouteEntry[] = registry): RouteEntry[] {
+  return entries.filter((e) => e.parent === parentId);
+}
+
+/** Home → … → entry. Includes the entry itself as the last item. */
+export function ancestry(entry: RouteEntry, entries: RouteEntry[] = registry): RouteEntry[] {
+  const chain: RouteEntry[] = [entry];
+  let cur: RouteEntry | undefined = entry;
+  const seen = new Set<string>([entry.id]);
+  while (cur?.parent) {
+    const parent: RouteEntry | undefined = getEntryById(cur.parent, entries);
+    if (!parent || seen.has(parent.id)) break;
+    seen.add(parent.id);
+    chain.unshift(parent);
+    cur = parent;
+  }
+  return chain;
+}
+
+export interface StaticParam {
+  locale: Locale;
+  slug: string[];
+}
+
+/** Drives generateStaticParams: one param set per (locale × registry entry). */
+export function allStaticParams(entries: RouteEntry[] = registry): StaticParam[] {
+  const out: StaticParam[] = [];
+  for (const locale of LOCALES) {
+    for (const entry of entries) {
+      const slug = entry.locales[locale].slug;
+      out.push({ locale, slug: slug === '' ? [] : slug.split('/') });
+    }
+  }
+  return out;
+}
+
+export function localeRoute(entry: RouteEntry, locale: Locale): LocaleRoute {
+  return entry.locales[locale];
+}
+
+export { DEFAULT_LOCALE };

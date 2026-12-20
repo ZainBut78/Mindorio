@@ -1,0 +1,27 @@
+{
+  "name": "@mindorio/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./routes.json": "./routes.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "todo": "tsx scripts/todo.ts"
+  },
+  "dependencies": {
+    "@mindorio/core": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "typescript": "~5.9.3",
+    "tsx": "^4.23.16",
+    "@types/node": "^24.0.0"
+  }
+}

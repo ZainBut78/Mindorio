@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "status": "todo-translate",
+    "note": "Draft translation, needs review by a native speaker."
+  },
+  "common": {
+    "brand": "MINDORIO",
+    "skipToContent": "Vai al contenuto",
+    "mainNav": "Navigazione principale",
+    "menu": "Menu",
+    "nav": {
+      "games": "Giochi",
+      "quiz": "Quiz e Indovinelli",
+      "brain": "Test QI"
+    },
+    "largeText": "Testo grande",
+    "largeTextShort": "A+",
+    "language": "Lingua",
+    "breadcrumb": "Percorso",
+    "advertisement": "Pubblicità",
+    "play": "Gioca",
+    "todoTranslate": "TODO-translate: il testo di questa pagina non è ancora tradotto, quindi sotto viene mostrato il testo inglese."
+  },
+  "footer": {
+    "tagline": "Giochi mentali classici gratuiti, fatti con eleganza.",
+    "explore": "Esplora",
+    "legal": "Note legali",
+    "company": "Mindorio",
+    "copyright": "© {year} Mindorio. Gratis, senza registrazione."
+  },
+  "home": {
+    "eyebrow": "Gratis · Senza registrazione · Senza download",
+    "lead": "Solitari, sudoku, cerca parole, indovinelli e un test del QI gratuito. Gioca subito nel browser, nella tua lingua.",
+    "ctaDaily": "Gioca la sfida di oggi",
+    "ctaBrain": "Fai il test del QI gratuito",
+    "catGamesTitle": "Carte, sudoku e altro",
+    "catGamesSub": "15 giochi · sfida il computer",
+    "catQuizTitle": "200 livelli di indovinelli",
+    "catQuizSub": "Cultura generale · bandiere · logica",
+    "catBrainTitle": "Test gratuito in stile QI",
+    "catBrainSub": "Risultato gratis · niente email · niente pagamento",
+    "beta": "Beta",
+    "popular": "Giochi popolari",
+    "seeAll": "Vedi tutti i giochi",
+    "klondike": "Solitario Klondike",
+    "klondikeSub": "Classico · pesca 1 o 3",
+    "spider": "Solitario Spider",
+    "spiderSub": "1, 2 o 4 semi",
+    "killer": "Killer Sudoku",
+    "killerSub": "Da facile a diabolico",
+    "wordsearch": "Cerca parole",
+    "wordsearchSub": "Temi · stampa",
+    "todayTitle": "Sfide di oggi",
+    "todaySpider": "Spider · 2 semi",
+    "todayKiller": "Killer Sudoku · Difficile",
+    "todayRiddle": "Indovinello del giorno",
+    "streakTitle": "La tua serie",
+    "streakDays": "{days, plural, one {# giorno} other {# giorni}}",
+    "streakNote": "Salvata su questo dispositivo. Nessun account.",
+    "faq": "Domande frequenti"
+  },
+  "page": {
+    "inSection": "In questa sezione",
+    "open": "Apri",
+    "faq": "Domande frequenti",
+    "gameArea": "Area di gioco",
+    "comingSoon": "Questo gioco arriverà presto. Il gioco giocabile apparirà qui.",
+    "toolbarNew": "Nuova partita",
+    "toolbarUndo": "Annulla",
+    "toolbarHint": "Suggerimento",
+    "time": "Tempo",
+    "moves": "Mosse",
+    "riddleSoon": "Gli indovinelli arriveranno presto. L’indovinello del giorno apparirà qui.",
+    "brainSoon": "Il test arriverà presto. Potrai iniziarlo da qui.",
+    "brainStart": "Inizia il test",
+    "brainNote": "Risultato gratis · niente email · niente pagamento"
+  }
+}

@@ -1,0 +1,625 @@
+[
+  {
+    "id": "home",
+    "type": "home",
+    "locales": {
+      "en": {
+        "slug": "",
+        "title": "Mindorio – Free Classic Mind Games, Solitaire & Brain Test",
+        "description": "Play free classic mind games online: solitaire, sudoku, word search, riddles and a free brain test. No sign-up, no download, in your own language.",
+        "h1": "Classic mind games, beautifully made."
+      },
+      "tr": {
+        "slug": "",
+        "title": "Mindorio – Ücretsiz Klasik Zeka Oyunları, Solitaire ve Zeka Testi",
+        "description": "Solitaire, sudoku, kelime avı, bilmeceler ve ücretsiz zeka testi gibi klasik zeka oyunlarını online oyna. Üyelik yok, indirme yok, kendi dilinde.",
+        "h1": "Klasik zeka oyunları, özenle hazırlandı.",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "",
+        "title": "Mindorio – Giochi Mentali Classici Gratis, Solitari e Test QI",
+        "description": "Gioca online gratis a solitari, sudoku, cerca parole, indovinelli e a un test del QI gratuito. Senza registrazione, senza download, nella tua lingua.",
+        "h1": "Giochi mentali classici, fatti con eleganza.",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "",
+        "title": "Mindorio – Darmowe Klasyczne Gry Logiczne, Pasjans i Test IQ",
+        "description": "Graj online za darmo w pasjansa, sudoku, wykreślanki, zagadki i zrób darmowy test IQ. Bez rejestracji, bez pobierania, w Twoim języku.",
+        "h1": "Klasyczne gry logiczne w eleganckim wydaniu.",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "",
+        "title": "Mindorio – Jogos Mentais Clássicos Grátis, Paciência e Teste de QI",
+        "description": "Jogue online de graça paciência, sudoku, caça-palavras, charadas e faça um teste de QI grátis. Sem cadastro, sem download, no seu idioma.",
+        "h1": "Jogos mentais clássicos, feitos com elegância.",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/",
+      "tr": "/tr/",
+      "it": "/it/",
+      "pl": "/pl/",
+      "pt-br": "/pt-br/"
+    }
+  },
+  {
+    "id": "hub-games",
+    "type": "hub",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "games",
+        "title": "Free Classic Games Online – Solitaire, Sudoku & More | Mindorio",
+        "description": "Browse every free classic game on Mindorio: solitaire and card games, sudoku and number puzzles, word games and more. Play instantly in your browser.",
+        "h1": "Classic games"
+      },
+      "tr": {
+        "slug": "oyunlar",
+        "title": "Ücretsiz Klasik Oyunlar – Solitaire, Sudoku ve Daha Fazlası | Mindorio",
+        "description": "Mindorio’daki tüm ücretsiz klasik oyunlara göz at: solitaire ve kart oyunları, sudoku, sayı bulmacaları, kelime oyunları. Tarayıcında anında oyna.",
+        "h1": "Klasik oyunlar",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi",
+        "title": "Giochi Classici Gratis Online – Solitari, Sudoku e Altro | Mindorio",
+        "description": "Sfoglia tutti i giochi classici gratuiti di Mindorio: solitari e giochi di carte, sudoku, rompicapi numerici, giochi di parole. Gioca subito dal browser.",
+        "h1": "Giochi classici",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry",
+        "title": "Darmowe Klasyczne Gry Online – Pasjans, Sudoku i Więcej | Mindorio",
+        "description": "Przeglądaj wszystkie darmowe klasyczne gry w Mindorio: pasjanse i gry karciane, sudoku, łamigłówki liczbowe i gry słowne. Graj od razu w przeglądarce.",
+        "h1": "Klasyczne gry",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos",
+        "title": "Jogos Clássicos Grátis Online – Paciência, Sudoku e Mais | Mindorio",
+        "description": "Veja todos os jogos clássicos grátis do Mindorio: paciência e jogos de cartas, sudoku, quebra-cabeças numéricos e jogos de palavras. Jogue direto no navegador.",
+        "h1": "Jogos clássicos",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/",
+      "tr": "/tr/oyunlar/",
+      "it": "/it/giochi/",
+      "pl": "/pl/gry/",
+      "pt-br": "/pt-br/jogos/"
+    }
+  },
+  {
+    "id": "hub-quiz",
+    "type": "hub",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "quiz",
+        "title": "Quiz & Riddles Online – Free Brain Teasers to Solve | Mindorio",
+        "description": "Test your wits with free quizzes and riddles: general knowledge, flags, logic puzzles and a riddle of the day. Play online, no sign-up needed.",
+        "h1": "Quiz & riddles"
+      },
+      "tr": {
+        "slug": "bilmeceler",
+        "title": "Bilmeceler ve Quiz – Çözmesi Ücretsiz Zeka Soruları | Mindorio",
+        "description": "Ücretsiz quiz ve bilmecelerle zekânı sına: genel kültür, bayraklar, mantık bulmacaları ve günün bilmecesi. Online oyna, üyelik gerekmez.",
+        "h1": "Bilmeceler ve quiz",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "indovinelli",
+        "title": "Quiz e Indovinelli Online – Rompicapi Gratis da Risolvere | Mindorio",
+        "description": "Metti alla prova il tuo ingegno con quiz e indovinelli gratuiti: cultura generale, bandiere, enigmi logici e l’indovinello del giorno. Nessuna registrazione.",
+        "h1": "Quiz e indovinelli",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "zagadki",
+        "title": "Zagadki i Quizy Online – Darmowe Łamigłówki do Rozwiązania | Mindorio",
+        "description": "Sprawdź swój spryt w darmowych quizach i zagadkach: wiedza ogólna, flagi, zagadki logiczne i zagadka dnia. Graj online, bez rejestracji.",
+        "h1": "Zagadki i quizy",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "charadas",
+        "title": "Charadas e Quiz Online – Desafios Mentais Grátis | Mindorio",
+        "description": "Teste sua esperteza com quizzes e charadas grátis: conhecimentos gerais, bandeiras, enigmas de lógica e a charada do dia. Jogue online, sem cadastro.",
+        "h1": "Charadas e quiz",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/quiz/",
+      "tr": "/tr/bilmeceler/",
+      "it": "/it/indovinelli/",
+      "pl": "/pl/zagadki/",
+      "pt-br": "/pt-br/charadas/"
+    }
+  },
+  {
+    "id": "hub-brain",
+    "type": "hub",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "brain-test",
+        "title": "Free Brain Test – IQ-Style Test, No Email, No Payment | Mindorio",
+        "description": "Take a free IQ-style brain test with logic, number, word and memory questions. Get your result instantly: no email, no payment, no account.",
+        "h1": "Free brain test"
+      },
+      "tr": {
+        "slug": "zeka-testi",
+        "title": "Ücretsiz Zeka Testi – IQ Tarzı Test, E-posta ve Ödeme Yok | Mindorio",
+        "description": "Mantık, sayı, kelime ve hafıza sorularından oluşan ücretsiz IQ tarzı zeka testini çöz. Sonucu anında gör: e-posta yok, ödeme yok, hesap yok.",
+        "h1": "Ücretsiz zeka testi",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "test-qi",
+        "title": "Test QI Gratuito – Stile QI, Senza Email né Pagamento | Mindorio",
+        "description": "Fai un test del QI gratuito con domande di logica, numeri, parole e memoria. Risultato immediato: nessuna email, nessun pagamento, nessun account.",
+        "h1": "Test del QI gratuito",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "test-iq",
+        "title": "Darmowy Test IQ – Test w Stylu IQ, Bez E-maila i Płatności | Mindorio",
+        "description": "Zrób darmowy test w stylu IQ z pytaniami logicznymi, liczbowymi, słownymi i na pamięć. Wynik od razu: bez e-maila, bez płatności, bez konta.",
+        "h1": "Darmowy test IQ",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "teste-de-qi",
+        "title": "Teste de QI Grátis – Estilo QI, Sem E-mail e Sem Pagamento | Mindorio",
+        "description": "Faça um teste de QI grátis com perguntas de lógica, números, palavras e memória. Resultado na hora: sem e-mail, sem pagamento, sem conta.",
+        "h1": "Teste de QI grátis",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/brain-test/",
+      "tr": "/tr/zeka-testi/",
+      "it": "/it/test-qi/",
+      "pl": "/pl/test-iq/",
+      "pt-br": "/pt-br/teste-de-qi/"
+    }
+  },
+  {
+    "id": "game-klondike",
+    "type": "game",
+    "parent": "hub-games",
+    "locales": {
+      "en": {
+        "slug": "games/klondike-solitaire",
+        "title": "Klondike Solitaire – Play Free Online, Draw 1 or 3 | Mindorio",
+        "description": "Play classic Klondike Solitaire free online. Choose draw 1 or draw 3, use unlimited undo and take on the daily challenge. No download or sign-up.",
+        "h1": "Klondike Solitaire"
+      },
+      "tr": {
+        "slug": "oyunlar/klondike-solitaire",
+        "title": "Klondike Solitaire – Ücretsiz Online Oyna, 1 veya 3 Kart | Mindorio",
+        "description": "Klasik Klondike Solitaire’i ücretsiz online oyna. 1 veya 3 kart çekmeyi seç, sınırsız geri al ve günlük meydan okumaya katıl. İndirme yok, üyelik yok.",
+        "h1": "Klondike Solitaire",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/solitario-klondike",
+        "title": "Solitario Klondike – Gioca Gratis Online, Pesca 1 o 3 | Mindorio",
+        "description": "Gioca gratis al classico Solitario Klondike online. Scegli pesca 1 o pesca 3, usa l’annulla illimitato e affronta la sfida del giorno. Senza download.",
+        "h1": "Solitario Klondike",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/pasjans-klondike",
+        "title": "Pasjans Klondike – Graj Online za Darmo, 1 lub 3 Karty | Mindorio",
+        "description": "Zagraj online za darmo w klasycznego pasjansa Klondike. Wybierz dobieranie 1 lub 3 kart, cofaj ruchy bez limitu i podejmij wyzwanie dnia.",
+        "h1": "Pasjans Klondike",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/paciencia-klondike",
+        "title": "Paciência Klondike – Jogue Grátis Online, 1 ou 3 Cartas | Mindorio",
+        "description": "Jogue grátis a clássica Paciência Klondike online. Escolha comprar 1 ou 3 cartas, desfaça jogadas sem limite e encare o desafio diário. Sem download.",
+        "h1": "Paciência Klondike",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/klondike-solitaire/",
+      "tr": "/tr/oyunlar/klondike-solitaire/",
+      "it": "/it/giochi/solitario-klondike/",
+      "pl": "/pl/gry/pasjans-klondike/",
+      "pt-br": "/pt-br/jogos/paciencia-klondike/"
+    }
+  },
+  {
+    "id": "quiz-riddles",
+    "type": "quiz",
+    "parent": "hub-quiz",
+    "locales": {
+      "en": {
+        "slug": "quiz/riddles",
+        "title": "Riddles with Answers – Play Free Online Riddle Game | Mindorio",
+        "description": "Solve free riddles with answers across 200 levels, from easy to tricky. Includes a riddle of the day. Play online, no sign-up or download needed.",
+        "h1": "Riddles with answers"
+      },
+      "tr": {
+        "slug": "bilmeceler/bilmece-oyunu",
+        "title": "Cevaplı Bilmeceler – Ücretsiz Online Bilmece Oyunu | Mindorio",
+        "description": "200 seviyede kolaydan zora cevaplı ücretsiz bilmeceleri çöz. Günün bilmecesi de var. Online oyna, üyelik veya indirme gerekmez.",
+        "h1": "Cevaplı bilmeceler",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "indovinelli/indovinelli-con-risposta",
+        "title": "Indovinelli con Risposta – Gioco di Indovinelli Gratis | Mindorio",
+        "description": "Risolvi indovinelli gratuiti con risposta in 200 livelli, dai più facili ai più insidiosi. C’è anche l’indovinello del giorno. Gioca online, senza registrazione.",
+        "h1": "Indovinelli con risposta",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "zagadki/zagadki-logiczne",
+        "title": "Zagadki z Odpowiedziami – Darmowa Gra w Zagadki Online | Mindorio",
+        "description": "Rozwiązuj darmowe zagadki z odpowiedziami na 200 poziomach, od łatwych po podchwytliwe. Jest też zagadka dnia. Graj online, bez rejestracji.",
+        "h1": "Zagadki z odpowiedziami",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "charadas/charadas-com-respostas",
+        "title": "Charadas com Respostas – Jogo de Charadas Grátis Online | Mindorio",
+        "description": "Resolva charadas grátis com respostas em 200 níveis, das fáceis às mais traiçoeiras. Tem também a charada do dia. Jogue online, sem cadastro.",
+        "h1": "Charadas com respostas",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/quiz/riddles/",
+      "tr": "/tr/bilmeceler/bilmece-oyunu/",
+      "it": "/it/indovinelli/indovinelli-con-risposta/",
+      "pl": "/pl/zagadki/zagadki-logiczne/",
+      "pt-br": "/pt-br/charadas/charadas-com-respostas/"
+    }
+  },
+  {
+    "id": "brain-quick",
+    "type": "brain",
+    "parent": "hub-brain",
+    "locales": {
+      "en": {
+        "slug": "brain-test/quick-brain-test",
+        "title": "Quick Brain Test – Free 5-Minute IQ-Style Test | Mindorio",
+        "description": "Take the quick brain test: about 5 minutes of logic, number and pattern questions with an instant, free result. No email, no payment, no account.",
+        "h1": "Quick brain test"
+      },
+      "tr": {
+        "slug": "zeka-testi/hizli-zeka-testi",
+        "title": "Hızlı Zeka Testi – Ücretsiz 5 Dakikalık IQ Tarzı Test | Mindorio",
+        "description": "Hızlı zeka testini çöz: yaklaşık 5 dakikalık mantık, sayı ve örüntü soruları ve anında, ücretsiz sonuç. E-posta yok, ödeme yok, hesap yok.",
+        "h1": "Hızlı zeka testi",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "test-qi/test-qi-rapido",
+        "title": "Test QI Rapido – Test Gratuito in Stile QI da 5 Minuti | Mindorio",
+        "description": "Fai il test del QI rapido: circa 5 minuti di domande di logica, numeri e schemi con risultato immediato e gratuito. Nessuna email, nessun pagamento.",
+        "h1": "Test del QI rapido",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "test-iq/szybki-test-iq",
+        "title": "Szybki Test IQ – Darmowy Test w Stylu IQ na 5 Minut | Mindorio",
+        "description": "Zrób szybki test IQ: około 5 minut pytań logicznych, liczbowych i na wzory, z natychmiastowym darmowym wynikiem. Bez e-maila i płatności.",
+        "h1": "Szybki test IQ",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "teste-de-qi/teste-de-qi-rapido",
+        "title": "Teste de QI Rápido – Teste Grátis Estilo QI de 5 Minutos | Mindorio",
+        "description": "Faça o teste de QI rápido: cerca de 5 minutos de perguntas de lógica, números e padrões, com resultado imediato e grátis. Sem e-mail e sem pagamento.",
+        "h1": "Teste de QI rápido",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/brain-test/quick-brain-test/",
+      "tr": "/tr/zeka-testi/hizli-zeka-testi/",
+      "it": "/it/test-qi/test-qi-rapido/",
+      "pl": "/pl/test-iq/szybki-test-iq/",
+      "pt-br": "/pt-br/teste-de-qi/teste-de-qi-rapido/"
+    }
+  },
+  {
+    "id": "legal-privacy",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "privacy-policy",
+        "title": "Privacy Policy – How Mindorio Handles Your Data | Mindorio",
+        "description": "Mindorio’s privacy policy: what is stored on your device, what anonymous data we collect, and how advertising partners may use cookies.",
+        "h1": "Privacy policy"
+      },
+      "tr": {
+        "slug": "gizlilik-politikasi",
+        "title": "Gizlilik Politikası – Mindorio Verilerinizi Nasıl Kullanır | Mindorio",
+        "description": "Mindorio gizlilik politikası: cihazınızda neler saklanır, hangi anonim verileri topluyoruz ve reklam ortakları çerezleri nasıl kullanabilir.",
+        "h1": "Gizlilik politikası",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "informativa-sulla-privacy",
+        "title": "Informativa sulla Privacy – Come Mindorio Usa i Tuoi Dati",
+        "description": "L’informativa sulla privacy di Mindorio: cosa viene salvato sul tuo dispositivo, quali dati anonimi raccogliamo e come i partner pubblicitari usano i cookie.",
+        "h1": "Informativa sulla privacy",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "polityka-prywatnosci",
+        "title": "Polityka Prywatności – Jak Mindorio Traktuje Twoje Dane | Mindorio",
+        "description": "Polityka prywatności Mindorio: co zapisujemy na Twoim urządzeniu, jakie anonimowe dane zbieramy i jak partnerzy reklamowi mogą używać plików cookie.",
+        "h1": "Polityka prywatności",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "politica-de-privacidade",
+        "title": "Política de Privacidade – Como o Mindorio Trata Seus Dados | Mindorio",
+        "description": "A política de privacidade do Mindorio: o que fica salvo no seu dispositivo, quais dados anônimos coletamos e como parceiros de anúncios usam cookies.",
+        "h1": "Política de privacidade",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/privacy-policy/",
+      "tr": "/tr/gizlilik-politikasi/",
+      "it": "/it/informativa-sulla-privacy/",
+      "pl": "/pl/polityka-prywatnosci/",
+      "pt-br": "/pt-br/politica-de-privacidade/"
+    }
+  },
+  {
+    "id": "legal-cookies",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "cookie-policy",
+        "title": "Cookie Policy – Cookies and Local Storage on Mindorio",
+        "description": "How Mindorio uses cookies and your browser’s local storage for settings, game progress and, once enabled, advertising and measurement.",
+        "h1": "Cookie policy"
+      },
+      "tr": {
+        "slug": "cerez-politikasi",
+        "title": "Çerez Politikası – Mindorio’da Çerezler ve Yerel Depolama",
+        "description": "Mindorio’nun ayarlar, oyun ilerlemesi ve etkinleştirildiğinde reklam ile ölçüm için çerezleri ve tarayıcı yerel depolamasını nasıl kullandığı.",
+        "h1": "Çerez politikası",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "cookie-policy",
+        "title": "Cookie Policy – Cookie e Archiviazione Locale su Mindorio",
+        "description": "Come Mindorio usa i cookie e l’archiviazione locale del browser per impostazioni, progressi di gioco e, quando attivati, pubblicità e misurazioni.",
+        "h1": "Cookie policy",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "polityka-cookies",
+        "title": "Polityka Cookies – Pliki Cookie i Pamięć Lokalna w Mindorio",
+        "description": "Jak Mindorio wykorzystuje pliki cookie i pamięć lokalną przeglądarki do ustawień, postępów w grach oraz, po włączeniu, reklam i pomiarów.",
+        "h1": "Polityka cookies",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "politica-de-cookies",
+        "title": "Política de Cookies – Cookies e Armazenamento Local no Mindorio",
+        "description": "Como o Mindorio usa cookies e o armazenamento local do navegador para configurações, progresso nos jogos e, quando ativados, anúncios e medições.",
+        "h1": "Política de cookies",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/cookie-policy/",
+      "tr": "/tr/cerez-politikasi/",
+      "it": "/it/cookie-policy/",
+      "pl": "/pl/polityka-cookies/",
+      "pt-br": "/pt-br/politica-de-cookies/"
+    }
+  },
+  {
+    "id": "legal-terms",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "terms-of-service",
+        "title": "Terms of Service – Using Mindorio | Mindorio",
+        "description": "The terms for using Mindorio: free-to-play games and tests provided as is, acceptable use, intellectual property and how to reach us.",
+        "h1": "Terms of service"
+      },
+      "tr": {
+        "slug": "kullanim-kosullari",
+        "title": "Kullanım Koşulları – Mindorio’yu Kullanma Şartları | Mindorio",
+        "description": "Mindorio’yu kullanma koşulları: olduğu gibi sunulan ücretsiz oyun ve testler, kabul edilebilir kullanım, fikri mülkiyet ve bize ulaşma yolları.",
+        "h1": "Kullanım koşulları",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "termini-di-servizio",
+        "title": "Termini di Servizio – Condizioni d’Uso di Mindorio | Mindorio",
+        "description": "Le condizioni per usare Mindorio: giochi e test gratuiti forniti così come sono, uso consentito, proprietà intellettuale e come contattarci.",
+        "h1": "Termini di servizio",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "regulamin",
+        "title": "Regulamin Serwisu – Zasady Korzystania z Mindorio | Mindorio",
+        "description": "Zasady korzystania z Mindorio: darmowe gry i testy udostępniane w stanie takim, jakim są, dozwolone użycie, własność intelektualna i kontakt.",
+        "h1": "Regulamin serwisu",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "termos-de-uso",
+        "title": "Termos de Uso – Condições para Usar o Mindorio | Mindorio",
+        "description": "As regras para usar o Mindorio: jogos e testes gratuitos oferecidos como estão, uso aceitável, propriedade intelectual e como falar conosco.",
+        "h1": "Termos de uso",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/terms-of-service/",
+      "tr": "/tr/kullanim-kosullari/",
+      "it": "/it/termini-di-servizio/",
+      "pl": "/pl/regulamin/",
+      "pt-br": "/pt-br/termos-de-uso/"
+    }
+  },
+  {
+    "id": "legal-about",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "about",
+        "title": "About Mindorio – Free Classic Mind Games for Everyone",
+        "description": "Mindorio is a free, multilingual home for classic mind games: card games, puzzles, word games, quizzes and a free brain test. Learn what we stand for.",
+        "h1": "About Mindorio"
+      },
+      "tr": {
+        "slug": "hakkimizda",
+        "title": "Mindorio Hakkında – Herkes İçin Ücretsiz Klasik Zeka Oyunları",
+        "description": "Mindorio; kart oyunları, bulmacalar, kelime oyunları, quizler ve ücretsiz zeka testi sunan çok dilli, ücretsiz bir klasik zeka oyunları sitesidir.",
+        "h1": "Mindorio hakkında",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "chi-siamo",
+        "title": "Chi Siamo – Mindorio, Giochi Mentali Classici per Tutti",
+        "description": "Mindorio è una casa gratuita e multilingue per i giochi mentali classici: carte, rompicapi, giochi di parole, quiz e un test del QI gratuito.",
+        "h1": "Chi siamo",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "o-nas",
+        "title": "O Mindorio – Darmowe Klasyczne Gry Logiczne dla Każdego",
+        "description": "Mindorio to darmowy, wielojęzyczny dom klasycznych gier logicznych: gry karciane, łamigłówki, gry słowne, quizy i darmowy test IQ.",
+        "h1": "O Mindorio",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "sobre",
+        "title": "Sobre o Mindorio – Jogos Mentais Clássicos Grátis para Todos",
+        "description": "O Mindorio é um lar gratuito e multilíngue para jogos mentais clássicos: cartas, quebra-cabeças, jogos de palavras, quizzes e um teste de QI grátis.",
+        "h1": "Sobre o Mindorio",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/about/",
+      "tr": "/tr/hakkimizda/",
+      "it": "/it/chi-siamo/",
+      "pl": "/pl/o-nas/",
+      "pt-br": "/pt-br/sobre/"
+    }
+  },
+  {
+    "id": "legal-contact",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "contact",
+        "title": "Contact Mindorio – Questions, Feedback and Bug Reports",
+        "description": "Get in touch with the Mindorio team for questions, feedback, bug reports or partnership enquiries. We read every message.",
+        "h1": "Contact us"
+      },
+      "tr": {
+        "slug": "iletisim",
+        "title": "Mindorio ile İletişim – Sorular, Geri Bildirim ve Hata Bildirimi",
+        "description": "Sorular, geri bildirim, hata bildirimi veya iş birliği teklifleri için Mindorio ekibiyle iletişime geçin. Her mesajı okuyoruz.",
+        "h1": "Bize ulaşın",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "contatti",
+        "title": "Contatta Mindorio – Domande, Feedback e Segnalazione di Errori",
+        "description": "Mettiti in contatto con il team di Mindorio per domande, feedback, segnalazioni di errori o proposte di collaborazione. Leggiamo ogni messaggio.",
+        "h1": "Contattaci",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "kontakt",
+        "title": "Kontakt z Mindorio – Pytania, Opinie i Zgłaszanie Błędów",
+        "description": "Skontaktuj się z zespołem Mindorio w sprawie pytań, opinii, zgłoszeń błędów lub współpracy. Czytamy każdą wiadomość.",
+        "h1": "Skontaktuj się z nami",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "contato",
+        "title": "Fale com o Mindorio – Dúvidas, Sugestões e Relatos de Erros",
+        "description": "Entre em contato com a equipe do Mindorio para dúvidas, sugestões, relatos de erros ou propostas de parceria. Lemos todas as mensagens.",
+        "h1": "Fale conosco",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/contact/",
+      "tr": "/tr/iletisim/",
+      "it": "/it/contatti/",
+      "pl": "/pl/kontakt/",
+      "pt-br": "/pt-br/contato/"
+    }
+  },
+  {
+    "id": "legal-licenses",
+    "type": "legal",
+    "parent": "home",
+    "locales": {
+      "en": {
+        "slug": "licenses",
+        "title": "Open-Source Licenses – Software and Fonts Used by Mindorio",
+        "description": "The open-source libraries and fonts that power Mindorio, with their licenses. Thank you to everyone who builds and shares free software.",
+        "h1": "Open-source licenses"
+      },
+      "tr": {
+        "slug": "lisanslar",
+        "title": "Açık Kaynak Lisansları – Mindorio’da Kullanılan Yazılımlar",
+        "description": "Mindorio’yu çalıştıran açık kaynak kütüphaneler ve yazı tipleri, lisanslarıyla birlikte. Özgür yazılım üretip paylaşan herkese teşekkürler.",
+        "h1": "Açık kaynak lisansları",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "licenze",
+        "title": "Licenze Open Source – Software e Font Usati da Mindorio",
+        "description": "Le librerie open source e i font che fanno funzionare Mindorio, con le relative licenze. Grazie a chi crea e condivide software libero.",
+        "h1": "Licenze open source",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "licencje",
+        "title": "Licencje Open Source – Oprogramowanie i Czcionki w Mindorio",
+        "description": "Biblioteki open source i czcionki, na których działa Mindorio, wraz z licencjami. Dziękujemy każdemu, kto tworzy i udostępnia wolne oprogramowanie.",
+        "h1": "Licencje open source",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "licencas",
+        "title": "Licenças de Código Aberto – Software e Fontes Usados pelo Mindorio",
+        "description": "As bibliotecas de código aberto e as fontes que fazem o Mindorio funcionar, com suas licenças. Obrigado a quem cria e compartilha software livre.",
+        "h1": "Licenças de código aberto",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/licenses/",
+      "tr": "/tr/lisanslar/",
+      "it": "/it/licenze/",
+      "pl": "/pl/licencje/",
+      "pt-br": "/pt-br/licencas/"
+    }
+  }
+]

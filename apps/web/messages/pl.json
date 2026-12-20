@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "status": "todo-translate",
+    "note": "Draft translation, needs review by a native speaker."
+  },
+  "common": {
+    "brand": "MINDORIO",
+    "skipToContent": "Przejdź do treści",
+    "mainNav": "Nawigacja główna",
+    "menu": "Menu",
+    "nav": {
+      "games": "Gry",
+      "quiz": "Zagadki i quizy",
+      "brain": "Test IQ"
+    },
+    "largeText": "Duży tekst",
+    "largeTextShort": "A+",
+    "language": "Język",
+    "breadcrumb": "Ścieżka strony",
+    "advertisement": "Reklama",
+    "play": "Graj",
+    "todoTranslate": "TODO-translate: tekst tej strony nie został jeszcze przetłumaczony, dlatego poniżej widać wersję angielską."
+  },
+  "footer": {
+    "tagline": "Darmowe klasyczne gry logiczne w eleganckim wydaniu.",
+    "explore": "Odkrywaj",
+    "legal": "Informacje prawne",
+    "company": "Mindorio",
+    "copyright": "© {year} Mindorio. Za darmo, bez rejestracji."
+  },
+  "home": {
+    "eyebrow": "Za darmo · Bez rejestracji · Bez pobierania",
+    "lead": "Pasjanse, sudoku, wykreślanki, zagadki i darmowy test IQ. Graj od razu w przeglądarce, w swoim języku.",
+    "ctaDaily": "Zagraj w dzisiejsze wyzwanie",
+    "ctaBrain": "Zrób darmowy test IQ",
+    "catGamesTitle": "Karty, sudoku i więcej",
+    "catGamesSub": "15 gier · graj z komputerem",
+    "catQuizTitle": "200 poziomów zagadek",
+    "catQuizSub": "Wiedza ogólna · flagi · logika",
+    "catBrainTitle": "Darmowy test w stylu IQ",
+    "catBrainSub": "Wynik za darmo · bez e-maila · bez płatności",
+    "beta": "Beta",
+    "popular": "Popularne gry",
+    "seeAll": "Zobacz wszystkie gry",
+    "klondike": "Pasjans Klondike",
+    "klondikeSub": "Klasyk · dobieraj 1 lub 3",
+    "spider": "Pasjans Pająk",
+    "spiderSub": "1, 2 lub 4 kolory",
+    "killer": "Killer Sudoku",
+    "killerSub": "Od łatwego do diabelskiego",
+    "wordsearch": "Wykreślanka",
+    "wordsearchSub": "Motywy · drukuj",
+    "todayTitle": "Dzisiejsze wyzwania",
+    "todaySpider": "Pająk · 2 kolory",
+    "todayKiller": "Killer Sudoku · Trudne",
+    "todayRiddle": "Zagadka dnia",
+    "streakTitle": "Twoja seria",
+    "streakDays": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "streakNote": "Zapisana na tym urządzeniu. Bez konta.",
+    "faq": "Najczęstsze pytania"
+  },
+  "page": {
+    "inSection": "W tej sekcji",
+    "open": "Otwórz",
+    "faq": "Najczęstsze pytania",
+    "gameArea": "Pole gry",
+    "comingSoon": "Ta gra pojawi się wkrótce. Grywalna wersja będzie tutaj.",
+    "toolbarNew": "Nowa gra",
+    "toolbarUndo": "Cofnij",
+    "toolbarHint": "Podpowiedź",
+    "time": "Czas",
+    "moves": "Ruchy",
+    "riddleSoon": "Zagadki pojawią się wkrótce. Zagadka dnia będzie tutaj.",
+    "brainSoon": "Test pojawi się wkrótce. Rozpoczniesz go tutaj.",
+    "brainStart": "Rozpocznij test",
+    "brainNote": "Wynik za darmo · bez e-maila · bez płatności"
+  }
+}

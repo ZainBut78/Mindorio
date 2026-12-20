@@ -1,0 +1,2 @@
+# Cloudflare Pages redirects. The root has NO automatic language detection: it always goes to /en/.
+/  /en/  301
