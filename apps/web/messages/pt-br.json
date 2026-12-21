@@ -34,8 +34,8 @@
     "ctaDaily": "Jogar o desafio de hoje",
     "ctaBrain": "Fazer o teste de QI grátis",
     "catGamesTitle": "Cartas, sudoku e mais",
-    "catGamesSub": "15 jogos · jogue contra o computador",
-    "catQuizTitle": "200 níveis de charadas",
+    "catGamesSub": "{count, plural, one {# jogo} other {# jogos}} · jogue contra o computador",
+    "catQuizTitle": "Charadas e quizzes",
     "catQuizSub": "Conhecimentos gerais · bandeiras · lógica",
     "catBrainTitle": "Teste grátis estilo QI",
     "catBrainSub": "Resultado grátis · sem e-mail · sem pagamento",
@@ -57,14 +57,15 @@
     "streakTitle": "Sua sequência",
     "streakDays": "{days, plural, one {# dia} other {# dias}}",
     "streakNote": "Salva neste dispositivo. Sem conta.",
-    "faq": "Perguntas frequentes"
+    "faq": "Perguntas frequentes",
+    "catQuizTitleLevels": "{count, plural, one {# nível} other {# níveis}} de charadas",
+    "streakZero": "Comece sua sequência hoje"
   },
   "page": {
     "inSection": "Nesta seção",
     "open": "Abrir",
     "faq": "Perguntas frequentes",
     "gameArea": "Área do jogo",
-    "comingSoon": "Este jogo chega em breve. O jogo jogável aparecerá aqui.",
     "toolbarNew": "Novo jogo",
     "toolbarUndo": "Desfazer",
     "toolbarHint": "Dica",
@@ -73,6 +74,21 @@
     "riddleSoon": "As charadas chegam em breve. A charada do dia aparecerá aqui.",
     "brainSoon": "O teste chega em breve. Você poderá começar por aqui.",
     "brainStart": "Começar o teste",
-    "brainNote": "Resultado grátis · sem e-mail · sem pagamento"
+    "brainNote": "Resultado grátis · sem e-mail · sem pagamento",
+    "toolbarPause": "Pausar",
+    "toolbarResume": "Continuar",
+    "score": "Pontos",
+    "paused": "Pausado",
+    "tableColor": "Cor da mesa",
+    "feltRed": "Vermelho",
+    "feltGreen": "Verde",
+    "feltNavy": "Azul-marinho",
+    "toolbarLabel": "Controles do jogo",
+    "wonTitle": "Você venceu!",
+    "playAgain": "Jogar de novo",
+    "noMoves": "Sem jogadas.",
+    "demoNote": "Mesa de demonstração enquanto o motor real é feito.",
+    "demoAdd": "Distribuir a próxima carta",
+    "demoProgress": "{done} de {total} cartas distribuídas"
   }
 }

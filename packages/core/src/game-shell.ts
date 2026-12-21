@@ -30,7 +30,18 @@ export interface GameShellActions<S> {
   undo(): boolean;
   redo(): boolean;
   win(): void;
+  /** Restore a saved game (state, counters, clock). Undo history is not persisted. */
+  hydrate(saved: ShellSnapshot<S>): void;
   reset(initial: S): void;
+}
+
+/** The persistable part of the shell. */
+export interface ShellSnapshot<S> {
+  present: S;
+  moves: number;
+  score: number;
+  elapsedMs: number;
+  status: ShellStatus;
 }
 
 export type GameShell<S> = StoreApi<GameShellState<S> & GameShellActions<S>>;
@@ -105,6 +116,19 @@ export function createGameShell<S>(initial: S, options: GameShellOptions = {}): 
     win() {
       get().tick();
       set({ status: 'won', lastTickAt: null });
+    },
+    hydrate(saved) {
+      set({
+        present: saved.present,
+        past: [],
+        future: [],
+        moves: saved.moves,
+        score: saved.score,
+        elapsedMs: saved.elapsedMs,
+        // A restored running game comes back paused: the player resumes when ready.
+        status: saved.status === 'running' ? 'paused' : saved.status,
+        lastTickAt: null,
+      });
     },
     reset(state) {
       set(fresh(state));

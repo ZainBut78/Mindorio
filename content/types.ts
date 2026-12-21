@@ -1,4 +1,4 @@
-import type { Locale } from '@mindorio/core';
+import type { EngineId, Locale } from '@mindorio/core';
 
 export type RouteType = 'home' | 'hub' | 'game' | 'quiz' | 'brain' | 'legal';
 
@@ -15,11 +15,27 @@ export interface LocaleRoute {
   translation?: 'todo';
 }
 
+/** JSON-safe value (config of an engine). */
+export type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+/**
+ * Which engine runs this page and with which settings. One engine serves many keyword pages:
+ * e.g. several sudoku pages = `{ id: 'sudoku', config: { variant: 'killer', difficulty: 'hard' } }` entries.
+ * `config` is typed by the engine package (see its `<Name>Config`) and validated there.
+ */
+export interface EngineRef {
+  id: EngineId;
+  config: { [key: string]: JsonValue };
+}
+
 export interface RouteEntry {
   id: string;
   type: RouteType;
   /** Parent route id (breadcrumbs, hub listings). Absent only for the home route. */
   parent?: string;
+  /** Required for game / quiz / brain pages, forbidden elsewhere. */
+  engine?: EngineRef;
   locales: Record<Locale, LocaleRoute>;
   /** Same page in every locale: locale → absolute path (e.g. "/tr/oyunlar/"). */
   alternates: Record<Locale, string>;

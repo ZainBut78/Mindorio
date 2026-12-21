@@ -194,6 +194,14 @@
     "id": "game-klondike",
     "type": "game",
     "parent": "hub-games",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "klondike",
+        "drawCount": 1,
+        "difficulty": "medium"
+      }
+    },
     "locales": {
       "en": {
         "slug": "games/klondike-solitaire",
@@ -242,6 +250,12 @@
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",
+    "engine": {
+      "id": "quiz",
+      "config": {
+        "kind": "riddle"
+      }
+    },
     "locales": {
       "en": {
         "slug": "quiz/riddles",
@@ -290,6 +304,12 @@
     "id": "brain-quick",
     "type": "brain",
     "parent": "hub-brain",
+    "engine": {
+      "id": "braintest",
+      "config": {
+        "form": "quick"
+      }
+    },
     "locales": {
       "en": {
         "slug": "brain-test/quick-brain-test",

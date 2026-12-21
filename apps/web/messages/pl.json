@@ -34,8 +34,8 @@
     "ctaDaily": "Zagraj w dzisiejsze wyzwanie",
     "ctaBrain": "Zrób darmowy test IQ",
     "catGamesTitle": "Karty, sudoku i więcej",
-    "catGamesSub": "15 gier · graj z komputerem",
-    "catQuizTitle": "200 poziomów zagadek",
+    "catGamesSub": "{count, plural, one {# gra} few {# gry} many {# gier} other {# gry}} · graj z komputerem",
+    "catQuizTitle": "Zagadki i quizy",
     "catQuizSub": "Wiedza ogólna · flagi · logika",
     "catBrainTitle": "Darmowy test w stylu IQ",
     "catBrainSub": "Wynik za darmo · bez e-maila · bez płatności",
@@ -57,14 +57,15 @@
     "streakTitle": "Twoja seria",
     "streakDays": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
     "streakNote": "Zapisana na tym urządzeniu. Bez konta.",
-    "faq": "Najczęstsze pytania"
+    "faq": "Najczęstsze pytania",
+    "catQuizTitleLevels": "{count, plural, one {# poziom} few {# poziomy} many {# poziomów} other {# poziomu}} zagadek",
+    "streakZero": "Zacznij swoją serię dziś"
   },
   "page": {
     "inSection": "W tej sekcji",
     "open": "Otwórz",
     "faq": "Najczęstsze pytania",
     "gameArea": "Pole gry",
-    "comingSoon": "Ta gra pojawi się wkrótce. Grywalna wersja będzie tutaj.",
     "toolbarNew": "Nowa gra",
     "toolbarUndo": "Cofnij",
     "toolbarHint": "Podpowiedź",
@@ -73,6 +74,21 @@
     "riddleSoon": "Zagadki pojawią się wkrótce. Zagadka dnia będzie tutaj.",
     "brainSoon": "Test pojawi się wkrótce. Rozpoczniesz go tutaj.",
     "brainStart": "Rozpocznij test",
-    "brainNote": "Wynik za darmo · bez e-maila · bez płatności"
+    "brainNote": "Wynik za darmo · bez e-maila · bez płatności",
+    "toolbarPause": "Pauza",
+    "toolbarResume": "Wznów",
+    "score": "Wynik",
+    "paused": "Wstrzymano",
+    "tableColor": "Kolor stołu",
+    "feltRed": "Czerwony",
+    "feltGreen": "Zielony",
+    "feltNavy": "Granatowy",
+    "toolbarLabel": "Sterowanie grą",
+    "wonTitle": "Wygrana!",
+    "playAgain": "Zagraj ponownie",
+    "noMoves": "Brak ruchów.",
+    "demoNote": "Plansza demonstracyjna, dopóki powstaje prawdziwy silnik.",
+    "demoAdd": "Rozdaj kolejną kartę",
+    "demoProgress": "Rozdano {done} z {total} kart"
   }
 }

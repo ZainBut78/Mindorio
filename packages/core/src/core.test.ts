@@ -1,14 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { checkEngineContract, counterEngine, type CounterMove } from './testing';
 import {
   createEventBus,
   createGameShell,
   createRng,
+  currentStreak,
+  dailyChallenge,
   dailySeed,
   dateKey,
+  recordActivity,
+  streakAsOf,
   storageGet,
   storageGetJSON,
   storageSet,
   storageSetJSON,
+  withActivity,
+  type StreakData,
 } from './index';
 
 describe('seeded RNG', () => {
@@ -161,5 +168,96 @@ describe('event bus', () => {
     off();
     bus.emit({ type: 'hint', gameId: 'g' });
     expect(seen).toEqual(['hint']);
+  });
+});
+
+describe('daily challenge', () => {
+  it('is the same for everyone on a date and differs per game', () => {
+    const a = dailyChallenge('game-klondike', '2027-01-01');
+    expect(a).toEqual(dailyChallenge('game-klondike', new Date('2027-01-01T13:00:00Z')));
+    expect(a.seed).not.toBe(dailyChallenge('game-sudoku', '2027-01-01').seed);
+    expect(a.date).toBe('2027-01-01');
+  });
+});
+
+describe('streak', () => {
+  const run = (days: string[]) =>
+    days.reduce((d, day) => withActivity(d, day), { count: 0, last: null } as StreakData);
+
+  it('counts consecutive days, ignores repeats, resets after a gap', () => {
+    expect(run(['2027-01-01']).count).toBe(1);
+    expect(run(['2027-01-01', '2027-01-01']).count).toBe(1);
+    expect(run(['2027-01-01', '2027-01-02', '2027-01-03']).count).toBe(3);
+    expect(run(['2027-01-01', '2027-01-02', '2027-01-05']).count).toBe(1);
+    expect(run(['2026-12-31', '2027-01-01']).count).toBe(2); // across a year boundary
+  });
+
+  it('is 0 when never played or when the run is older than yesterday', () => {
+    const d = run(['2027-01-01', '2027-01-02']);
+    expect(streakAsOf({ count: 0, last: null }, '2027-01-02')).toBe(0);
+    expect(streakAsOf(d, '2027-01-02')).toBe(2);
+    expect(streakAsOf(d, '2027-01-03')).toBe(2); // still alive until the end of tomorrow
+    expect(streakAsOf(d, '2027-01-04')).toBe(0);
+  });
+
+  it('persists through storage and ignores corrupt data', () => {
+    const data = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+      removeItem: (k: string) => void data.delete(k),
+    });
+    expect(currentStreak('2027-01-01')).toBe(0);
+    expect(recordActivity('2027-01-01')).toBe(1);
+    expect(recordActivity('2027-01-02')).toBe(2);
+    expect(currentStreak('2027-01-02')).toBe(2);
+    data.set('mindorio:streak', '{"count":"x"}');
+    expect(currentStreak('2027-01-02')).toBe(0);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('game shell hydrate', () => {
+  it('restores a saved game and comes back paused', () => {
+    const shell = createGameShell('a', { now: () => 0 });
+    shell
+      .getState()
+      .hydrate({ present: 'z', moves: 7, score: 70, elapsedMs: 5000, status: 'running' });
+    expect(shell.getState()).toMatchObject({
+      present: 'z',
+      moves: 7,
+      score: 70,
+      elapsedMs: 5000,
+      status: 'paused',
+    });
+    expect(shell.getState().undo()).toBe(false);
+  });
+});
+
+describe('engine contract harness (dummy counter engine)', () => {
+  it('passes for a correct engine and simulates random games', () => {
+    const { violations, report } = checkEngineContract({
+      engine: counterEngine,
+      config: {},
+      invalidMove: { kind: 'nope' } as unknown as CounterMove,
+    });
+    expect(violations).toEqual([]);
+    expect(report.games).toBe(200);
+    expect(report.won).toBe(200);
+  });
+
+  it('catches mutation, non-determinism and a missing throw', () => {
+    let n = 0;
+    const bad: typeof counterEngine = {
+      ...counterEngine,
+      create: (c, s) => ({ ...counterEngine.create(c, s), target: 3 + (n++ % 2) }), // non-deterministic
+      apply: (state) => {
+        (state as { count: number }).count += 1; // mutation (also throws on frozen input)
+        return state;
+      },
+    };
+    const { violations } = checkEngineContract({ engine: bad, config: {}, games: 5 });
+    expect(violations.join('\n')).toMatch(/not deterministic/);
+    expect(violations.join('\n')).toMatch(/apply threw|mutated/);
   });
 });

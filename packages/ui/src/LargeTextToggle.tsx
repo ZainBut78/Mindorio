@@ -1,18 +1,10 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { STORAGE_PREFIX, storageSetJSON } from '@mindorio/core';
+import { storageSetJSON } from '@mindorio/core';
 import { cn } from './cn';
 
-export const LARGE_TEXT_KEY = 'largeText';
-
-/**
- * Inline script for <head>: applies the saved preference before first paint (no flash, no layout shift).
- * Must stay in sync with `storageSetJSON(LARGE_TEXT_KEY, …)` below (JSON `true`).
- */
-export const LARGE_TEXT_INIT_SCRIPT =
-  `try{if(localStorage.getItem('${STORAGE_PREFIX}${LARGE_TEXT_KEY}')==='true')` +
-  `document.documentElement.dataset.largeText='true'}catch(e){}`;
+import { LARGE_TEXT_KEY } from './prefs';
 
 function subscribe(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);

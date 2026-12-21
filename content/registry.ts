@@ -69,3 +69,19 @@ export function localeRoute(entry: RouteEntry, locale: Locale): LocaleRoute {
 }
 
 export { DEFAULT_LOCALE };
+
+export interface SiteStats {
+  /** Number of game pages in the registry (one per game page, locale-independent). */
+  games: number;
+  /** Riddle levels: `engine.config.levels` of the riddles page (0 until the content exists). */
+  riddleLevels: number;
+}
+
+/** Counts shown on the site. Derived from the registry — never hard-coded in components. */
+export function getSiteStats(entries: RouteEntry[] = registry): SiteStats {
+  const levels = entries.find((e) => e.type === 'quiz')?.engine?.config['levels'];
+  return {
+    games: entries.filter((e) => e.type === 'game').length,
+    riddleLevels: typeof levels === 'number' && levels > 0 ? Math.floor(levels) : 0,
+  };
+}

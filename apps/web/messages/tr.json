@@ -34,8 +34,8 @@
     "ctaDaily": "Bugünün meydan okumasını oyna",
     "ctaBrain": "Ücretsiz zeka testini çöz",
     "catGamesTitle": "Kart oyunları, sudoku ve dahası",
-    "catGamesSub": "15 oyun · bilgisayara karşı oyna",
-    "catQuizTitle": "200 seviyelik bilmece",
+    "catGamesSub": "{count} oyun · bilgisayara karşı oyna",
+    "catQuizTitle": "Bilmeceler ve sınavlar",
     "catQuizSub": "Genel kültür · bayraklar · mantık",
     "catBrainTitle": "Ücretsiz IQ tarzı test",
     "catBrainSub": "Ücretsiz sonuç · e-posta yok · ödeme yok",
@@ -57,14 +57,15 @@
     "streakTitle": "Serin",
     "streakDays": "{days, plural, one {# gün} other {# gün}}",
     "streakNote": "Bu cihazda saklanır. Hesap gerekmez.",
-    "faq": "Sık sorulan sorular"
+    "faq": "Sık sorulan sorular",
+    "catQuizTitleLevels": "{count} seviyelik bilmece",
+    "streakZero": "Serine bugün başla"
   },
   "page": {
     "inSection": "Bu bölümde",
     "open": "Aç",
     "faq": "Sık sorulan sorular",
     "gameArea": "Oyun alanı",
-    "comingSoon": "Bu oyun yakında geliyor. Oynanabilir oyun burada görünecek.",
     "toolbarNew": "Yeni oyun",
     "toolbarUndo": "Geri al",
     "toolbarHint": "İpucu",
@@ -73,6 +74,21 @@
     "riddleSoon": "Bilmeceler yakında geliyor. Günün bilmecesi burada görünecek.",
     "brainSoon": "Zeka testi yakında geliyor. Buradan başlatabileceksin.",
     "brainStart": "Testi başlat",
-    "brainNote": "Ücretsiz sonuç · e-posta yok · ödeme yok"
+    "brainNote": "Ücretsiz sonuç · e-posta yok · ödeme yok",
+    "toolbarPause": "Duraklat",
+    "toolbarResume": "Devam et",
+    "score": "Puan",
+    "paused": "Duraklatıldı",
+    "tableColor": "Masa rengi",
+    "feltRed": "Kırmızı",
+    "feltGreen": "Yeşil",
+    "feltNavy": "Lacivert",
+    "toolbarLabel": "Oyun kontrolleri",
+    "wonTitle": "Kazandın!",
+    "playAgain": "Tekrar oyna",
+    "noMoves": "Hamle kalmadı.",
+    "demoNote": "Gerçek oyun motoru hazırlanırken gösterilen deneme tahtası.",
+    "demoAdd": "Sıradaki kartı dağıt",
+    "demoProgress": "{total} kartın {done} tanesi dağıtıldı"
   }
 }

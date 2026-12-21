@@ -5,6 +5,7 @@ import {
   ancestry,
   findEntry,
   getEntryById,
+  getSiteStats,
   getText,
   registry,
   textBundles,
@@ -74,6 +75,25 @@ describe('registry validator (build must fail on these)', () => {
     const r2 = clone();
     delete (r2[1]!.locales as Partial<Record<string, unknown>>)['tr'];
     expect(validateRegistry(r2).join('\n')).toMatch(/missing locale "tr"/);
+  });
+
+  it('requires an engine binding on game/quiz/brain pages and rejects bad ones', () => {
+    const r = clone();
+    delete r.find((e) => e.id === 'game-klondike')!.engine;
+    expect(validateRegistry(r).join('\n')).toMatch(/needs an "engine"/);
+    const r2 = clone();
+    r2.find((e) => e.id === 'quiz-riddles')!.engine = { id: 'nope' as never, config: {} };
+    expect(validateRegistry(r2).join('\n')).toMatch(/unknown engine id/);
+    const r3 = clone();
+    r3.find((e) => e.id === 'legal-about')!.engine = { id: 'quiz', config: {} };
+    expect(validateRegistry(r3).join('\n')).toMatch(/only game\/quiz\/brain/);
+  });
+
+  it('derives site counts from the registry', () => {
+    expect(getSiteStats()).toEqual({ games: 1, riddleLevels: 0 });
+    const r = clone();
+    r.find((e) => e.id === 'quiz-riddles')!.engine = { id: 'quiz', config: { levels: 200 } };
+    expect(getSiteStats(r).riddleLevels).toBe(200);
   });
 
   it('seeds all required page kinds', () => {

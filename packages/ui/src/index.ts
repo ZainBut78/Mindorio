@@ -11,4 +11,16 @@ export { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 export { Header, type NavItem } from './Header';
 export { Footer, type FooterColumn } from './Footer';
 export { LanguageSwitcher, type LanguageOption } from './LanguageSwitcher';
-export { LargeTextToggle, LARGE_TEXT_INIT_SCRIPT, LARGE_TEXT_KEY } from './LargeTextToggle';
+export { LargeTextToggle } from './LargeTextToggle';
+export { BoardThemePicker } from './BoardThemePicker';
+export { GameBoard } from './GameBoard';
+export { GameToolbar } from './GameToolbar';
+export {
+  PREFS_INIT_SCRIPT,
+  LARGE_TEXT_KEY,
+  BOARD_THEME_KEY,
+  BOARD_THEMES,
+  DEFAULT_BOARD_THEME,
+  isBoardTheme,
+  type BoardTheme,
+} from './prefs';

@@ -14,19 +14,20 @@
   "dependencies": {
     "@mindorio/content": "workspace:*",
     "@mindorio/core": "workspace:*",
-    "@mindorio/seo": "workspace:*",
-    "@mindorio/ui": "workspace:*",
-    "@mindorio/engine-solitaire": "workspace:*",
-    "@mindorio/engine-sudoku": "workspace:*",
-    "@mindorio/engine-wordsearch": "workspace:*",
-    "@mindorio/engine-typing": "workspace:*",
+    "@mindorio/engine-braintest": "workspace:*",
     "@mindorio/engine-lines": "workspace:*",
     "@mindorio/engine-quiz": "workspace:*",
-    "@mindorio/engine-braintest": "workspace:*",
+    "@mindorio/engine-solitaire": "workspace:*",
+    "@mindorio/engine-sudoku": "workspace:*",
+    "@mindorio/engine-typing": "workspace:*",
+    "@mindorio/engine-wordsearch": "workspace:*",
+    "@mindorio/seo": "workspace:*",
+    "@mindorio/ui": "workspace:*",
     "next": "^16.5.3",
     "next-intl": "^4.17.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

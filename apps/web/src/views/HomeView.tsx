@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
-import { getEntryById, getText, pathOf } from '@mindorio/content';
+import { getEntryById, getSiteStats, getText, pathOf } from '@mindorio/content';
 import { organizationJsonLd, websiteJsonLd } from '@mindorio/seo';
 import { Button, Label, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -22,6 +22,8 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   const c = await getTranslations({ locale, namespace: 'common' });
   const { text } = getText(locale, entry.id);
   const route = entry.locales[locale];
+  // Counts come from the route registry / content config, never typed into copy.
+  const stats = getSiteStats();
 
   const popular = [
     { key: 'klondike', href: to('game-klondike', locale), thumb: <KlondikeThumb /> },
@@ -69,7 +71,9 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
         >
           <Label>{c('nav.games')}</Label>
           <span className="font-serif text-xl font-bold text-text">{t('catGamesTitle')}</span>
-          <span className="text-[0.8125rem] text-muted">{t('catGamesSub')}</span>
+          <span className="text-[0.8125rem] text-muted">
+            {t('catGamesSub', { count: stats.games })}
+          </span>
         </Panel>
         <Panel
           as="a"
@@ -77,7 +81,11 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
           className="flex flex-col gap-1 px-[1.125rem] py-4"
         >
           <Label>{c('nav.quiz')}</Label>
-          <span className="font-serif text-xl font-bold text-text">{t('catQuizTitle')}</span>
+          <span className="font-serif text-xl font-bold text-text">
+            {stats.riddleLevels > 0
+              ? t('catQuizTitleLevels', { count: stats.riddleLevels })
+              : t('catQuizTitle')}
+          </span>
           <span className="text-[0.8125rem] text-muted">{t('catQuizSub')}</span>
         </Panel>
         <Panel

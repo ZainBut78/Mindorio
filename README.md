@@ -12,16 +12,18 @@ pnpm workspaces · TypeScript (strict, no `any`) · ESLint + Prettier · Next.js
 
 ```
 apps/web                 Next.js site (static export → apps/web/out)
-packages/core            types, seeded RNG (pure-rand), safe localStorage, game shell (zustand), daily seed, events
+packages/core            GameEngine contract, seeded RNG (pure-rand), safe localStorage, game shell (zustand), daily seed, streak,
+                         events, `@mindorio/core/testing` (contract harness + dummy counter engine)
 packages/ui              Header, Footer, RightRail, AdSlot, Button, Panel, Badge, LargeTextToggle,
-                         LanguageSwitcher, GameLayout, Breadcrumbs (+ PageLayout, Label)
+                         LanguageSwitcher, GameLayout, GameBoard (casino table), GameToolbar, BoardThemePicker, Breadcrumbs (+ PageLayout, Label)
 packages/seo             metadata builder, hreflang/canonical, JSON-LD helpers, sitemap/robots/_headers builders
-packages/engine-*        solitaire · sudoku · wordsearch · typing · lines · quiz · braintest (empty skeletons)
+packages/engine-*        solitaire · sudoku · wordsearch · typing · lines · quiz · braintest
+                         (each exports an engine implementing GameEngine; skeletons with no rules yet)
 workers/api              Cloudflare Worker: GET /health + D1 migration for anonymous `brain_answers`
 content/                 routes.json (route registry), texts/<locale>.json, registry helpers + validator
 ```
 
-Engines are plain TypeScript with **no React/Next**. `apps/web` is the only place that renders UI; engine UIs will be client "islands" mounted inside `GameLayout`.
+Engines are plain TypeScript with **no React/Next** and follow [ENGINE_GUIDE.md](ENGINE_GUIDE.md). `apps/web` is the only place that renders UI; each game is a client "island" in `apps/web/src/games/<game>/` (it gets its engine + the registry `engine.config`, uses `useGameSession` + `GameFrame`, and renders inside `GameLayout`); the SEO text around it stays server-rendered. Team workflow: [CONTRIBUTING.md](CONTRIBUTING.md); CI: `.github/workflows/ci.yml`.
 
 ## Commands
 
@@ -44,13 +46,19 @@ Screenshots (desktop + mobile, every route) are written to `test-results/screens
 
 ## How pages are made (route registry)
 
-Every page is an entry in [`content/routes.json`](content/routes.json): `id`, `type` (`home | hub | game | quiz | brain | legal`), `parent`, per-locale `{ slug, title, description, h1 }` and `alternates` (the same page in every locale). `app/[locale]/[[...slug]]/page.tsx` derives `generateStaticParams`, metadata, breadcrumbs, hreflang and sitemaps from it, so **a new keyword page = a new JSON entry** plus its English body text in `content/texts/en.json` (keyed by `id`). Non-English locales fall back to English body text with a visible `TODO-translate` note until `content/texts/<locale>.json` has the entry.
+Every page is an entry in [`content/routes.json`](content/routes.json): `id`, `type` (`home | hub | game | quiz | brain | legal`), `parent`, `engine` (**required** on game/quiz/brain pages: `{ id, config }`, so one engine serves many keyword pages, e.g. `{ "id": "sudoku", "config": { "variant": "killer", "difficulty": "hard" } }`), per-locale `{ slug, title, description, h1 }` and `alternates` (the same page in every locale). `app/[locale]/[[...slug]]/page.tsx` derives `generateStaticParams`, metadata, breadcrumbs, hreflang and sitemaps from it, so **a new keyword page = a new JSON entry** plus its English body text in `content/texts/en.json` (keyed by `id`). Non-English locales fall back to English body text with a visible `TODO-translate` note until `content/texts/<locale>.json` has the entry.
+
+Site counters ("N games", riddle levels) come from the registry via `getSiteStats()`; the streak comes from the player's own device (`@mindorio/core` `currentStreak()`); neither is typed into copy.
 
 ## SEO rules enforced in code
 
-`pnpm build` runs `scripts/validate.ts` first and **fails** on: duplicate title / description / H1 / path per locale, title or description outside sane lengths, a missing locale, a missing or wrong `alternates` entry (hreflang), a wrong category slug, a missing English text. Then `next build`, then `scripts/postbuild.ts` (fails if any registry page is missing from `out/`, writes `sitemap.xml` index + `sitemap-<locale>.xml`, `robots.txt`, `_headers`).
+`pnpm build` runs `scripts/validate.ts` first and **fails** on: duplicate title / description / H1 / path per locale, title or description outside sane lengths, a missing locale, a missing or wrong `alternates` entry (hreflang), a wrong category slug, a missing English text. Then `next build`, then `scripts/postbuild.ts` (fails if any registry page is missing from `out/`, enforces the font-preload rule below, writes `sitemap.xml` index + `sitemap-<locale>.xml`, `robots.txt`, `_headers`).
 
 Each page gets one H1, a self-referencing canonical, reciprocal hreflang for all 5 locales + `x-default` → `/en/`, Open Graph/Twitter tags with `/og-default.png`, and JSON-LD (Organization + WebSite on home, BreadcrumbList on inner pages, VideoGame on game pages, WebApplication on the brain test). FAQ blocks are plain HTML.
+
+### Fonts
+
+Playfair Display + Inter, self-hosted by `next/font`, both with `latin` + `latin-ext`. English pages preload only `latin` (2 files); `tr`, `it`, `pl`, `pt-br` also preload `latin-ext` (4 files) so Turkish/Polish/Portuguese letters never swap after first paint. Turbopack preloads every subset on every page, so `postbuild.ts` strips the latin-ext preloads (HTML + client-navigation payloads) from English and fails the build if the per-locale counts are wrong.
 
 ### Indexing switch
 

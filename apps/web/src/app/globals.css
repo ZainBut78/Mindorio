@@ -30,6 +30,16 @@
     color-scheme: dark;
     scroll-behavior: smooth;
   }
+  /* Table felt: red by default; green / navy are user options (data-board-theme on <html>, remembered). */
+  :root {
+    --felt: var(--color-felt-red);
+  }
+  html[data-board-theme='green'] {
+    --felt: var(--color-felt-green);
+  }
+  html[data-board-theme='navy'] {
+    --felt: var(--color-felt-navy);
+  }
   /* "Large text" scales every rem-based size ×1.25. */
   html[data-large-text='true'] {
     font-size: 125%;

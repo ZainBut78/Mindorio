@@ -1,7 +1,7 @@
 import { uniformInt } from 'pure-rand/distribution/uniformInt';
 import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
 
-export type Seed = number | string;
+import type { Seed } from './types';
 
 /** FNV-1a (32-bit) — turns any string seed into a stable 32-bit integer. */
 export function hashSeed(seed: Seed): number {

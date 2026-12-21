@@ -1,5 +1,5 @@
 import type { Locale } from '@mindorio/core';
-import { LOCALES } from '@mindorio/core';
+import { isEngineId, LOCALES } from '@mindorio/core';
 import { routePath } from './registry';
 import type { RouteEntry, RouteType, TextBundle } from './types';
 
@@ -58,6 +58,21 @@ export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): str
     ids.add(id);
     if (!TYPES.includes(entry.type)) errors.push(`${id}: unknown type "${entry.type}"`);
     if (entry.type !== 'home' && !entry.parent) errors.push(`${id}: missing parent`);
+
+    // Engine binding: game / quiz / brain pages must say which engine (and config) they run.
+    const needsEngine = entry.type === 'game' || entry.type === 'quiz' || entry.type === 'brain';
+    if (needsEngine && !entry.engine)
+      errors.push(`${id}: type "${entry.type}" needs an "engine" { id, config }`);
+    if (!needsEngine && entry.engine)
+      errors.push(`${id}: only game/quiz/brain pages may have an "engine"`);
+    if (entry.engine) {
+      if (!isEngineId(entry.engine.id))
+        errors.push(`${id}: unknown engine id "${String(entry.engine.id)}"`);
+      const cfg: unknown = entry.engine.config;
+      if (typeof cfg !== 'object' || cfg === null || Array.isArray(cfg)) {
+        errors.push(`${id}: engine.config must be a JSON object`);
+      }
+    }
     if (entry.parent && !entries.some((e) => e.id === entry.parent)) {
       errors.push(`${id}: parent "${entry.parent}" does not exist`);
     }

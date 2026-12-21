@@ -1,27 +1,28 @@
-import type { GameEngine, Seed } from '@mindorio/core';
+import type { GameEngine, Locale, Seed } from '@mindorio/core';
 
 /**
- * Brain Test engine — TYPES ONLY (Phase 1 skeleton, no game logic yet).
+ * BrainTest engine — types.
  * IQ-style brain test: item selection, scoring, result bands.
+ *
+ * Config, State and Move must be JSON-safe (no functions, Map, Set or Date): they are saved to
+ * localStorage and sent through the route registry.
  */
 export const ENGINE_ID = 'braintest' as const;
 
-export type BrainTestForm = 'quick';
-
-/** Options to start a game. Same seed + same config → same game. */
+/** Chosen per page/route in content/routes.json (`engine.config`). */
 export interface BrainTestConfig {
-  variant?: BrainTestForm;
-  seed: Seed;
+  form: 'quick';
+  locale?: Locale;
 }
 
-/** Serialisable game state. Filled in when the engine is built. */
+/** Full game state. Replace the placeholder fields when you build the engine. */
 export interface BrainTestState {
   readonly seed: Seed;
 }
 
-/** A single player action. Filled in when the engine is built. */
+/** A single player action. Add your move kinds here (discriminated by `kind`). */
 export interface BrainTestMove {
-  readonly kind: string;
+  readonly kind: 'noop';
 }
 
 export type BrainTestEngine = GameEngine<BrainTestConfig, BrainTestState, BrainTestMove>;

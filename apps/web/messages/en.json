@@ -30,8 +30,8 @@
     "ctaDaily": "Play today’s challenge",
     "ctaBrain": "Take the free brain test",
     "catGamesTitle": "Cards, sudoku & more",
-    "catGamesSub": "15 games · play vs computer",
-    "catQuizTitle": "200 levels of riddles",
+    "catGamesSub": "{count, plural, one {# game} other {# games}} · play vs computer",
+    "catQuizTitle": "Riddles & quizzes",
     "catQuizSub": "General knowledge · flags · logic",
     "catBrainTitle": "Free IQ-style test",
     "catBrainSub": "Free results · no email · no payment",
@@ -53,14 +53,15 @@
     "streakTitle": "Your streak",
     "streakDays": "{days, plural, one {# day} other {# days}}",
     "streakNote": "Saved on this device. No account needed.",
-    "faq": "Frequently asked questions"
+    "faq": "Frequently asked questions",
+    "catQuizTitleLevels": "{count, plural, one {# level} other {# levels}} of riddles",
+    "streakZero": "Start your streak today"
   },
   "page": {
     "inSection": "In this section",
     "open": "Open",
     "faq": "Frequently asked questions",
     "gameArea": "Game area",
-    "comingSoon": "This game is coming soon. The playable game will appear here.",
     "toolbarNew": "New game",
     "toolbarUndo": "Undo",
     "toolbarHint": "Hint",
@@ -69,6 +70,21 @@
     "riddleSoon": "Riddles are coming soon. The riddle of the day will appear here.",
     "brainSoon": "The brain test is coming soon. You will be able to start it here.",
     "brainStart": "Start the test",
-    "brainNote": "Free result · no email · no payment"
+    "brainNote": "Free result · no email · no payment",
+    "toolbarPause": "Pause",
+    "toolbarResume": "Resume",
+    "score": "Score",
+    "paused": "Paused",
+    "tableColor": "Table colour",
+    "feltRed": "Red",
+    "feltGreen": "Green",
+    "feltNavy": "Navy",
+    "toolbarLabel": "Game controls",
+    "wonTitle": "You won!",
+    "playAgain": "Play again",
+    "noMoves": "No moves left.",
+    "demoNote": "Demo board while the real engine is being built.",
+    "demoAdd": "Deal next card",
+    "demoProgress": "{done} of {total} cards dealt"
   }
 }

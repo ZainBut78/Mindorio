@@ -6,7 +6,9 @@ import {
   Button,
   Header,
   LanguageSwitcher,
-  LARGE_TEXT_INIT_SCRIPT,
+  PREFS_INIT_SCRIPT,
+  GameBoard,
+  BoardThemePicker,
   LargeTextToggle,
   Panel,
 } from './index';
@@ -88,7 +90,25 @@ describe('ui components (server markup)', () => {
     expect(renderToStaticMarkup(<LargeTextToggle label="Large text" shortLabel="A+" />)).toContain(
       'aria-pressed="false"',
     );
-    expect(LARGE_TEXT_INIT_SCRIPT).toContain('mindorio:largeText');
+    expect(PREFS_INIT_SCRIPT).toContain('mindorio:largeText');
+    expect(PREFS_INIT_SCRIPT).toContain('mindorio:boardTheme');
+  });
+
+  it('GameBoard renders the wood rail, gold line and felt variable', () => {
+    const html = renderToStaticMarkup(<GameBoard label="Board">x</GameBoard>);
+    expect(html).toContain('bg-wood');
+    expect(html).toContain('border-gold');
+    expect(html).toContain('var(--felt)');
+    expect(html).toContain('aria-label="Board"');
+  });
+
+  it('BoardThemePicker offers red, green and navy with red selected by default', () => {
+    const html = renderToStaticMarkup(
+      <BoardThemePicker label="Table" names={{ red: 'Red', green: 'Green', navy: 'Navy' }} />,
+    );
+    expect(html).toContain('role="radiogroup"');
+    expect(html.match(/role="radio"/g)).toHaveLength(3);
+    expect(html).toMatch(/aria-checked="true"[^>]*aria-label="Red"/);
   });
 
   it('Panel renders a link card', () => {

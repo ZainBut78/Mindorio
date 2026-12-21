@@ -1,27 +1,30 @@
-import type { GameEngine, Seed } from '@mindorio/core';
+import type { Difficulty, GameEngine, Seed } from '@mindorio/core';
 
 /**
- * Typing engine — TYPES ONLY (Phase 1 skeleton, no game logic yet).
+ * Typing engine — types.
  * Typing-speed games and text scoring.
+ *
+ * Config, State and Move must be JSON-safe (no functions, Map, Set or Date): they are saved to
+ * localStorage and sent through the route registry.
  */
 export const ENGINE_ID = 'typing' as const;
 
-export type TypingMode = 'practice' | 'test';
-
-/** Options to start a game. Same seed + same config → same game. */
+/** Chosen per page/route in content/routes.json (`engine.config`). */
 export interface TypingConfig {
-  variant?: TypingMode;
-  seed: Seed;
+  mode: 'practice' | 'test';
+  /** Test length in seconds. */
+  durationSec?: number;
+  difficulty?: Difficulty;
 }
 
-/** Serialisable game state. Filled in when the engine is built. */
+/** Full game state. Replace the placeholder fields when you build the engine. */
 export interface TypingState {
   readonly seed: Seed;
 }
 
-/** A single player action. Filled in when the engine is built. */
+/** A single player action. Add your move kinds here (discriminated by `kind`). */
 export interface TypingMove {
-  readonly kind: string;
+  readonly kind: 'noop';
 }
 
 export type TypingEngine = GameEngine<TypingConfig, TypingState, TypingMove>;
