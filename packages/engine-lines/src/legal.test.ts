@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '@mindorio/core';
 import { linesEngine } from './engine';
-import { emptyBoard } from './board';
+import { emptyBoard, movingMakesLine } from './board';
+import { applyMove, legalMoves } from './moves';
 import { startingState } from './start';
 import { type Cell, type LinesState } from './types';
 
@@ -62,6 +63,26 @@ describe('hint', () => {
   it('gives null when no move exists', () => {
     const full = fullState();
     expect(linesEngine.hint?.(full)).toBeNull();
+  });
+});
+
+describe('movingMakesLine agrees with applying the move', () => {
+  it('for every legal move in a few real positions', () => {
+    for (const seed of [1, 2, 3]) {
+      const state = startingState(seed);
+      for (const m of legalMoves(state)) {
+        const scored = applyMove(state, m).score > state.score;
+        // A move that makes a line always scores. A move that does not may score only
+        // when the 3 new balls complete a line, so only the first direction is strict.
+        if (movingMakesLine(state.board, m.from, m.to)) expect(scored).toBe(true);
+      }
+    }
+  });
+
+  it('is true for the move that completes a row of 5', () => {
+    const state = stateWith({ 0: 2, 1: 2, 2: 2, 3: 2, 13: 2 });
+    expect(movingMakesLine(state.board, 13, 4)).toBe(true);
+    expect(movingMakesLine(state.board, 13, 22)).toBe(false);
   });
 });
 

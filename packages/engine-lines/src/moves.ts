@@ -1,5 +1,5 @@
 import { IllegalMoveError, createRng } from '@mindorio/core';
-import { clearLines, moveBall, NEXT_COUNT, reachableCells } from './board';
+import { clearLines, movingMakesLine, moveBall, NEXT_COUNT, reachableCells } from './board';
 import { drawColours, placeBalls } from './random';
 import { type LinesMove, type LinesState } from './types';
 
@@ -61,6 +61,6 @@ export function legalMoves(state: LinesState): LinesMove[] {
 /** A move that makes a line if there is one, otherwise any legal move. Null when no move exists. */
 export function hintMove(state: LinesState): LinesMove | null {
   const moves = legalMoves(state);
-  const lineMove = moves.find((move) => applyMove(state, move).score > state.score);
+  const lineMove = moves.find((move) => movingMakesLine(state.board, move.from, move.to));
   return lineMove ?? moves[0] ?? null;
 }

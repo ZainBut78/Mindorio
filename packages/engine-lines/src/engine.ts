@@ -2,16 +2,12 @@ import { ENGINE_ID, type LinesConfig, type LinesEngine, type LinesState } from '
 import { startingState } from './start';
 import { applyMove, hintMove, isValidMove, legalMoves } from './moves';
 import { isBoardFull } from './board';
+import { deserializeState, serializeState } from './save';
 
-/** 'skeleton' until every rule works; the engine is 'ready' after the last step. */
-export const ENGINE_STATUS: 'skeleton' | 'ready' = 'skeleton';
+/** Every rule is written and tested, so the engine is ready to be used on a page. */
+export const ENGINE_STATUS: 'skeleton' | 'ready' = 'ready';
 
 export const DEFAULT_CONFIG: LinesConfig = { mode: 'classic' };
-
-// Step 1 only defines the data shapes. Each method below is written in its own step.
-const notWritten = (name: string): never => {
-  throw new Error(`lines: ${name}() is not written yet`);
-};
 
 export const linesEngine: LinesEngine = {
   id: ENGINE_ID,
@@ -24,6 +20,6 @@ export const linesEngine: LinesEngine = {
   isWon: () => false,
   isLost: (state) => isBoardFull(state.board),
   score: (state) => state.score,
-  serialize: () => notWritten('serialize'),
-  deserialize: (): LinesState => notWritten('deserialize'),
+  serialize: serializeState,
+  deserialize: deserializeState,
 };

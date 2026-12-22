@@ -118,3 +118,42 @@ export function clearLines(board: readonly Cell[]): { board: Cell[]; removed: nu
 export function isBoardFull(board: readonly Cell[]): boolean {
   return emptyCellIndexes(board).length === 0;
 }
+
+/** How many balls of `colour` sit in a row from `start` in one direction, not counting `start`. */
+function sameColourSteps(
+  board: readonly Cell[],
+  start: number,
+  colour: number,
+  dRow: number,
+  dColumn: number,
+  vacated: number,
+): number {
+  let count = 0;
+  let row = Math.floor(start / BOARD_SIZE) + dRow;
+  let column = (start % BOARD_SIZE) + dColumn;
+  let index = indexAt(row, column);
+  // The ball's old cell (`vacated`) is empty by now, so the run stops there.
+  while (index !== null && index !== vacated && board[index] === colour) {
+    count += 1;
+    row += dRow;
+    column += dColumn;
+    index = indexAt(row, column);
+  }
+  return count;
+}
+
+/**
+ * True when moving the ball on `from` to `to` makes a line through `to`.
+ * Checks only the cells around `to`, so it is much faster than applying the move.
+ */
+export function movingMakesLine(board: readonly Cell[], from: number, to: number): boolean {
+  const colour = board[from];
+  if (typeof colour !== 'number') return false;
+  return DIRECTIONS.some(
+    ([dRow, dColumn]) =>
+      1 +
+        sameColourSteps(board, to, colour, dRow, dColumn, from) +
+        sameColourSteps(board, to, colour, -dRow, -dColumn, from) >=
+      LINE_LENGTH,
+  );
+}
