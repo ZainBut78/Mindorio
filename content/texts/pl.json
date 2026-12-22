@@ -1,1 +1,35 @@
-{}
+{
+  "game-lines": {
+    "lead": "Kulki (Color Lines) to darmowa łamigłówka na planszy 9×9. Przesuwaj kulki, ustawiaj pięć lub więcej kulek w jednym kolorze w linii i obserwuj, jak znikają. Gra kończy się dopiero, gdy plansza się zapełni, więc celem jest jak najwyższy wynik.",
+    "sections": [
+      {
+        "h2": "Jak grać w Kulki",
+        "paragraphs": [
+          "Kliknij kulkę, a potem puste pole, do którego może dojść. Kulka porusza się w górę, w dół, w lewo i w prawo, przechodząc tylko przez puste pola. Działa też klawiatura: strzałki przesuwają kursor, a Enter lub Spacja wybierają kulkę i ją przesuwają.",
+          "Pięć lub więcej kulek jednego koloru w rzędzie, w kolumnie albo po przekątnej znika i daje punkty. Ruch, który usuwa linię, nie dodaje nowych kulek. Każdy inny ruch dodaje trzy nowe kulki; jeśli utworzą linię, ona także zniknie.",
+          "Każda kulka ma oprócz koloru własny symbol, dzięki czemu można grać, nawet gdy trudno rozróżnić niektóre kolory. Trzy kolejne kolory zawsze widać na górze."
+        ]
+      },
+      {
+        "h2": "Wskazówki na wyższy wynik",
+        "paragraphs": [
+          "Zostaw wolne miejsca na planszy. Linie łatwiej zrobić, gdy droga do koloru jest czysta. Nie czekaj na idealną linię: mały ruch, który przygotowuje rząd czterech, często daje więcej punktów. Gdy utkniesz, użyj podpowiedzi."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy gra kiedyś się kończy?",
+        "a": "Tak, gdy plansza się zapełni. Nie ma wygranej: liczy się twój wynik i najlepszy wynik na tym urządzeniu."
+      },
+      {
+        "q": "Czy najlepszy wynik jest zapisywany?",
+        "a": "Tak, w przeglądarce na tym urządzeniu. Wyczyszczenie danych przeglądarki go usuwa."
+      },
+      {
+        "q": "Czy da się grać bez myszy?",
+        "a": "Tak. Strzałkami przesuwasz kursor, a Enterem lub Spacją wybierasz kulkę i ją przesuwasz."
+      }
+    ]
+  }
+}

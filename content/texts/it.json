@@ -1,1 +1,35 @@
-{}
+{
+  "game-lines": {
+    "lead": "Palline Colorate è un puzzle gratuito su un tabellone 9×9. Sposta le palline, allinea cinque o più palline dello stesso colore e guardale sparire. La partita finisce solo quando il tabellone è pieno: l’obiettivo è il punteggio più alto possibile.",
+    "sections": [
+      {
+        "h2": "Come si gioca a Palline Colorate",
+        "paragraphs": [
+          "Clicca una pallina, poi una casella vuota che può raggiungere. La pallina si muove in su, in giù, a destra e a sinistra, passando solo per caselle vuote. Anche la tastiera funziona: le frecce spostano il cursore, Invio o Spazio scelgono e spostano la pallina.",
+          "Cinque o più palline dello stesso colore in fila, in colonna o in diagonale spariscono e danno punti. Una mossa che elimina una linea non aggiunge palline. Le altre mosse ne aggiungono tre; se completano una linea, anche quella viene eliminata.",
+          "Ogni pallina ha un simbolo oltre al colore, così puoi seguire il gioco anche se alcuni colori sono difficili da distinguere. I tre colori successivi sono sempre mostrati in alto."
+        ]
+      },
+      {
+        "h2": "Consigli per un punteggio più alto",
+        "paragraphs": [
+          "Tieni il tabellone libero. È più facile fare linee quando il percorso verso un colore è sgombro. Non aspettare la linea perfetta: una piccola mossa che prepara una fila di quattro spesso dà più punti. Usa il suggerimento quando sei bloccato."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Palline Colorate finisce mai?",
+        "a": "Sì, quando il tabellone è pieno. Non c’è una vittoria: il gioco riguarda il tuo punteggio e il miglior punteggio su questo dispositivo."
+      },
+      {
+        "q": "Il miglior punteggio viene salvato?",
+        "a": "Sì, nel browser di questo dispositivo. Se cancelli i dati del browser, viene rimosso."
+      },
+      {
+        "q": "Posso giocare senza mouse?",
+        "a": "Sì. Usa le frecce per muovere il cursore, poi Invio o Spazio per scegliere una pallina e spostarla."
+      }
+    ]
+  }
+}

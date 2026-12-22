@@ -247,6 +247,60 @@
     }
   },
   {
+    "id": "game-lines",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "lines",
+      "config": {
+        "mode": "classic"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/color-lines",
+        "title": "Color Lines – Free 9×9 Ball Puzzle Online | Mindorio",
+        "description": "Play Color Lines free online. Line up five balls of one colour on a 9×9 board. No download or sign-up, and every colour has its own symbol.",
+        "h1": "Color Lines"
+      },
+      "tr": {
+        "slug": "oyunlar/renkli-toplar",
+        "title": "Renkli Toplar – Ücretsiz 9×9 Top Bulmacası | Mindorio",
+        "description": "Renkli Toplar’ı ücretsiz online oyna. 9×9 tahtada aynı renkten beş topu yan yana getir. İndirme ve üyelik yok, her rengin kendi sembolü var.",
+        "h1": "Renkli Toplar",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/palline-colorate",
+        "title": "Palline Colorate – Gioco Gratis 9×9 Online | Mindorio",
+        "description": "Gioca gratis a Palline Colorate online. Allinea cinque palline dello stesso colore su un tabellone 9×9. Senza download né registrazione, ogni colore ha il suo simbolo.",
+        "h1": "Palline colorate",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/kulki",
+        "title": "Kulki – Darmowa Gra Logiczna 9×9 Online | Mindorio",
+        "description": "Zagraj w Kulki (Color Lines) za darmo online. Ustaw pięć kulek jednego koloru w linii na planszy 9×9. Bez pobierania i rejestracji, każdy kolor ma swój symbol.",
+        "h1": "Kulki",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/bolinhas-coloridas",
+        "title": "Bolinhas Coloridas – Jogo Grátis 9×9 Online | Mindorio",
+        "description": "Jogue Bolinhas Coloridas (Color Lines) grátis online. Alinhe cinco bolinhas da mesma cor num tabuleiro 9×9. Sem download nem cadastro, cada cor tem seu símbolo.",
+        "h1": "Bolinhas coloridas",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/color-lines/",
+      "tr": "/tr/oyunlar/renkli-toplar/",
+      "it": "/it/giochi/palline-colorate/",
+      "pl": "/pl/gry/kulki/",
+      "pt-br": "/pt-br/jogos/bolinhas-coloridas/"
+    }
+  },
+  {
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",

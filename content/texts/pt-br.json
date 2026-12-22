@@ -1,1 +1,35 @@
-{}
+{
+  "game-lines": {
+    "lead": "Bolinhas Coloridas (Color Lines) é um quebra-cabeça grátis num tabuleiro 9×9. Mova as bolinhas, alinhe cinco ou mais da mesma cor e veja elas desaparecerem. O jogo termina só quando o tabuleiro enche, então o objetivo é a maior pontuação possível.",
+    "sections": [
+      {
+        "h2": "Como jogar Bolinhas Coloridas",
+        "paragraphs": [
+          "Clique numa bolinha e depois numa casa vazia que ela consiga alcançar. A bolinha anda para cima, para baixo, para a esquerda e para a direita, passando só por casas vazias. O teclado também funciona: as setas movem o cursor, e Enter ou Espaço escolhem e movem a bolinha.",
+          "Cinco ou mais bolinhas da mesma cor em linha, em coluna ou na diagonal desaparecem e dão pontos. Uma jogada que limpa uma linha não adiciona bolinhas novas. As outras jogadas adicionam três; se elas completarem uma linha, essa linha também sai.",
+          "Cada bolinha tem um símbolo além da cor, então dá para acompanhar o jogo mesmo com dificuldade para distinguir algumas cores. As três próximas cores aparecem sempre no topo."
+        ]
+      },
+      {
+        "h2": "Dicas para uma pontuação maior",
+        "paragraphs": [
+          "Deixe o tabuleiro aberto: é mais fácil formar linhas quando o caminho até uma cor está livre. Não espere a linha perfeita; um pequeno movimento que prepara uma sequência de quatro costuma render mais. Use a Dica quando travar."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bolinhas Coloridas tem fim?",
+        "a": "Sim, quando o tabuleiro enche. Não há vitória: o jogo é sobre a sua pontuação e a melhor pontuação neste aparelho."
+      },
+      {
+        "q": "A melhor pontuação fica salva?",
+        "a": "Sim, no navegador deste aparelho. Se você apagar os dados do navegador, ela é removida."
+      },
+      {
+        "q": "Dá para jogar sem mouse?",
+        "a": "Sim. Use as setas para mover o cursor e Enter ou Espaço para escolher uma bolinha e movê-la."
+      }
+    ]
+  }
+}

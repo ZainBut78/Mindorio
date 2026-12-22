@@ -247,5 +247,38 @@
         ]
       }
     ]
+  },
+  "game-lines": {
+    "lead": "Color Lines is a free puzzle on a 9×9 board. Move the balls, line up five or more of one colour, and watch them clear. The game ends only when the board is full, so the goal is the highest score you can make.",
+    "sections": [
+      {
+        "h2": "How to play Color Lines",
+        "paragraphs": [
+          "Click a ball, then an empty square it can reach. A ball moves up, down, left or right, passing only through empty squares. The keyboard works too: arrow keys move the cursor, and Enter or Space picks a ball and moves it.",
+          "Five or more balls of one colour in a row, column or diagonal disappear and score points. A move that clears a line adds no new balls. Any other move adds three new balls, and if they complete a line, that line clears too.",
+          "Every ball has a symbol as well as a colour, so you can follow the game even if some colours are hard for you to tell apart. The next three colours are always shown at the top."
+        ]
+      },
+      {
+        "h2": "Tips for a higher score",
+        "paragraphs": [
+          "Keep the board open. Lines are easiest to make when the path to a colour is clear. Do not wait for a perfect line: a small move that sets up a row of four often scores better. Use Hint when you are stuck."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does Color Lines ever end?",
+        "a": "Yes, when the board is full. There is no win, so the game is about your score and your best score on this device."
+      },
+      {
+        "q": "Is my best score saved?",
+        "a": "Yes, in this browser on this device. Clearing your browser data removes it."
+      },
+      {
+        "q": "Can I play without a mouse?",
+        "a": "Yes. Use the arrow keys to move the cursor, then Enter or Space to pick a ball and move it."
+      }
+    ]
   }
 }

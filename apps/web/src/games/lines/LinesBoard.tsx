@@ -16,7 +16,7 @@ export function Ball({ colour, className }: { colour: number; className?: string
     <span
       aria-hidden="true"
       className={cn(
-        'flex items-center justify-center rounded-full text-[0.85em] leading-none text-[#1b1b1b] shadow-[inset_0_-2px_3px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.5)]',
+        'flex items-center justify-center rounded-full text-[0.95rem] leading-none text-[#1b1b1b] shadow-[inset_0_-2px_3px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.5)]',
         className,
       )}
       style={{ background: style?.fill }}

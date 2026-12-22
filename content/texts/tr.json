@@ -1,1 +1,35 @@
-{}
+{
+  "game-lines": {
+    "lead": "Renkli Toplar, 9×9 tahtada oynanan ücretsiz bir bulmacadır. Topları hareket ettir, aynı renkten beş ya da daha fazla topu yan yana getir ve hepsinin silinişini izle. Oyun yalnızca tahta dolunca biter; amaç yapabileceğin en yüksek puandır.",
+    "sections": [
+      {
+        "h2": "Renkli Toplar nasıl oynanır",
+        "paragraphs": [
+          "Bir topa, sonra ulaşabildiğin boş bir kareye tıkla. Top yalnızca boş karelerden geçerek yukarı, aşağı, sağa ve sola gidebilir. Klavye de çalışır: ok tuşlarıyla imleci taşı, Enter veya Boşluk ile topu seçip taşı.",
+          "Yatay, dikey ya da çapraz olarak aynı renkten beş veya daha fazla top yan yana gelirse silinir ve puan verir. Hat temizleyen hamlede yeni top gelmez. Diğer hamlelerde üç yeni top çıkar; bu toplar bir hat tamamlarsa o hat da silinir.",
+          "Her topun rengine ek olarak bir sembolü vardır, böylece bazı renkleri ayırt etmekte zorlanıyorsan da oyunu takip edebilirsin. Sıradaki üç renk her zaman üstte gösterilir."
+        ]
+      },
+      {
+        "h2": "Daha yüksek puan için ipuçları",
+        "paragraphs": [
+          "Tahtayı açık tut. Bir rengin yoluna engel yoksa hat yapmak daha kolaydır. Mükemmel hattı beklemek yerine dörtlü bir dizilim hazırlayan küçük bir hamle çoğu zaman daha iyi puan verir. Takıldığında İpucu düğmesini kullan."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Renkli Toplar hiç biter mi?",
+        "a": "Evet, tahta dolduğunda biter. Kazanma yoktur; oyun puanın ve bu cihazdaki en yüksek puanın üzerinedir."
+      },
+      {
+        "q": "En yüksek puanım kaydedilir mi?",
+        "a": "Evet, bu cihazın bu tarayıcısında. Tarayıcı verilerini temizlersen silinir."
+      },
+      {
+        "q": "Fare olmadan oynayabilir miyim?",
+        "a": "Evet. Ok tuşlarıyla imleci taşı, ardından Enter veya Boşluk ile topu seçip taşı."
+      }
+    ]
+  }
+}
