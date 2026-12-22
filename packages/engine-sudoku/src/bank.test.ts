@@ -17,7 +17,7 @@ describe('puzzle bank files', () => {
   it('have 100 puzzles per level, each level named as in the bank', () => {
     for (const file of FILES) {
       expect(file.puzzles).toHaveLength(100);
-      expect(puzzleBank(file.level as Difficulty)).toEqual(file.puzzles);
+      expect(puzzleBank('classic', file.level as Difficulty)).toEqual(file.puzzles);
     }
   });
 

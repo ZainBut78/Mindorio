@@ -382,6 +382,9 @@ importers:
       sudoku-core:
         specifier: 4.1.1
         version: 4.1.1
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
