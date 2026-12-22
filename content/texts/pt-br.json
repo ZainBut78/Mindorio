@@ -85,5 +85,51 @@
         "a": "Sim. A partida fica salva neste aparelho e você retoma do ponto em que parou."
       }
     ]
+  },
+  "game-sudoku-killer": {
+    "lead": "O Killer Sudoku junta sudoku e somas simples. A grade é dividida em grupos tracejados, chamados gaiolas, e cada gaiola mostra a soma dos seus números. Neste nível médio você começa com poucos números, então as somas são as dicas mais importantes.",
+    "sections": [
+      {
+        "h2": "Regras do Killer Sudoku",
+        "paragraphs": [
+          "As regras clássicas continuam valendo: cada linha, cada coluna e cada quadrado 3×3 tem os números de 1 a 9, uma vez cada. O killer traz mais duas. Os números de uma gaiola precisam dar a soma escrita em letra pequena no canto superior esquerdo, e nenhum número pode se repetir na mesma gaiola.",
+          "Nestes quebra-cabeças médios, uma gaiola tem de duas a quatro casas. Ela pode ficar em um só quadrado ou passar para o quadrado ao lado. Ao escolher uma casa, a gaiola inteira fica destacada, e você vê na hora quais casas dividem a mesma soma."
+        ]
+      },
+      {
+        "h2": "Somas que vale a pena decorar",
+        "paragraphs": [
+          "Algumas somas só podem ser feitas de um jeito. Uma gaiola de duas casas com soma 3 é sempre 1 e 2. Com soma 4, é sempre 1 e 3, porque 2 e 2 seria repetição. Entre as somas altas, 16 é 7 e 9, e 17 é 8 e 9.",
+          "Com três casas acontece o mesmo: 6 é 1, 2 e 3; 7 é 1, 2 e 4; 23 é 6, 8 e 9; 24 é 7, 8 e 9. Talvez você ainda não saiba a ordem, mas já sabe que esses números estão ocupados. Se a gaiola fica em uma única linha, elimine-os das outras casas dessa linha."
+        ]
+      },
+      {
+        "h2": "A regra do 45",
+        "paragraphs": [
+          "Os números de 1 a 9 somam 45, então cada linha, coluna e quadrado também soma 45. Procure um quadrado em que as gaiolas se encaixam quase perfeitamente. Se elas cobrem oito das nove casas e somam 38, a última casa é 7.",
+          "O contrário também funciona. Se as gaiolas enchem o quadrado e uma casa fica para fora, some tudo e tire 45. O que sobra é o número da casa de fora."
+        ]
+      },
+      {
+        "h2": "Como começar",
+        "paragraphs": [
+          "Ligue as notas e marque as gaiolas que têm só uma combinação possível. Depois, teste a regra do 45 nos quadrados da borda. Quando você coloca um número, ele sai das notas da linha, da coluna, do quadrado e da gaiola. Se travar, escolha uma casa e aperte Dica."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Um número pode se repetir dentro da gaiola?",
+        "a": "Não. Todos os números de uma gaiola são diferentes, mesmo quando ela ocupa dois quadrados."
+      },
+      {
+        "q": "Preciso chutar?",
+        "a": "Não. Cada quebra-cabeça foi conferido e tem exatamente uma solução. A lógica basta."
+      },
+      {
+        "q": "Killer Sudoku é mais difícil que o sudoku clássico?",
+        "a": "É diferente. Você começa com menos números, mas cada soma é uma dica a mais. Se você sabe somar até 45, já pode jogar."
+      }
+    ]
   }
 }

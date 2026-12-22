@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { LOCALES, pathOf, registry } from './registry';
 
-const BOARD_GAMES = ['game-lines', 'game-sudoku'];
+const BOARD_GAMES = ['game-lines', 'game-sudoku', 'game-sudoku-killer'];
 const entryOf = (id: string) => registry.find((entry) => entry.id === id)!;
 
 async function boxOf(locator: Locator) {

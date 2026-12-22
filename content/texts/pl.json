@@ -58,5 +58,51 @@
         "a": "Nie. Gra działa w przeglądarce i zapisuje postęp na tym urządzeniu."
       }
     ]
+  },
+  "game-sudoku-killer": {
+    "lead": "Killer Sudoku łączy sudoku z prostym dodawaniem. Plansza jest podzielona na obszary z przerywaną linią, zwane klatkami, a każda klatka pokazuje sumę swoich cyfr. Na tym średnim poziomie dostajesz tylko kilka cyfr na start, więc najważniejszą wskazówką są sumy.",
+    "sections": [
+      {
+        "h2": "Zasady Killer Sudoku",
+        "paragraphs": [
+          "Klasyczne zasady nadal obowiązują: w każdym wierszu, każdej kolumnie i każdym kwadracie 3×3 cyfry od 1 do 9 występują po jednym razie. Killer dodaje dwie reguły. Cyfry w klatce muszą dać sumę zapisaną małą liczbą w jej lewym górnym rogu. W jednej klatce żadna cyfra nie może się powtórzyć.",
+          "W tych łamigłówkach klatka ma od dwóch do czterech pól. Może leżeć w jednym kwadracie albo przechodzić do sąsiedniego. Gdy wybierzesz pole, podświetli się cała jego klatka, więc od razu widzisz, które pola mają wspólną sumę."
+        ]
+      },
+      {
+        "h2": "Sumy, które warto znać",
+        "paragraphs": [
+          "Niektóre sumy da się ułożyć tylko w jeden sposób. Klatka z dwóch pól o sumie 3 to zawsze 1 i 2. Suma 4 to zawsze 1 i 3, bo 2 i 2 byłoby powtórzeniem. Wśród dużych sum 16 to 7 i 9, a 17 to 8 i 9.",
+          "Z trzema polami jest podobnie: 6 to 1, 2 i 3; 7 to 1, 2 i 4; 23 to 6, 8 i 9; 24 to 7, 8 i 9. Kolejności możesz jeszcze nie znać, ale wiesz, że te cyfry są już zajęte. Jeśli klatka leży w jednym wierszu, wykreśl je z pozostałych pól tego wiersza."
+        ]
+      },
+      {
+        "h2": "Zasada 45",
+        "paragraphs": [
+          "Suma cyfr od 1 do 9 wynosi 45, więc każdy wiersz, każda kolumna i każdy kwadrat daje razem 45. Poszukaj kwadratu, do którego klatki pasują prawie idealnie. Jeśli zajmują osiem z dziewięciu pól i mają sumę 38, w ostatnim polu jest 7.",
+          "Działa to też w drugą stronę. Jeśli klatki wypełniają kwadrat, a jedno pole wystaje, dodaj ich sumy i odejmij 45. Wynik to cyfra w polu na zewnątrz."
+        ]
+      },
+      {
+        "h2": "Od czego zacząć",
+        "paragraphs": [
+          "Włącz notatki i zaznacz klatki, które mają tylko jedną możliwą kombinację. Potem sprawdź zasadę 45 na kwadratach przy brzegu. Gdy wpiszesz cyfrę, zniknie ona z notatek w swoim wierszu, kolumnie, kwadracie i klatce. Jeśli utkniesz, wybierz pole i użyj podpowiedzi."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy cyfra może się powtórzyć w klatce?",
+        "a": "Nie. Wszystkie cyfry w klatce są różne, nawet gdy klatka leży w dwóch kwadratach."
+      },
+      {
+        "q": "Czy trzeba zgadywać?",
+        "a": "Nie. Każda łamigłówka została sprawdzona i ma dokładnie jedno rozwiązanie. Wystarczy logika."
+      },
+      {
+        "q": "Czy Killer Sudoku jest trudniejsze od klasycznego?",
+        "a": "Jest inne. Na początku masz mniej cyfr, ale każda suma to dodatkowa wskazówka. Jeśli umiesz dodawać do 45, możesz grać."
+      }
+    ]
   }
 }

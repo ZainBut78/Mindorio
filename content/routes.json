@@ -478,6 +478,62 @@
     }
   },
   {
+    "id": "game-sudoku-killer",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "variant": "killer",
+        "difficulty": "medium",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/killer-sudoku",
+        "title": "Killer Sudoku Online Free – Play with Cage Sums | Mindorio",
+        "description": "Play Killer Sudoku online free. Cages with sums, pencil notes and hints, and one solution per puzzle. Learn the rules, cage tips and the rule of 45.",
+        "h1": "Killer Sudoku"
+      },
+      "tr": {
+        "slug": "oyunlar/killer-sudoku",
+        "title": "Killer Sudoku Oyna – Ücretsiz Kafesli Sudoku | Mindorio",
+        "description": "Killer Sudoku’yu ücretsiz online oyna. Toplamlı kafesler, notlar ve ipuçları; her bulmacanın tek çözümü var. Kuralları ve 45 kuralını öğren.",
+        "h1": "Killer Sudoku",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/killer-sudoku",
+        "title": "Killer Sudoku Online Gratis – Gabbie e Somme | Mindorio",
+        "description": "Gioca a Killer Sudoku online gratis: gabbie con somme, note e suggerimenti, una sola soluzione. Scopri le regole, i trucchi e la regola del 45.",
+        "h1": "Killer Sudoku",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/killer-sudoku",
+        "title": "Killer Sudoku Online Za Darmo – Klatki i Sumy | Mindorio",
+        "description": "Zagraj w Killer Sudoku online za darmo: klatki z sumami, notatki i podpowiedzi, jedno rozwiązanie. Poznaj zasady, sztuczki i zasadę 45.",
+        "h1": "Killer Sudoku",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/killer-sudoku",
+        "title": "Killer Sudoku Online Grátis – Gaiolas e Somas | Mindorio",
+        "description": "Jogue Killer Sudoku online grátis: gaiolas com somas, notas e dicas, com uma única solução. Aprenda as regras, os truques e a regra do 45.",
+        "h1": "Killer Sudoku",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/killer-sudoku/",
+      "tr": "/tr/oyunlar/killer-sudoku/",
+      "it": "/it/giochi/killer-sudoku/",
+      "pl": "/pl/gry/killer-sudoku/",
+      "pt-br": "/pt-br/jogos/killer-sudoku/"
+    }
+  },
+  {
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",

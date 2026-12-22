@@ -127,6 +127,20 @@ describe('page bodies', () => {
     }
   });
 
+  it('the killer page has 300 to 500 words of text in every locale', () => {
+    for (const locale of LOCALES) {
+      const text = textBundles[locale]['game-sudoku-killer']!;
+      const parts = [
+        text.lead,
+        ...text.sections.flatMap((section) => [section.h2, ...section.paragraphs]),
+        ...(text.faq ?? []).flatMap((item) => [item.q, item.a]),
+      ];
+      const words = parts.join(' ').split(/\s+/).length;
+      expect(words, locale).toBeGreaterThanOrEqual(300);
+      expect(words, locale).toBeLessThanOrEqual(500);
+    }
+  });
+
   it('no two pages share the same lead text in one locale', () => {
     for (const locale of LOCALES) {
       const leads = Object.values(textBundles[locale]).map((text) => text.lead);

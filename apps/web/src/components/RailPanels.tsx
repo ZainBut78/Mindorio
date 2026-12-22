@@ -18,7 +18,7 @@ export async function SiteRail({ locale }: { locale: Locale }) {
 
   const challenges = [
     { label: t('todaySpider'), to: href('hub-games', locale) },
-    { label: t('todayKiller'), to: href('hub-games', locale) },
+    { label: t('todayKiller'), to: href('game-sudoku-killer', locale) },
     { label: t('todayRiddle'), to: href('quiz-riddles', locale) },
   ];
 

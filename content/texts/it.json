@@ -112,5 +112,51 @@
         "a": "Sì. La partita viene salvata su questo dispositivo e puoi riprenderla dal punto in cui l’hai lasciata."
       }
     ]
+  },
+  "game-sudoku-killer": {
+    "lead": "Il Killer Sudoku unisce il sudoku a semplici addizioni. La griglia è divisa in gruppi tratteggiati, chiamati gabbie, e ogni gabbia mostra la somma delle sue cifre. In questo livello medio le cifre iniziali sono poche: gli indizi veri sono le somme.",
+    "sections": [
+      {
+        "h2": "Le regole del Killer Sudoku",
+        "paragraphs": [
+          "Le regole classiche restano: ogni riga, ogni colonna e ogni riquadro 3×3 contiene le cifre da 1 a 9 una sola volta. Il killer ne aggiunge due. Le cifre di una gabbia devono dare la somma scritta in piccolo nell’angolo in alto a sinistra, e nella stessa gabbia nessuna cifra può ripetersi.",
+          "In questi puzzle medi una gabbia ha da due a quattro caselle. Può stare dentro un solo riquadro oppure passare in quello vicino. Quando scegli una casella si illumina tutta la sua gabbia, così vedi subito quali caselle condividono la somma."
+        ]
+      },
+      {
+        "h2": "Le somme da ricordare",
+        "paragraphs": [
+          "Alcune somme si ottengono in un solo modo. Una gabbia di due caselle con somma 3 è sempre 1 e 2. Con somma 4 è sempre 1 e 3, perché 2 e 2 sarebbe una ripetizione. Tra le somme alte, 16 è 7 e 9, mentre 17 è 8 e 9.",
+          "Con tre caselle vale lo stesso: 6 è 1, 2 e 3; 7 è 1, 2 e 4; 23 è 6, 8 e 9; 24 è 7, 8 e 9. Forse non conosci ancora l’ordine, ma sai che quelle cifre sono già impegnate. Se la gabbia sta in una sola riga, puoi escluderle dal resto della riga."
+        ]
+      },
+      {
+        "h2": "La regola del 45",
+        "paragraphs": [
+          "Le cifre da 1 a 9 sommate danno 45, quindi ogni riga, colonna e riquadro vale 45. Cerca un riquadro in cui le gabbie entrano quasi perfettamente. Se coprono otto caselle su nove e la loro somma è 38, l’ultima casella è un 7.",
+          "Funziona anche al contrario. Se le gabbie riempiono il riquadro e una casella sporge, somma tutto e togli 45: il resto è la cifra della casella esterna."
+        ]
+      },
+      {
+        "h2": "Da dove cominciare",
+        "paragraphs": [
+          "Attiva le note e segna le gabbie che hanno una sola combinazione possibile. Poi prova la regola del 45 sui riquadri ai bordi. Quando inserisci una cifra, questa sparisce dalle note della sua riga, colonna, riquadro e gabbia. Se sei bloccato, scegli una casella e premi Suggerimento."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Una cifra può ripetersi nella stessa gabbia?",
+        "a": "No. Le cifre di una gabbia sono tutte diverse, anche quando la gabbia attraversa due riquadri."
+      },
+      {
+        "q": "Bisogna tirare a indovinare?",
+        "a": "No. Ogni puzzle è stato controllato e ha una sola soluzione: basta la logica."
+      },
+      {
+        "q": "Il Killer Sudoku è più difficile del sudoku classico?",
+        "a": "È diverso. Parti con meno cifre, ma ogni somma è un indizio in più. Se sai sommare fino a 45, puoi giocare."
+      }
+    ]
   }
 }

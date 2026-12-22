@@ -112,5 +112,51 @@
         "a": "Evet. Oyun bu cihazda kaydedilir ve kaldığın yerden devam edebilirsin."
       }
     ]
+  },
+  "game-sudoku-killer": {
+    "lead": "Killer Sudoku, sudokuyu basit toplama işlemiyle birleştirir. Tahta, kesik çizgili kafeslere bölünür ve her kafes, içindeki rakamların toplamını gösterir. Bu orta seviyede başlangıçta yalnızca birkaç rakam verilir; asıl ipuçları toplamlardır.",
+    "sections": [
+      {
+        "h2": "Killer Sudoku kuralları",
+        "paragraphs": [
+          "Klasik kurallar aynen geçerlidir: her satırda, her sütunda ve her 3×3 kutuda 1’den 9’a kadar rakamlar birer kez bulunur. Killer iki kural daha ekler. Bir kafesteki rakamların toplamı, sol üst köşedeki küçük sayıya eşit olmalıdır. Ayrıca aynı kafeste hiçbir rakam tekrar edemez.",
+          "Bu orta seviye bulmacalarda bir kafes iki, üç ya da dört hücreden oluşur. Kafes tek bir kutuda kalabilir veya yandaki kutuya geçebilir. Bir hücre seçtiğinde bütün kafesi renklenir; böylece hangi hücrelerin aynı toplamı paylaştığını hemen görürsün."
+        ]
+      },
+      {
+        "h2": "Ezberlemeye değer toplamlar",
+        "paragraphs": [
+          "Bazı toplamların tek bir yolu vardır. İki hücreli ve toplamı 3 olan kafes her zaman 1 ve 2’dir. Toplam 4 ise 1 ve 3 olur, çünkü 2 ile 2 tekrar sayılır. Büyük toplamlarda 16 her zaman 7 ve 9, 17 ise 8 ve 9’dur.",
+          "Üç hücrede de durum benzerdir: 6 için 1, 2, 3; 7 için 1, 2, 4; 23 için 6, 8, 9; 24 için 7, 8, 9. Sırayı henüz bilmesen de bu rakamların nereye ait olduğunu bilirsin. Kafes tek bir satırdaysa, o satırdaki diğer hücrelerden bu rakamları silebilirsin."
+        ]
+      },
+      {
+        "h2": "45 kuralı",
+        "paragraphs": [
+          "1’den 9’a kadar rakamların toplamı 45’tir. Yani her satırın, sütunun ve kutunun toplamı 45 eder. Kafeslerin neredeyse tam oturduğu bir kutu ara. Kafesler dokuz hücrenin sekizini kaplıyor ve toplamları 38 ediyorsa, kalan hücre 7’dir.",
+          "Tersi de işe yarar. Kafesler kutuyu dolduruyor ve bir hücre dışarı taşıyorsa, toplamlardan 45 çıkar. Kalan sayı, dışarıdaki hücrenin rakamıdır."
+        ]
+      },
+      {
+        "h2": "Nereden başlamalı?",
+        "paragraphs": [
+          "Notları aç ve tek kombinasyonu olan kafesleri işaretle. Ardından kenardaki kutularda 45 kuralını dene. Bir rakam yerleştirdiğinde, o rakam aynı satır, sütun, kutu ve kafesteki notlardan silinir. Takılırsan bir hücre seç ve İpucu düğmesine bas."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bir kafeste aynı rakam iki kez olabilir mi?",
+        "a": "Hayır. Kafes iki kutuya yayılsa bile içindeki rakamların hepsi farklıdır."
+      },
+      {
+        "q": "Tahmin etmem gerekir mi?",
+        "a": "Hayır. Buradaki her bulmacanın tek bir çözümü olduğu kontrol edildi. Mantık yeterlidir."
+      },
+      {
+        "q": "Killer Sudoku klasik sudokudan daha mı zor?",
+        "a": "Farklıdır. Başlangıçta daha az rakam vardır, ama her toplam ek bir ipucudur. 45’e kadar toplama yapabiliyorsan oynayabilirsin."
+      }
+    ]
   }
 }

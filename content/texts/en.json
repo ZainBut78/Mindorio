@@ -364,5 +364,51 @@
         "a": "Yes. Erase the square, or press Undo to take back the last move."
       }
     ]
+  },
+  "game-sudoku-killer": {
+    "lead": "Killer Sudoku mixes sudoku with simple addition. The grid is cut into dashed groups called cages, and each cage shows the sum of its digits. This medium level gives you only a few starting digits, so the sums do most of the talking.",
+    "sections": [
+      {
+        "h2": "Killer Sudoku rules",
+        "paragraphs": [
+          "The classic rules still count: every row, every column and every 3×3 box holds the digits 1 to 9 once each. Killer adds two rules. The digits in a cage must add up to the small number in its top-left corner, and no digit may appear twice in the same cage.",
+          "In these medium puzzles a cage has two to four cells. A cage can lie inside one box or cross into the next. Select any cell and its whole cage lights up, so you always see which cells share a sum."
+        ]
+      },
+      {
+        "h2": "Cage sums worth knowing",
+        "paragraphs": [
+          "Some sums can be made in only one way. A 2-cell cage of 3 is always 1 and 2, and a 2-cell cage of 4 is always 1 and 3, because 2 and 2 would repeat. At the high end, 16 is 7 and 9, and 17 is 8 and 9.",
+          "Three cells work the same way: 6 is 1, 2 and 3; 7 is 1, 2 and 4; 23 is 6, 8 and 9; 24 is 7, 8 and 9. You may not know the order yet, but you know those digits are used up. If the cage lies in one row, no other cell of that row can have them."
+        ]
+      },
+      {
+        "h2": "The rule of 45",
+        "paragraphs": [
+          "The digits 1 to 9 add up to 45, so every row, column and box has a total of 45. Look for a box where the cages fit almost exactly. If they cover eight of its nine cells and add up to 38, the last cell must be 7.",
+          "It also works the other way. If the cages fill the box and one cell sticks out, add them up and take away 45. What is left is the digit in the cell outside."
+        ]
+      },
+      {
+        "h2": "A good way to start",
+        "paragraphs": [
+          "Turn on notes and mark the cages with only one possible combination. Then use the rule of 45 on the boxes at the edge. When you place a digit, it is removed from the notes in its row, column, box and cage. If you are stuck, select a cell and press Hint to fill it."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a digit repeat inside a cage?",
+        "a": "No. All digits in a cage are different, even when the cage crosses two boxes."
+      },
+      {
+        "q": "Do I have to guess?",
+        "a": "No. Every puzzle here was checked to have exactly one solution, so logic is enough."
+      },
+      {
+        "q": "Is Killer Sudoku harder than classic sudoku?",
+        "a": "It is different. There are fewer starting digits, but each sum is an extra clue. If you can add up to 45, you can play."
+      }
+    ]
   }
 }
