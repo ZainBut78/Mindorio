@@ -90,5 +90,21 @@
     "demoNote": "Tavolo dimostrativo in attesa del motore vero.",
     "demoAdd": "Distribuisci la carta successiva",
     "demoProgress": "{done} carte su {total} distribuite"
+  },
+  "lines": {
+    "colour0": "Avorio",
+    "colour1": "Oro",
+    "colour2": "Blu",
+    "colour3": "Verde",
+    "colour4": "Arancio",
+    "colour5": "Viola",
+    "colour6": "Turchese",
+    "empty": "vuota",
+    "nextColours": "Prossimi",
+    "finalScore": "Punteggio",
+    "bestScore": "Miglior punteggio",
+    "gameOver": "Tabellone pieno. Partita finita.",
+    "howTo": "Clicca una pallina, poi una casella vuota che può raggiungere. Tastiera: le frecce spostano, Invio o Spazio selezionano o spostano, Esc annulla.",
+    "cell": "Riga {row}, colonna {column}: {state}"
   }
 }

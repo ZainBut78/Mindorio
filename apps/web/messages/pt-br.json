@@ -90,5 +90,21 @@
     "demoNote": "Mesa de demonstração enquanto o motor real é feito.",
     "demoAdd": "Distribuir a próxima carta",
     "demoProgress": "{done} de {total} cartas distribuídas"
+  },
+  "lines": {
+    "colour0": "Marfim",
+    "colour1": "Dourado",
+    "colour2": "Azul",
+    "colour3": "Verde",
+    "colour4": "Laranja",
+    "colour5": "Roxo",
+    "colour6": "Turquesa",
+    "empty": "vazia",
+    "nextColours": "Próximas",
+    "finalScore": "Pontuação",
+    "bestScore": "Melhor pontuação",
+    "gameOver": "Tabuleiro cheio. Fim de jogo.",
+    "howTo": "Clique numa bola e depois numa casa vazia que ela alcance. Teclado: as setas movem, Enter ou Espaço escolhem ou movem, Esc cancela.",
+    "cell": "Linha {row}, coluna {column}: {state}"
   }
 }

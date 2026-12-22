@@ -64,10 +64,11 @@ function isSavedGame(x: unknown): x is SavedGame {
  * The reference binding between a `GameEngine` and the UI. Every game island uses it:
  *  - state lives in the core zustand shell (timer, undo/redo, moves),
  *  - progress is saved to localStorage after every move (core storage helpers, "mindorio:" prefix),
- *  - winning records the result + today's streak.
+ *  - a finished game (won, or lost for endless games) records its result and stops the clock;
+ *    a win also counts for today's streak.
  *
- * The first render (server and client) is a fixed-seed idle game so static HTML and hydration agree;
- * a saved game is restored right after mount.
+ * The first render (server and client) is a fixed-seed idle game so static HTML and hydration agree.
+ * After mount, a saved game is restored, or a new random game starts when there is no usable save.
  */
 export function useGameSession<Config, State, Move>({
   engine,
@@ -89,10 +90,17 @@ export function useGameSession<Config, State, Move>({
 
   const clearSave = useCallback(() => storageRemove(saveKey(gameId)), [gameId]);
 
-  // Restore a saved game once, after mount.
-  useEffect(() => {
-    const saved = storageGetJSON<unknown>(saveKey(gameId), null);
-    if (isSavedGame(saved) && saved.cfg === cfgKey) {
+  const newGame = useCallback(() => {
+    const seed = freshSeed();
+    seedRef.current = seed;
+    clearSave();
+    setHint(null);
+    shell.getState().reset(engine.create(config, seed));
+  }, [engine, config, shell, clearSave]);
+
+  /** Puts a saved game back into the shell. Returns false when the save cannot be used. */
+  const restoreSaved = useCallback(
+    (saved: SavedGame): boolean => {
       try {
         const state = engine.deserialize(saved.state);
         seedRef.current = saved.seed;
@@ -103,12 +111,25 @@ export function useGameSession<Config, State, Move>({
           elapsedMs: saved.elapsedMs,
           status: saved.status,
         });
+        return true;
       } catch {
-        clearSave(); // corrupt save: start clean
+        return false;
       }
-    }
+    },
+    [engine, shell],
+  );
+
+  // After mount: restore the saved game, or start a random one when there is no usable save.
+  // Runs once: a parent re-render must never reset a game in progress.
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    const saved = storageGetJSON<unknown>(saveKey(gameId), null);
+    const usable = isSavedGame(saved) && saved.cfg === cfgKey && restoreSaved(saved);
+    if (!usable) newGame();
     setReady(true);
-  }, [engine, shell, gameId, cfgKey, clearSave]);
+  }, [gameId, cfgKey, restoreSaved, newGame]);
 
   // Save progress after every change (never before the restore ran, never once won).
   useEffect(() => {
@@ -142,43 +163,44 @@ export function useGameSession<Config, State, Move>({
     };
   }, [status, shell]);
 
-  const newGame = useCallback(() => {
-    const seed = freshSeed();
-    seedRef.current = seed;
-    clearSave();
-    setHint(null);
-    shell.getState().reset(engine.create(config, seed));
-  }, [engine, config, shell, clearSave]);
+  /** Ends the game: stops the clock, stores the result, and clears the save. */
+  const finishGame = useCallback(
+    (won: boolean) => {
+      const after = shell.getState();
+      if (won) after.win();
+      else after.pause();
+      const result: ResultSummary = {
+        gameId,
+        engine: engine.id satisfies EngineId,
+        won,
+        score: engine.score(after.present),
+        moves: after.moves,
+        durationMs: after.elapsedMs,
+        seed: seedRef.current,
+        ...(difficulty ? { difficulty } : {}),
+        finishedAt: new Date().toISOString(),
+      };
+      storageSetJSON(resultKey(gameId), result);
+      if (won) recordActivity();
+      clearSave();
+    },
+    [engine, shell, gameId, difficulty, clearSave],
+  );
 
   const play = useCallback(
     (move: Move): boolean => {
       const s = shell.getState();
-      if (s.status === 'won' || !engine.isValidMove(s.present, move)) return false;
+      if (s.status === 'won' || engine.isLost?.(s.present) === true) return false;
+      if (!engine.isValidMove(s.present, move)) return false;
       if (s.status === 'paused') s.resume();
       const next = engine.apply(s.present, move);
       shell.getState().commit(next, engine.score(next) - engine.score(s.present));
       setHint(null);
-      if (engine.isWon(next)) {
-        const after = shell.getState();
-        after.win();
-        const result: ResultSummary = {
-          gameId,
-          engine: engine.id satisfies EngineId,
-          won: true,
-          score: engine.score(next),
-          moves: after.moves,
-          durationMs: shell.getState().elapsedMs,
-          seed: seedRef.current,
-          ...(difficulty ? { difficulty } : {}),
-          finishedAt: new Date().toISOString(),
-        };
-        storageSetJSON(resultKey(gameId), result);
-        recordActivity();
-        clearSave();
-      }
+      if (engine.isWon(next)) finishGame(true);
+      else if (engine.isLost?.(next) === true) finishGame(false);
       return true;
     },
-    [engine, shell, gameId, difficulty, clearSave],
+    [engine, shell, finishGame],
   );
 
   const undo = useCallback(() => {

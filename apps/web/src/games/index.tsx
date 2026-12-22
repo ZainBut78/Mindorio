@@ -2,7 +2,10 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import type { Locale } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
+import { DEFAULT_CONFIG } from '@mindorio/engine-lines';
 import { KlondikeIsland } from './klondike/KlondikeIsland';
+import { LinesIsland } from './lines/LinesIsland';
+import { getLinesLabels } from './lines/labels';
 import { getGameLabels } from './labels';
 
 /**
@@ -25,6 +28,15 @@ export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promi
           config={{ maxTarget: engine.config['drawCount'] === 3 ? 8 : 6 }}
           labels={labels}
           extra={{ note: t('demoNote'), add: t('demoAdd'), progress: t('demoProgress') }}
+        />
+      );
+    case 'lines':
+      return (
+        <LinesIsland
+          gameId={entry.id}
+          config={DEFAULT_CONFIG}
+          labels={labels}
+          text={await getLinesLabels(locale)}
         />
       );
     default:

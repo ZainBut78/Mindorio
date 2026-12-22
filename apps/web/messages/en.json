@@ -86,5 +86,21 @@
     "demoNote": "Demo board while the real engine is being built.",
     "demoAdd": "Deal next card",
     "demoProgress": "{done} of {total} cards dealt"
+  },
+  "lines": {
+    "colour0": "Ivory",
+    "colour1": "Gold",
+    "colour2": "Blue",
+    "colour3": "Green",
+    "colour4": "Orange",
+    "colour5": "Purple",
+    "colour6": "Teal",
+    "empty": "empty",
+    "nextColours": "Next",
+    "finalScore": "Score",
+    "bestScore": "Best score",
+    "gameOver": "Board full. Game over.",
+    "howTo": "Click a ball, then an empty cell it can reach. Keyboard: arrow keys move, Enter or Space picks or moves, Escape cancels.",
+    "cell": "Row {row}, column {column}: {state}"
   }
 }

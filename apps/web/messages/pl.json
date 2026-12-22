@@ -90,5 +90,21 @@
     "demoNote": "Plansza demonstracyjna, dopóki powstaje prawdziwy silnik.",
     "demoAdd": "Rozdaj kolejną kartę",
     "demoProgress": "Rozdano {done} z {total} kart"
+  },
+  "lines": {
+    "colour0": "Kość słoniowa",
+    "colour1": "Złoty",
+    "colour2": "Niebieski",
+    "colour3": "Zielony",
+    "colour4": "Pomarańczowy",
+    "colour5": "Fioletowy",
+    "colour6": "Turkusowy",
+    "empty": "puste",
+    "nextColours": "Następne",
+    "finalScore": "Wynik",
+    "bestScore": "Najlepszy wynik",
+    "gameOver": "Plansza pełna. Koniec gry.",
+    "howTo": "Kliknij kulkę, potem puste pole, do którego może dojść. Klawiatura: strzałki przesuwają, Enter lub Spacja wybiera albo przesuwa, Esc anuluje.",
+    "cell": "Wiersz {row}, kolumna {column}: {state}"
   }
 }

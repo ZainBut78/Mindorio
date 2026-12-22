@@ -15,18 +15,22 @@ function formatTime(ms: number): string {
 /**
  * Standard chrome around every game: toolbar (new / undo / hint / pause, stats, table colour)
  * above the casino-table board. The engine-specific view is passed as `children`.
+ * `endInfo` adds game-specific text (for example the score) to the end screen.
  * Rendered inside <GameLayout game={…}>; everything around it stays server-rendered.
  */
 export function GameFrame<State, Move>({
   session,
   labels,
+  endInfo,
   children,
 }: {
   session: GameSession<State, Move>;
   labels: GameLabels;
+  endInfo?: ReactNode;
   children: ReactNode;
 }) {
   const { status, won, lost } = session;
+  const ended = won || lost;
   const paused = status === 'paused';
   const live = status === 'running' || paused;
 
@@ -34,15 +38,15 @@ export function GameFrame<State, Move>({
     <div className="flex flex-col gap-3">
       <GameToolbar label={labels.controls}>
         <Button onClick={session.newGame}>{labels.newGame}</Button>
-        <Button onClick={session.undo} disabled={!session.canUndo || won}>
+        <Button onClick={session.undo} disabled={!session.canUndo || ended}>
           {labels.undo}
         </Button>
         {session.canHint ? (
-          <Button onClick={session.showHint} disabled={won || paused}>
+          <Button onClick={session.showHint} disabled={ended || paused}>
             {labels.hint}
           </Button>
         ) : null}
-        <Button onClick={session.togglePause} disabled={!live}>
+        <Button onClick={session.togglePause} disabled={!live || ended}>
           {paused ? labels.resume : labels.pause}
         </Button>
         <div className="ml-auto flex flex-wrap items-center gap-x-5 text-sm text-muted">
@@ -73,7 +77,7 @@ export function GameFrame<State, Move>({
 
       <GameBoard label={labels.board} className="p-4 sm:p-8">
         {children}
-        {paused ? (
+        {paused && !ended ? (
           <div
             role="status"
             className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm"
@@ -83,15 +87,16 @@ export function GameFrame<State, Move>({
             </Button>
           </div>
         ) : null}
-        {won || lost ? (
+        {ended ? (
           <div
             role="status"
             data-game-result={won ? 'won' : 'lost'}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/60"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/60 p-4 text-center"
           >
             <p className="font-serif text-3xl font-bold text-gold-light">
               {won ? labels.won : labels.noMoves}
             </p>
+            {endInfo}
             <Button variant="gold" onClick={session.newGame}>
               {labels.playAgain}
             </Button>

@@ -90,5 +90,21 @@
     "demoNote": "Gerçek oyun motoru hazırlanırken gösterilen deneme tahtası.",
     "demoAdd": "Sıradaki kartı dağıt",
     "demoProgress": "{total} kartın {done} tanesi dağıtıldı"
+  },
+  "lines": {
+    "colour0": "Fildişi",
+    "colour1": "Altın",
+    "colour2": "Mavi",
+    "colour3": "Yeşil",
+    "colour4": "Turuncu",
+    "colour5": "Mor",
+    "colour6": "Turkuaz",
+    "empty": "boş",
+    "nextColours": "Sıradakiler",
+    "finalScore": "Puan",
+    "bestScore": "En yüksek puan",
+    "gameOver": "Tahta doldu. Oyun bitti.",
+    "howTo": "Bir topa, sonra ulaşabildiği boş bir kareye tıkla. Klavye: ok tuşları taşır, Enter veya Boşluk seçer ya da taşır, Escape iptal eder.",
+    "cell": "Satır {row}, sütun {column}: {state}"
   }
 }
