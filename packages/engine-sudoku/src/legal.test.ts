@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyMove, hintMove, legalMoves } from './moves';
 import { isWon } from './status';
-import { freshState, wrongDigitFor } from './fixtures';
+import { freshKiller, freshState, wrongDigitFor } from './fixtures';
 
 describe('legalMoves', () => {
   it('lists a placement for each digit in each empty cell', () => {
@@ -20,8 +20,11 @@ describe('hint', () => {
     if (move?.kind === 'place') expect(move.digit).toBe(state.solution[move.cell]);
   });
 
-  it('following hints alone solves the puzzle with no mistakes', () => {
-    let state = freshState();
+  it.each([
+    ['classic', freshState()],
+    ['killer', freshKiller()],
+  ])('following hints alone solves a %s puzzle with no mistakes', (_, start) => {
+    let state = start;
     for (let step = 0; step < 81 && !isWon(state); step += 1) {
       const move = hintMove(state);
       if (move === null) break;

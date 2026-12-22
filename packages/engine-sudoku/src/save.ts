@@ -1,4 +1,4 @@
-import { CELL_COUNT, isDigit } from './grid';
+import { ALL_CELLS, CELL_COUNT, isDigit } from './grid';
 import { type Cell, type SudokuState } from './types';
 
 export function serializeState(state: SudokuState): string {
@@ -23,6 +23,16 @@ const isNoteMask = (value: unknown): boolean => isWholeNumber(value) && value < 
 const isFullList = (value: unknown, check: (item: unknown) => boolean): boolean =>
   Array.isArray(value) && value.length === CELL_COUNT && value.every(check);
 
+/** No cages (classic), or cages that together hold every cell exactly once (killer). */
+function hasValidCages(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  if (value.length === 0) return true;
+  const cages = value as { sum?: unknown; cells?: unknown }[];
+  if (!cages.every((cage) => isWholeNumber(cage?.sum) && Array.isArray(cage.cells))) return false;
+  const cells = cages.flatMap((cage) => cage.cells as unknown[]);
+  return cells.length === CELL_COUNT && ALL_CELLS.every((cell) => cells.includes(cell));
+}
+
 /** The grid parts of a save: lists of 81 items, and every clue is still shown on the board. */
 function hasValidGrid(saved: Record<string, unknown>): boolean {
   const givens = saved['givens'];
@@ -42,5 +52,5 @@ function isSudokuState(value: unknown): value is SudokuState {
   if (typeof saved['seed'] !== 'number' && typeof saved['seed'] !== 'string') return false;
   if (!isWholeNumber(saved['mistakes'])) return false;
   if (limit !== null && !(isWholeNumber(limit) && limit >= 1)) return false;
-  return hasValidGrid(saved);
+  return hasValidCages(saved['cages']) && hasValidGrid(saved);
 }

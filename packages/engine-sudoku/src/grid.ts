@@ -1,6 +1,7 @@
 export const SIZE = 9;
 export const CELL_COUNT = 81;
 export const DIGITS: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+export const ALL_CELLS: readonly number[] = Array.from({ length: CELL_COUNT }, (_, cell) => cell);
 
 export const rowOf = (cell: number): number => Math.floor(cell / SIZE);
 export const columnOf = (cell: number): number => cell % SIZE;

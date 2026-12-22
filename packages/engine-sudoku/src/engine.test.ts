@@ -1,6 +1,6 @@
 import { checkEngineContract } from '@mindorio/core/testing';
 import { describe, expect, it } from 'vitest';
-import { configWith, PUZZLE } from './fixtures';
+import { configWith, KILLER_PUZZLE, PUZZLE } from './fixtures';
 import { ENGINE_STATUS, sudokuEngine } from './index';
 
 describe('@mindorio/engine-sudoku', () => {
@@ -16,6 +16,17 @@ describe('@mindorio/engine-sudoku', () => {
     });
     expect(violations).toEqual([]);
     expect(report.games).toBe(30);
+  }, 60_000);
+
+  it('honours the contract for killer too', () => {
+    const { violations } = checkEngineContract({
+      engine: sudokuEngine,
+      config: configWith({ variant: 'killer', puzzles: [KILLER_PUZZLE], mistakeLimit: 3 }),
+      games: 30,
+      maxMoves: 90,
+      invalidMove: { kind: 'erase', cell: 0 },
+    });
+    expect(violations).toEqual([]);
   }, 60_000);
 
   it('exposes its engine id and status', () => {

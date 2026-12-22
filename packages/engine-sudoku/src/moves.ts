@@ -1,4 +1,5 @@
 import { IllegalMoveError } from '@mindorio/core';
+import { cageOf } from './cages';
 import { CELL_COUNT, DIGITS, isCellIndex, isDigit, noteBit, peersOf, withValue } from './grid';
 import { isLost, isWon } from './status';
 import { type SudokuMove, type SudokuState } from './types';
@@ -23,10 +24,12 @@ export function applyMove(state: SudokuState, move: SudokuMove): SudokuState {
 }
 
 function placeDigit(state: SudokuState, cell: number, digit: number): SudokuState {
-  // A placed digit takes its pencil mark away from the cell and from its row, column and box.
+  // A placed digit takes its pencil mark away from its row, column, box and cage.
   const notes = state.notes.slice();
   notes[cell] = 0;
-  for (const peer of peersOf(cell)) notes[peer] = (notes[peer] ?? 0) & ~noteBit(digit);
+  const cageCells = cageOf(state, cell)?.cells ?? [];
+  for (const other of [...peersOf(cell), ...cageCells])
+    notes[other] = (notes[other] ?? 0) & ~noteBit(digit);
   const wrong = state.solution[cell] !== digit;
   return {
     ...state,

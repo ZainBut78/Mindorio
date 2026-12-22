@@ -1,8 +1,9 @@
 import { IllegalMoveError } from '@mindorio/core';
 import { describe, expect, it } from 'vitest';
+import { cageOf } from './cages';
 import { noteBit, peersOf } from './grid';
 import { applyMove, isValidMove, legalMoves } from './moves';
-import { firstEmptyCell, freshState, wrongDigitFor } from './fixtures';
+import { firstEmptyCell, freshKiller, freshState, wrongDigitFor } from './fixtures';
 
 describe('place', () => {
   it('a right digit is shown and costs no mistake', () => {
@@ -50,6 +51,32 @@ describe('place', () => {
     expect(noted.notes[peer]).toBe(noteBit(digit));
     const placed = applyMove(noted, { kind: 'place', cell, digit });
     expect(placed.notes[peer]).toBe(0);
+  });
+});
+
+describe('place in killer', () => {
+  it('also removes that digit from the notes of the cage, and from no other cell', () => {
+    const start = freshKiller();
+    // A cage with a cell the placed digit does not see through its row, column or box.
+    const pairs = start.cages.flatMap((cage) =>
+      cage.cells.flatMap((cell) => cage.cells.map((other) => [cell, other] as const)),
+    );
+    const [cell, cageCell] = pairs.find(([a, b]) => a !== b && !peersOf(a).includes(b))!;
+    const farCell = start.solution.findIndex(
+      (_, other) => !peersOf(cell).includes(other) && !cageOf(start, cell)?.cells.includes(other),
+    );
+    const digit = start.solution[cell] ?? 0;
+    let state = applyMove(start, { kind: 'note', cell: cageCell, digit });
+    state = applyMove(state, { kind: 'note', cell: farCell, digit });
+    state = applyMove(state, { kind: 'place', cell, digit });
+    expect(state.notes[cageCell]).toBe(0);
+    expect(state.notes[farCell]).toBe(noteBit(digit));
+  });
+
+  it('a digit that breaks the cage counts as a mistake, like any wrong digit', () => {
+    const state = freshKiller();
+    const next = applyMove(state, { kind: 'place', cell: 0, digit: wrongDigitFor(state, 0) });
+    expect(next.mistakes).toBe(1);
   });
 });
 
