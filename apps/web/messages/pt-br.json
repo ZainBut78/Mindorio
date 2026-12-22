@@ -105,6 +105,7 @@
     "bestScore": "Melhor pontuação",
     "gameOver": "Tabuleiro cheio. Fim de jogo.",
     "howTo": "Clique numa bola e depois numa casa vazia que ela alcance. Teclado: as setas movem, Enter ou Espaço escolhem ou movem, Esc cancela.",
+    "unreachable": "Essa bolinha não consegue chegar a essa casa.",
     "cell": "Linha {row}, coluna {column}: {state}"
   }
 }

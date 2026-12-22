@@ -39,21 +39,39 @@ const DIRECTIONS: readonly (readonly [number, number])[] = [
   [1, -1],
 ];
 
-/** The cells of one same-colour run that starts at `start` and goes in one direction. */
-function runFrom(board: readonly Cell[], start: number, dRow: number, dColumn: number): number[] {
-  const colour = board[start];
-  if (colour === null || colour === undefined) return [];
-  const run: number[] = [];
-  let row = Math.floor(start / BOARD_SIZE);
-  let column = start % BOARD_SIZE;
-  let index: number | null = start;
-  while (index !== null && board[index] === colour) {
-    run.push(index);
+/** No real cell has this number, so it means "do not skip any cell". */
+const NO_CELL = -1;
+
+/**
+ * The cells after `start` that continue a run of `colour` in one direction.
+ * Stops at the board edge, at another colour, or at the cell `vacated` (a ball is leaving it).
+ */
+function sameColourAhead(
+  board: readonly Cell[],
+  start: number,
+  dRow: number,
+  dColumn: number,
+  colour: number,
+  vacated: number,
+): number[] {
+  const ahead: number[] = [];
+  let row = Math.floor(start / BOARD_SIZE) + dRow;
+  let column = (start % BOARD_SIZE) + dColumn;
+  let index = indexAt(row, column);
+  while (index !== null && index !== vacated && board[index] === colour) {
+    ahead.push(index);
     row += dRow;
     column += dColumn;
     index = indexAt(row, column);
   }
-  return run;
+  return ahead;
+}
+
+/** The cells of one same-colour run that starts at `start` and goes in one direction. */
+function runFrom(board: readonly Cell[], start: number, dRow: number, dColumn: number): number[] {
+  const colour = board[start];
+  if (typeof colour !== 'number') return [];
+  return [start, ...sameColourAhead(board, start, dRow, dColumn, colour, NO_CELL)];
 }
 
 /** Every cell that is part of a line of LINE_LENGTH or more, sorted. */
@@ -119,41 +137,23 @@ export function isBoardFull(board: readonly Cell[]): boolean {
   return emptyCellIndexes(board).length === 0;
 }
 
-/** How many balls of `colour` sit in a row from `start` in one direction, not counting `start`. */
-function sameColourSteps(
-  board: readonly Cell[],
-  start: number,
-  colour: number,
-  dRow: number,
-  dColumn: number,
-  vacated: number,
-): number {
-  let count = 0;
-  let row = Math.floor(start / BOARD_SIZE) + dRow;
-  let column = (start % BOARD_SIZE) + dColumn;
-  let index = indexAt(row, column);
-  // The ball's old cell (`vacated`) is empty by now, so the run stops there.
-  while (index !== null && index !== vacated && board[index] === colour) {
-    count += 1;
-    row += dRow;
-    column += dColumn;
-    index = indexAt(row, column);
-  }
-  return count;
-}
-
 /**
- * True when moving the ball on `from` to `to` makes a line through `to`.
+ * The longest same-colour run through `to` after the ball on `from` moves there.
  * Checks only the cells around `to`, so it is much faster than applying the move.
  */
-export function movingMakesLine(board: readonly Cell[], from: number, to: number): boolean {
+export function longestRunAfterMove(board: readonly Cell[], from: number, to: number): number {
   const colour = board[from];
-  if (typeof colour !== 'number') return false;
-  return DIRECTIONS.some(
-    ([dRow, dColumn]) =>
-      1 +
-        sameColourSteps(board, to, colour, dRow, dColumn, from) +
-        sameColourSteps(board, to, colour, -dRow, -dColumn, from) >=
-      LINE_LENGTH,
-  );
+  if (typeof colour !== 'number') return 0;
+  let longest = 1;
+  for (const [dRow, dColumn] of DIRECTIONS) {
+    const forward = sameColourAhead(board, to, dRow, dColumn, colour, from);
+    const backward = sameColourAhead(board, to, -dRow, -dColumn, colour, from);
+    longest = Math.max(longest, 1 + forward.length + backward.length);
+  }
+  return longest;
+}
+
+/** True when moving the ball on `from` to `to` makes a line. */
+export function movingMakesLine(board: readonly Cell[], from: number, to: number): boolean {
+  return longestRunAfterMove(board, from, to) >= LINE_LENGTH;
 }

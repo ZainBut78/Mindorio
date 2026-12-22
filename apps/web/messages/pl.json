@@ -105,6 +105,7 @@
     "bestScore": "Najlepszy wynik",
     "gameOver": "Plansza pełna. Koniec gry.",
     "howTo": "Kliknij kulkę, potem puste pole, do którego może dojść. Klawiatura: strzałki przesuwają, Enter lub Spacja wybiera albo przesuwa, Esc anuluje.",
+    "unreachable": "Ta kulka nie może dojść na to pole.",
     "cell": "Wiersz {row}, kolumna {column}: {state}"
   }
 }

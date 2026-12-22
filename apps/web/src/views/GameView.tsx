@@ -23,7 +23,7 @@ export async function GameView(props: ViewProps) {
     <GameLayout
       adLabel={c('advertisement')}
       rail={<SiteRail locale={locale} />}
-      intro={<PageIntro {...props} lead={text.lead} />}
+      intro={<PageIntro {...props} />}
       game={island}
     >
       <JsonLd
@@ -34,6 +34,7 @@ export async function GameView(props: ViewProps) {
           locale,
         })}
       />
+      <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{text.lead}</p>
       <Prose text={text} faqHeading={t('faq')} />
     </GameLayout>
   );

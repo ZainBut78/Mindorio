@@ -61,7 +61,7 @@ export function LinesBoard({
       aria-activedescendant={cellId(cursor)}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="grid w-full gap-[3px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+      className="group grid w-full gap-[3px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
       style={{ gridTemplateColumns: `repeat(${BOARD_SIZE}, minmax(0, 1fr))` }}
     >
       {rows.map((row) => (
@@ -78,7 +78,8 @@ export function LinesBoard({
                 onClick={() => onPick(index)}
                 className={cn(
                   'flex aspect-square cursor-pointer items-center justify-center rounded-[4px] bg-black/25',
-                  index === cursor && 'ring-2 ring-gold-light',
+                  index === cursor &&
+                    'group-focus-visible:ring-2 group-focus-visible:ring-gold-light',
                   hintCells.includes(index) && 'ring-2 ring-white/80',
                   index === selected && 'bg-black/50 ring-2 ring-white',
                 )}

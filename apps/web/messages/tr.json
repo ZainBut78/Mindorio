@@ -105,6 +105,7 @@
     "bestScore": "En yüksek puan",
     "gameOver": "Tahta doldu. Oyun bitti.",
     "howTo": "Bir topa, sonra ulaşabildiği boş bir kareye tıkla. Klavye: ok tuşları taşır, Enter veya Boşluk seçer ya da taşır, Escape iptal eder.",
+    "unreachable": "Bu top o kareye ulaşamaz.",
     "cell": "Satır {row}, sütun {column}: {state}"
   }
 }

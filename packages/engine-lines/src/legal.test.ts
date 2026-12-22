@@ -3,6 +3,7 @@ import { createRng } from '@mindorio/core';
 import { linesEngine } from './engine';
 import { emptyBoard, movingMakesLine } from './board';
 import { applyMove, legalMoves } from './moves';
+import { type LinesMove } from './types';
 import { startingState } from './start';
 import { type Cell, type LinesState } from './types';
 
@@ -63,6 +64,32 @@ describe('hint', () => {
   it('gives null when no move exists', () => {
     const full = fullState();
     expect(linesEngine.hint?.(full)).toBeNull();
+  });
+});
+
+/** Score after up to `maxMoves` moves, where `pick` chooses each move. */
+function scoreWith(seed: string, pick: (state: LinesState) => LinesMove | null, maxMoves: number) {
+  let state = startingState(seed);
+  for (let turn = 0; turn < maxMoves; turn += 1) {
+    const next = pick(state);
+    if (next === null) break;
+    state = applyMove(state, next);
+  }
+  return state.score;
+}
+
+describe('hint plays better than the first legal move', () => {
+  it('over 20 seeds, hint-only play scores clearly more', () => {
+    const seeds = Array.from({ length: 20 }, (_, i) => `hint-${i}`);
+    const firstMove = (state: LinesState) => legalMoves(state)[0] ?? null;
+    let hintTotal = 0;
+    let firstTotal = 0;
+    for (const seed of seeds) {
+      hintTotal += scoreWith(seed, (state) => linesEngine.hint?.(state) ?? null, 150);
+      firstTotal += scoreWith(seed, firstMove, 150);
+    }
+    // Measured: about 565 vs 16 over these 20 seeds. 2× keeps the test loose.
+    expect(hintTotal).toBeGreaterThan(firstTotal * 2);
   });
 });
 

@@ -61,11 +61,21 @@ describe('applyMove', () => {
 
   it('removes a line of 5 and scores it, with no new balls', () => {
     // Four balls of colour 2 in row 0 and one more at cell 13 (row 1, column 4). Moving it to cell 4 makes 5.
-    const state = stateWith({ 0: 2, 1: 2, 2: 2, 3: 2, 13: 2 });
+    // A ball at cell 40 stays, so the board is not empty and no new balls come.
+    const state = stateWith({ 0: 2, 1: 2, 2: 2, 3: 2, 13: 2, 40: 6 });
     const next = applyMove(state, move(13, 4));
-    expect(next.board.filter((cell) => cell !== null)).toEqual([]);
+    expect(next.board.flatMap((cell, index) => (cell === null ? [] : [index]))).toEqual([40]);
     expect(next.score).toBe(5);
     expect(next.next).toEqual([0, 1, 2]);
+  });
+
+  it('a line that empties the board still gets the 3 next balls', () => {
+    // Four colour-0 balls in row 0 and a fifth that slides into the gap at cell 4.
+    const state = stateWith({ 0: 0, 1: 0, 2: 0, 3: 0, 5: 0 }, [4, 5, 6]);
+    const after = applyMove(state, move(5, 4));
+    expect(after.score).toBe(5);
+    expect(after.board.filter((cell) => cell !== null)).toHaveLength(3);
+    expect(after.next).toHaveLength(3);
   });
 
   it('after a normal move, 3 new balls appear using the "next" colours', () => {

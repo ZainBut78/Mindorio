@@ -181,7 +181,8 @@ export function useGameSession<Config, State, Move>({
         finishedAt: new Date().toISOString(),
       };
       storageSetJSON(resultKey(gameId), result);
-      if (won) recordActivity();
+      // Any finished game counts toward the daily streak, won or lost.
+      recordActivity();
       clearSave();
     },
     [engine, shell, gameId, difficulty, clearSave],

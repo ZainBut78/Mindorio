@@ -103,3 +103,34 @@ test.describe('Color Lines screen', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('Color Lines first screen and messages', () => {
+  for (const [width, height] of [
+    [375, 667],
+    [1280, 800],
+  ] as const) {
+    test(`${width}x${height}: the whole board is on the first screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(pageUrl('en'));
+      const box = await page.getByRole('grid').boundingBox();
+      expect(box).not.toBeNull();
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(height);
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
+    });
+  }
+
+  test('an unreachable target shows a short message in a live region', async ({ page }) => {
+    // The ball on cell 0 is walled in by balls on cells 1 and 9.
+    const board = emptyBoard();
+    board[0] = 3;
+    board[1] = 4;
+    board[9] = 5;
+    await seedGame(page, board, [0, 1, 2]);
+    await page.goto(pageUrl('en'));
+    await page.getByRole('gridcell', { name: /Row 1, column 1:/ }).click();
+    await page.getByRole('gridcell', { name: 'Row 5, column 5: empty' }).click();
+    const message = page.getByText('That ball cannot reach that square.');
+    await expect(message).toBeVisible();
+    await expect(message).toHaveAttribute('aria-live', 'polite');
+  });
+});

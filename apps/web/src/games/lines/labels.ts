@@ -11,6 +11,8 @@ export interface LinesLabels {
   bestScore: string;
   gameOver: string;
   howTo: string;
+  /** Shown when the chosen ball cannot reach the chosen square. */
+  unreachable: string;
   /** Template with {row}, {column} and {state} placeholders. */
   cell: string;
 }
@@ -33,6 +35,7 @@ export async function getLinesLabels(locale: Locale): Promise<LinesLabels> {
     bestScore: t('bestScore'),
     gameOver: t('gameOver'),
     howTo: t('howTo'),
+    unreachable: t('unreachable'),
     cell: t('cell'),
   };
 }

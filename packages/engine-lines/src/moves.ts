@@ -1,5 +1,5 @@
 import { IllegalMoveError, createRng } from '@mindorio/core';
-import { clearLines, movingMakesLine, moveBall, NEXT_COUNT, reachableCells } from './board';
+import { clearLines, longestRunAfterMove, moveBall, NEXT_COUNT, reachableCells } from './board';
 import { drawColours, placeBalls } from './random';
 import { type LinesMove, type LinesState } from './types';
 
@@ -18,16 +18,13 @@ export function applyMove(state: LinesState, move: LinesMove): LinesState {
   if (!isValidMove(state, move)) throw new IllegalMoveError('lines: that ball cannot move there');
   const moved = moveBall(state.board, move.from, move.to);
   const cleared = clearLines(moved);
-  // A move that makes a line gives points and no new balls.
-  if (cleared.removed > 0) {
-    return {
-      ...state,
-      turn: state.turn + 1,
-      board: cleared.board,
-      score: state.score + cleared.removed * POINTS_PER_BALL,
-    };
+  const score = state.score + cleared.removed * POINTS_PER_BALL;
+  // A move that makes a line gives points and no new balls, unless it empties the board.
+  const boardIsEmpty = cleared.board.every((cell) => cell === null);
+  if (cleared.removed > 0 && !boardIsEmpty) {
+    return { ...state, turn: state.turn + 1, board: cleared.board, score };
   }
-  return spawnAfterMove(state, moved);
+  return spawnAfterMove({ ...state, score }, cleared.board);
 }
 
 /** Puts the 3 "next" balls on the board, clears any line they make, and picks the next 3 colours. */
@@ -58,9 +55,16 @@ export function legalMoves(state: LinesState): LinesMove[] {
   return moves;
 }
 
-/** A move that makes a line if there is one, otherwise any legal move. Null when no move exists. */
+/** The legal move that makes the longest same-colour run. The first one wins a tie. Null when none. */
 export function hintMove(state: LinesState): LinesMove | null {
-  const moves = legalMoves(state);
-  const lineMove = moves.find((move) => movingMakesLine(state.board, move.from, move.to));
-  return lineMove ?? moves[0] ?? null;
+  let best: LinesMove | null = null;
+  let bestRun = 0;
+  for (const move of legalMoves(state)) {
+    const run = longestRunAfterMove(state.board, move.from, move.to);
+    if (best === null || run > bestRun) {
+      best = move;
+      bestRun = run;
+    }
+  }
+  return best;
 }

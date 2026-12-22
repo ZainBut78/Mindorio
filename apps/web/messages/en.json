@@ -101,6 +101,7 @@
     "bestScore": "Best score",
     "gameOver": "Board full. Game over.",
     "howTo": "Click a ball, then an empty cell it can reach. Keyboard: arrow keys move, Enter or Space picks or moves, Escape cancels.",
+    "unreachable": "That ball cannot reach that square.",
     "cell": "Row {row}, column {column}: {state}"
   }
 }

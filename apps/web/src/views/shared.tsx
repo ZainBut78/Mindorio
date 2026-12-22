@@ -29,7 +29,7 @@ export async function PageIntro({
   lead,
   todoTranslate,
   children,
-}: ViewProps & { lead: string; children?: ReactNode }) {
+}: ViewProps & { lead?: string; children?: ReactNode }) {
   const c = await getTranslations({ locale, namespace: 'common' });
   const crumbs = crumbsFor(entry, locale);
   return (
@@ -42,7 +42,9 @@ export async function PageIntro({
         <h1 className="font-serif text-[2rem] leading-tight text-text sm:text-[2.5rem]">
           {entry.locales[locale].h1}
         </h1>
-        <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{lead}</p>
+        {lead ? (
+          <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{lead}</p>
+        ) : null}
         {children}
       </header>
       {todoTranslate && (

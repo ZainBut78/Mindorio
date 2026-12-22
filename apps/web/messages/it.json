@@ -105,6 +105,7 @@
     "bestScore": "Miglior punteggio",
     "gameOver": "Tabellone pieno. Partita finita.",
     "howTo": "Clicca una pallina, poi una casella vuota che può raggiungere. Tastiera: le frecce spostano, Invio o Spazio selezionano o spostano, Esc annulla.",
+    "unreachable": "Questa pallina non può arrivare a quella casella.",
     "cell": "Riga {row}, colonna {column}: {state}"
   }
 }
