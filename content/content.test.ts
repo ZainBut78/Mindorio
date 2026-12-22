@@ -90,7 +90,8 @@ describe('registry validator (build must fail on these)', () => {
   });
 
   it('derives site counts from the registry', () => {
-    expect(getSiteStats()).toEqual({ games: 1, riddleLevels: 0 });
+    const games = registry.filter((e) => e.type === 'game').length;
+    expect(getSiteStats()).toEqual({ games, riddleLevels: 0 });
     const r = clone();
     r.find((e) => e.id === 'quiz-riddles')!.engine = { id: 'quiz', config: { levels: 200 } };
     expect(getSiteStats(r).riddleLevels).toBe(200);

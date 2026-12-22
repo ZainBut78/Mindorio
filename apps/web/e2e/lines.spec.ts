@@ -73,7 +73,7 @@ test.describe('Color Lines screen', () => {
   });
 
   test('game over: a full board shows the end screen and clears the save', async ({ page }) => {
-    const board = Array.from({ length: 81 }, (_, cell) => pattern(cell));
+    const board: (number | null)[] = Array.from({ length: 81 }, (_, cell) => pattern(cell));
     board[80] = null; // the only empty cell
     await seedGame(page, board, [0, 0, 0]);
     await page.goto(pageUrl('en'));
