@@ -280,5 +280,89 @@
         "a": "Yes. Use the arrow keys to move the cursor, then Enter or Space to pick a ball and move it."
       }
     ]
+  },
+  "game-sudoku": {
+    "lead": "Sudoku is a number puzzle on a 9×9 grid. Fill every row, column and 3×3 box with the digits 1 to 9, using each digit once. This medium board has a single solution and enough clues to reason your way through.",
+    "sections": [
+      {
+        "h2": "How to play Sudoku",
+        "paragraphs": [
+          "Pick a square, then press a digit. Each row, column and box must end up with every digit from 1 to 9 exactly once. A digit you place in the wrong square is shown in red and counts as a mistake.",
+          "The square you pick also lights up its row, column and box, so you can see where a digit can still go."
+        ]
+      },
+      {
+        "h2": "Pencil notes and hints",
+        "paragraphs": [
+          "Turn on notes to write small candidate digits in an empty square. Placing a digit removes that candidate from its row, column and box. Hint fills one correct square when you are stuck."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is there only one solution?",
+        "a": "Yes. Every puzzle on this page was checked to have exactly one answer."
+      },
+      {
+        "q": "Do I need to sign up?",
+        "a": "No. The game runs in your browser and saves your place on this device."
+      }
+    ]
+  },
+  "game-sudoku-evil": {
+    "lead": "Evil sudoku is the hardest level on Mindorio. These boards have very few starting clues, so most moves need several steps of reasoning before a digit can go anywhere.",
+    "sections": [
+      {
+        "h2": "Why evil puzzles are hard",
+        "paragraphs": [
+          "Evil boards are rated by the techniques they need. Simple singles are rarely enough, and some squares need candidate patterns that you can only see after eliminating others first.",
+          "Every evil puzzle here still has exactly one solution, so careful reasoning always pays off."
+        ]
+      },
+      {
+        "h2": "Tips for evil puzzles",
+        "paragraphs": [
+          "Use notes from the start, and rebuild them after each placement. Look for hidden singles in boxes first. Use Hint only when a whole area is stuck, because it gives away a square."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is evil different from expert?",
+        "a": "Evil puzzles start with fewer clues and need harder techniques on average."
+      },
+      {
+        "q": "Can I still use notes and hints?",
+        "a": "Yes. Notes and hints work the same way on every sudoku level."
+      }
+    ]
+  },
+  "game-sudoku-expert": {
+    "lead": "Expert sudoku sits between hard and evil. The boards need advanced techniques such as pairs and hidden pairs, so plain scanning for single digits will not finish them.",
+    "sections": [
+      {
+        "h2": "What makes an expert puzzle",
+        "paragraphs": [
+          "Expert puzzles are rated by the hardest technique they need. Those techniques narrow the candidates in a row, column or box until a digit is forced.",
+          "Each puzzle has one solution and was checked before it went into the game."
+        ]
+      },
+      {
+        "h2": "How to get better at expert sudoku",
+        "paragraphs": [
+          "Keep notes accurate, and look for naked and hidden pairs. When you are stuck, step back and scan one house at a time instead of guessing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are expert puzzles harder than hard ones?",
+        "a": "Yes. They need more advanced techniques, though the rules stay the same."
+      },
+      {
+        "q": "Can I undo a wrong digit?",
+        "a": "Yes. Erase the square, or press Undo to take back the last move."
+      }
+    ]
   }
 }

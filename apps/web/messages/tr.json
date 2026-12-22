@@ -107,5 +107,19 @@
     "howTo": "Bir topa, sonra ulaşabildiği boş bir kareye tıkla. Klavye: ok tuşları taşır, Enter veya Boşluk seçer ya da taşır, Escape iptal eder.",
     "unreachable": "Bu top o kareye ulaşamaz.",
     "cell": "Satır {row}, sütun {column}: {state}"
+  },
+  "sudoku": {
+    "cell": "Satır {row}, sütun {column}: {state}",
+    "empty": "boş",
+    "clue": "verilen {digit}",
+    "wrong": "yanlış {digit}",
+    "mistakes": "Hatalar",
+    "notesOn": "Not: açık",
+    "notesOff": "Not: kapalı",
+    "erase": "Sil",
+    "pad": "Sayı tuşları",
+    "refused": "Bu hamleye burada izin verilmiyor.",
+    "lost": "Çok fazla hata. Oyun bitti.",
+    "howTo": "Sudoku tahtası. Ok tuşları hareket ettirir, 1 ile 9 arası rakam hücreyi doldurur, Backspace siler, N not modunu değiştirir."
   }
 }

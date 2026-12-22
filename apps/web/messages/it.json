@@ -107,5 +107,19 @@
     "howTo": "Clicca una pallina, poi una casella vuota che può raggiungere. Tastiera: le frecce spostano, Invio o Spazio selezionano o spostano, Esc annulla.",
     "unreachable": "Questa pallina non può arrivare a quella casella.",
     "cell": "Riga {row}, colonna {column}: {state}"
+  },
+  "sudoku": {
+    "cell": "Riga {row}, colonna {column}: {state}",
+    "empty": "vuota",
+    "clue": "dato {digit}",
+    "wrong": "errato {digit}",
+    "mistakes": "Errori",
+    "notesOn": "Note: attive",
+    "notesOff": "Note: disattivate",
+    "erase": "Cancella",
+    "pad": "Tastierino numerico",
+    "refused": "Questa mossa non è permessa qui.",
+    "lost": "Troppi errori. Partita finita.",
+    "howTo": "Tabellone Sudoku. Le frecce spostano, le cifre da 1 a 9 riempiono la cella, Backspace cancella, N cambia le note."
   }
 }

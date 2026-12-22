@@ -31,5 +31,59 @@
         "a": "Sim. Use as setas para mover o cursor e Enter ou Espaço para escolher uma bolinha e movê-la."
       }
     ]
+  },
+  "game-sudoku": {
+    "lead": "Sudoku é um quebra-cabeça de números numa grade 9×9. Preencha cada linha, coluna e quadrado 3×3 com os números de 1 a 9, usando cada número uma vez só. Este tabuleiro de nível médio tem uma única solução.",
+    "sections": [
+      {
+        "h2": "Como jogar sudoku",
+        "paragraphs": [
+          "Escolha uma casa e depois um número. Cada linha, coluna e quadrado precisa ter todos os números de 1 a 9, uma vez cada. Um número colocado na casa errada aparece em vermelho e conta como erro."
+        ]
+      },
+      {
+        "h2": "Notas e dicas",
+        "paragraphs": [
+          "Ligue as notas para escrever pequenas possibilidades numa casa vazia. Ao colocar um número, ele sai das notas da sua linha, coluna e quadrado. A dica preenche uma casa certa quando você trava."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Existe só uma solução?",
+        "a": "Sim. Cada quebra-cabeça desta página foi conferido e tem uma única resposta."
+      },
+      {
+        "q": "Preciso me cadastrar?",
+        "a": "Não. O jogo roda no navegador e guarda sua partida neste aparelho."
+      }
+    ]
+  },
+  "game-sudoku-hard": {
+    "lead": "Sudoku difícil tem menos dicas e pede técnicas mais avançadas. Para resolvê-lo, é preciso acompanhar as possibilidades com cuidado. Cada quebra-cabeça tem uma única solução.",
+    "sections": [
+      {
+        "h2": "O que deixa um quebra-cabeça difícil",
+        "paragraphs": [
+          "Em tabuleiros difíceis, um número único nem sempre basta. Às vezes é preciso ver padrões, como duas casas de uma linha com as mesmas duas possibilidades."
+        ]
+      },
+      {
+        "h2": "Dicas de estratégia",
+        "paragraphs": [
+          "Atualize as notas com frequência e confira quadrado por quadrado. Use a dica quando travar, mas tente antes sozinho."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "As notas são obrigatórias?",
+        "a": "Não, mas nos tabuleiros difíceis elas ajudam muito."
+      },
+      {
+        "q": "Posso parar e continuar depois?",
+        "a": "Sim. A partida fica salva neste aparelho e você retoma do ponto em que parou."
+      }
+    ]
   }
 }

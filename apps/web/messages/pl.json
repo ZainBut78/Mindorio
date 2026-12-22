@@ -107,5 +107,19 @@
     "howTo": "Kliknij kulkę, potem puste pole, do którego może dojść. Klawiatura: strzałki przesuwają, Enter lub Spacja wybiera albo przesuwa, Esc anuluje.",
     "unreachable": "Ta kulka nie może dojść na to pole.",
     "cell": "Wiersz {row}, kolumna {column}: {state}"
+  },
+  "sudoku": {
+    "cell": "Wiersz {row}, kolumna {column}: {state}",
+    "empty": "pusta",
+    "clue": "dana cyfra {digit}",
+    "wrong": "błędna {digit}",
+    "mistakes": "Błędy",
+    "notesOn": "Notatki: wł.",
+    "notesOff": "Notatki: wył.",
+    "erase": "Usuń",
+    "pad": "Klawiatura cyfr",
+    "refused": "Ten ruch jest tu niedozwolony.",
+    "lost": "Za dużo błędów. Koniec gry.",
+    "howTo": "Plansza sudoku. Strzałki przesuwają, cyfry 1–9 wypełniają pole, Backspace usuwa, N przełącza notatki."
   }
 }

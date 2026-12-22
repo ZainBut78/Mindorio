@@ -24,7 +24,7 @@ export function isEngineId(value: unknown): value is EngineId {
 }
 
 /** Shared difficulty scale. Engines may support only a subset (see their README). */
-export const DIFFICULTIES = ['easy', 'medium', 'hard', 'expert'] as const;
+export const DIFFICULTIES = ['easy', 'medium', 'hard', 'expert', 'evil'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
 export function isDifficulty(value: unknown): value is Difficulty {

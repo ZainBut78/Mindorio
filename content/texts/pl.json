@@ -31,5 +31,32 @@
         "a": "Tak. Strzałkami przesuwasz kursor, a Enterem lub Spacją wybierasz kulkę i ją przesuwasz."
       }
     ]
+  },
+  "game-sudoku": {
+    "lead": "Sudoku to łamigłówka z cyframi na siatce 9×9. Wypełnij każdy wiersz, kolumnę i kwadrat 3×3 cyframi od 1 do 9, używając każdej cyfry raz. Ta plansza ma średni poziom trudności i jedno rozwiązanie.",
+    "sections": [
+      {
+        "h2": "Jak grać w sudoku",
+        "paragraphs": [
+          "Wybierz pole, a potem naciśnij cyfrę. Każdy wiersz, kolumna i kwadrat musi zawierać każdą cyfrę od 1 do 9 dokładnie raz. Cyfra wpisana w złe pole jest pokazana na czerwono i liczy się jako błąd."
+        ]
+      },
+      {
+        "h2": "Notatki i podpowiedzi",
+        "paragraphs": [
+          "Włącz notatki, aby zapisać małe kandydatury w pustym polu. Wpisana cyfra znika z notatek w swoim wierszu, kolumnie i kwadracie. Podpowiedź wypełnia jedno poprawne pole, gdy utkniesz."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy jest tylko jedno rozwiązanie?",
+        "a": "Tak. Każda łamigłówka na tej stronie została sprawdzona pod kątem jednej odpowiedzi."
+      },
+      {
+        "q": "Czy muszę się rejestrować?",
+        "a": "Nie. Gra działa w przeglądarce i zapisuje postęp na tym urządzeniu."
+      }
+    ]
   }
 }

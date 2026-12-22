@@ -5,6 +5,9 @@ import type { RouteEntry } from '@mindorio/content';
 import { DEFAULT_CONFIG } from '@mindorio/engine-lines';
 import { KlondikeIsland } from './klondike/KlondikeIsland';
 import { LinesIsland } from './lines/LinesIsland';
+import { SudokuIsland } from './sudoku/SudokuIsland';
+import { getSudokuLabels } from './sudoku/labels';
+import { sudokuConfigFor } from './sudoku/config';
 import { getLinesLabels } from './lines/labels';
 import { getGameLabels } from './labels';
 
@@ -37,6 +40,15 @@ export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promi
           config={DEFAULT_CONFIG}
           labels={labels}
           text={await getLinesLabels(locale)}
+        />
+      );
+    case 'sudoku':
+      return (
+        <SudokuIsland
+          gameId={entry.id}
+          config={sudokuConfigFor(entry)}
+          labels={labels}
+          text={await getSudokuLabels(locale)}
         />
       );
     default:

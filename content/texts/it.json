@@ -31,5 +31,86 @@
         "a": "Sì. Usa le frecce per muovere il cursore, poi Invio o Spazio per scegliere una pallina e spostarla."
       }
     ]
+  },
+  "game-sudoku": {
+    "lead": "Il sudoku è un puzzle di numeri su una griglia 9×9. Riempi ogni riga, colonna e riquadro 3×3 con le cifre da 1 a 9, usando ogni cifra una sola volta. Questo tabellone di livello medio ha una sola soluzione.",
+    "sections": [
+      {
+        "h2": "Come si gioca a sudoku",
+        "paragraphs": [
+          "Scegli una casella, poi premi una cifra. Ogni riga, colonna e riquadro deve contenere tutte le cifre da 1 a 9 una sola volta. Una cifra messa nella casella sbagliata appare in rosso e conta come errore."
+        ]
+      },
+      {
+        "h2": "Note e suggerimenti",
+        "paragraphs": [
+          "Attiva le note per scrivere piccoli candidati in una casella vuota. Quando inserisci una cifra, viene tolta dalle note della sua riga, colonna e riquadro. Il suggerimento riempie una casella corretta se sei bloccato."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "C’è una sola soluzione?",
+        "a": "Sì. Ogni puzzle di questa pagina è stato controllato: ha una sola risposta."
+      },
+      {
+        "q": "Devo registrarmi?",
+        "a": "No. Il gioco funziona nel browser e salva la partita su questo dispositivo."
+      }
+    ]
+  },
+  "game-sudoku-easy": {
+    "lead": "Il sudoku facile ha molti numeri già scritti, ideale per iniziare. Con questi puzzle a soluzione unica imparerai passo dopo passo la logica di righe, colonne e riquadri.",
+    "sections": [
+      {
+        "h2": "I primi passi nei puzzle facili",
+        "paragraphs": [
+          "Cerca prima le caselle che hanno una sola cifra possibile. Cercare la cifra mancante in una riga o in un riquadro è il modo più semplice per cominciare."
+        ]
+      },
+      {
+        "h2": "Risolvi più in fretta con le note",
+        "paragraphs": [
+          "Attiva le note e scrivi i candidati nelle caselle vuote. Ogni cifra giusta semplifica le caselle vicine."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Qual è la differenza con il livello medio?",
+        "a": "Nel facile ci sono più numeri dati e servono meno passaggi."
+      },
+      {
+        "q": "Cosa succede se sbaglio?",
+        "a": "La cifra sbagliata appare in rosso e conta come errore. Puoi cancellarla e riprovare."
+      }
+    ]
+  },
+  "game-sudoku-hard": {
+    "lead": "Il sudoku difficile ha meno suggerimenti e richiede tecniche più avanzate. Per risolverlo bisogna seguire con attenzione i candidati. Ogni puzzle ha una sola soluzione.",
+    "sections": [
+      {
+        "h2": "Cosa rende difficile un puzzle",
+        "paragraphs": [
+          "Nei tabelloni difficili una cifra unica non basta sempre. Servono schemi, come due caselle di una riga con gli stessi due candidati."
+        ]
+      },
+      {
+        "h2": "Consigli tattici",
+        "paragraphs": [
+          "Aggiorna spesso le note e controlla riquadro per riquadro. Usa il suggerimento quando sei bloccato, ma prova prima da solo."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Le note sono obbligatorie?",
+        "a": "No, ma nei tabelloni difficili accelerano molto la soluzione."
+      },
+      {
+        "q": "Posso interrompere la partita?",
+        "a": "Sì. La partita viene salvata su questo dispositivo e puoi riprenderla dal punto in cui l’hai lasciata."
+      }
+    ]
   }
 }

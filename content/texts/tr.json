@@ -31,5 +31,86 @@
         "a": "Evet. Ok tuşlarıyla imleci taşı, ardından Enter veya Boşluk ile topu seçip taşı."
       }
     ]
+  },
+  "game-sudoku": {
+    "lead": "Sudoku, 9×9 bir ızgarada oynanan bir sayı bulmacasıdır. Her satırı, sütunu ve 3×3 kutuyu 1 ile 9 arasındaki rakamlarla, her rakam bir kez olacak şekilde doldur. Bu orta seviye tahtanın tek bir çözümü var.",
+    "sections": [
+      {
+        "h2": "Sudoku nasıl oynanır",
+        "paragraphs": [
+          "Bir kare seç, sonra bir rakam tuşla. Her satır, sütun ve kutu 1 ile 9 arasındaki rakamların hepsini tam bir kez içermelidir. Yanlış kareye yazdığın rakam kırmızı görünür ve hata sayılır."
+        ]
+      },
+      {
+        "h2": "Not almak ve ipucu",
+        "paragraphs": [
+          "Notları açınca boş bir kareye küçük adaylar yazabilirsin. Bir rakam yazıldığında o rakam aynı satır, sütun ve kutudaki notlardan silinir. Takılınca İpucu bir doğru kareyi doldurur."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tek çözüm var mı?",
+        "a": "Evet. Bu sayfadaki her bulmacanın tam bir çözümü olduğu kontrol edildi."
+      },
+      {
+        "q": "Üyelik gerekir mi?",
+        "a": "Hayır. Oyun tarayıcında çalışır ve kaldığın yeri bu cihazda saklar."
+      }
+    ]
+  },
+  "game-sudoku-easy": {
+    "lead": "Kolay sudoku, yeni başlayanlar için çok sayıda verilen rakam içerir. Tek çözümlü bu bulmacalarla satır, sütun ve kutu mantığını adım adım öğrenebilirsin.",
+    "sections": [
+      {
+        "h2": "Kolay bulmacalarda ilk adımlar",
+        "paragraphs": [
+          "Önce tek olası rakamı olan kareleri bul. Bir satır ya da kutuda eksik olan rakamı aramak, en kolay başlangıç yoludur."
+        ]
+      },
+      {
+        "h2": "Notlarla daha hızlı çöz",
+        "paragraphs": [
+          "Notları açıp boş karelere adayları yaz. Her doğru rakam, komşu kareleri de sadeleştirir."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolay sudoku ile orta seviye arasındaki fark nedir?",
+        "a": "Kolayda daha çok rakam verilidir ve daha az adım gerekir."
+      },
+      {
+        "q": "Hata yaparsam ne olur?",
+        "a": "Yanlış rakam kırmızı görünür ve hata sayılır. Karenin rakamını silip tekrar deneyebilirsin."
+      }
+    ]
+  },
+  "game-sudoku-hard": {
+    "lead": "Zor sudoku, daha az ipucu ve daha ileri teknikler gerektirir. Bu bulmacaları çözmek için adayları dikkatle takip etmek gerekir. Her bulmacanın tek çözümü vardır.",
+    "sections": [
+      {
+        "h2": "Zor bulmacada nelere dikkat edilmeli",
+        "paragraphs": [
+          "Zor tahtalarda tek olası rakam yetmeyebilir. Bir satırda ya da kutuda iki karenin aynı iki adayı taşıdığını görmek gibi kalıplar gerekir."
+        ]
+      },
+      {
+        "h2": "Taktik ipuçları",
+        "paragraphs": [
+          "Notları sık sık güncelle ve kutu kutu tara. Takıldığında İpucu düğmesini kullan, ama önce kendin dene."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zor sudoku için not kullanmak şart mı?",
+        "a": "Şart değil, ama zor tahtalarda notlar çözümü çok hızlandırır."
+      },
+      {
+        "q": "Oyunu yarıda bırakabilir miyim?",
+        "a": "Evet. Oyun bu cihazda kaydedilir ve kaldığın yerden devam edebilirsin."
+      }
+    ]
   }
 }

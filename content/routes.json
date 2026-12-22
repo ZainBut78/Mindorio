@@ -301,6 +301,183 @@
     }
   },
   {
+    "id": "game-sudoku",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "difficulty": "medium",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/sudoku",
+        "title": "Sudoku Online Free – Play Classic Sudoku | Mindorio",
+        "description": "Play free online Sudoku with pencil notes, hints and a mistake counter. Medium puzzles with one solution, no download or sign-up needed.",
+        "h1": "Sudoku"
+      },
+      "tr": {
+        "slug": "oyunlar/sudoku",
+        "title": "Sudoku Oyna – Ücretsiz Online Sudoku | Mindorio",
+        "description": "Ücretsiz online sudoku oyna. Not alma, ipucu ve hata sayacı var. Her bulmacanın tek çözümü var, indirme ya da üyelik gerekmez.",
+        "h1": "Sudoku Oyna",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/sudoku-online",
+        "title": "Sudoku Online Gratis – Gioca a Sudoku | Mindorio",
+        "description": "Gioca a sudoku online gratis, con note a matita, suggerimenti e contatore degli errori. Puzzle medi con una sola soluzione, senza download.",
+        "h1": "Sudoku online",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/sudoku-online",
+        "title": "Sudoku Online Za Darmo – Gra Logiczna | Mindorio",
+        "description": "Zagraj w sudoku online za darmo. Notatki ołówkiem, podpowiedzi i licznik błędów. Łamigłówki średnio trudne, z jednym rozwiązaniem, bez pobierania.",
+        "h1": "Sudoku online",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/sudoku-online",
+        "title": "Sudoku Online Grátis – Jogue Sudoku Agora | Mindorio",
+        "description": "Jogue sudoku online grátis, com notas a lápis, dicas e contador de erros. Puzzles médios com uma única solução, sem download nem cadastro.",
+        "h1": "Sudoku online",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/sudoku/",
+      "tr": "/tr/oyunlar/sudoku/",
+      "it": "/it/giochi/sudoku-online/",
+      "pl": "/pl/gry/sudoku-online/",
+      "pt-br": "/pt-br/jogos/sudoku-online/"
+    }
+  },
+  {
+    "id": "game-sudoku-easy",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-sudoku",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "difficulty": "easy",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "tr": {
+        "slug": "oyunlar/sudoku-kolay",
+        "title": "Kolay Sudoku – Yeni Başlayanlar İçin Online | Mindorio",
+        "description": "Kolay sudoku bulmacalarını ücretsiz online çöz. Yeni başlayanlar için çok ipucu içeren, tek çözümlü bulmacalar. Hemen oynamaya başla.",
+        "h1": "Kolay Sudoku",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/sudoku-facile",
+        "title": "Sudoku Facile Online Gratis – Per Principianti | Mindorio",
+        "description": "Gioca a sudoku facile online gratis. Puzzle con molti numeri dati e una sola soluzione, ideali per iniziare. Nessuna registrazione richiesta.",
+        "h1": "Sudoku facile",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "tr": "/tr/oyunlar/sudoku-kolay/",
+      "it": "/it/giochi/sudoku-facile/"
+    }
+  },
+  {
+    "id": "game-sudoku-hard",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-sudoku",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "difficulty": "hard",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "tr": {
+        "slug": "oyunlar/sudoku-zor",
+        "title": "Zor Sudoku – İleri Seviye Online Bulmacalar | Mindorio",
+        "description": "Zor sudoku bulmacalarını ücretsiz online çöz. Daha az ipucu içeren ve ileri teknikler gerektiren, tek çözümlü bulmacalar.",
+        "h1": "Zor Sudoku",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/sudoku-difficile",
+        "title": "Sudoku Difficile Online Gratis – Puzzle Avanzati | Mindorio",
+        "description": "Gioca a sudoku difficile online gratis. Puzzle con meno numeri dati, che richiedono tecniche avanzate e hanno una sola soluzione.",
+        "h1": "Sudoku difficile",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/sudoku-dificil",
+        "title": "Sudoku Difícil Online Grátis – Puzzles Avançados | Mindorio",
+        "description": "Jogue sudoku difícil online grátis. Puzzles com menos números dados, que pedem técnicas avançadas e têm uma única solução.",
+        "h1": "Sudoku difícil",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "tr": "/tr/oyunlar/sudoku-zor/",
+      "it": "/it/giochi/sudoku-difficile/",
+      "pt-br": "/pt-br/jogos/sudoku-dificil/"
+    }
+  },
+  {
+    "id": "game-sudoku-evil",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-sudoku",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "difficulty": "evil",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/evil-sudoku",
+        "title": "Evil Sudoku – The Hardest Puzzles Online Free | Mindorio",
+        "description": "Play evil sudoku free online: the hardest puzzles on Mindorio, with few clues and advanced techniques. Each one has a single solution.",
+        "h1": "Evil Sudoku"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/evil-sudoku/"
+    }
+  },
+  {
+    "id": "game-sudoku-expert",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-sudoku",
+    "engine": {
+      "id": "sudoku",
+      "config": {
+        "difficulty": "expert",
+        "mistakeLimit": null
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/expert-sudoku",
+        "title": "Expert Sudoku – Advanced Puzzles Online Free | Mindorio",
+        "description": "Play expert sudoku free online. Advanced puzzles that need hidden singles, pairs and other techniques. Each has one solution.",
+        "h1": "Expert Sudoku"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/expert-sudoku/"
+    }
+  },
+  {
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",

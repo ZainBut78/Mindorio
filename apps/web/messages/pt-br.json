@@ -107,5 +107,19 @@
     "howTo": "Clique numa bola e depois numa casa vazia que ela alcance. Teclado: as setas movem, Enter ou Espaço escolhem ou movem, Esc cancela.",
     "unreachable": "Essa bolinha não consegue chegar a essa casa.",
     "cell": "Linha {row}, coluna {column}: {state}"
+  },
+  "sudoku": {
+    "cell": "Linha {row}, coluna {column}: {state}",
+    "empty": "vazia",
+    "clue": "dado {digit}",
+    "wrong": "errada {digit}",
+    "mistakes": "Erros",
+    "notesOn": "Notas: ligadas",
+    "notesOff": "Notas: desligadas",
+    "erase": "Apagar",
+    "pad": "Teclado numérico",
+    "refused": "Essa jogada não é permitida aqui.",
+    "lost": "Erros demais. Fim de jogo.",
+    "howTo": "Tabuleiro de sudoku. As setas movem, os números de 1 a 9 preenchem a casa, Backspace apaga, N liga e desliga as notas."
   }
 }

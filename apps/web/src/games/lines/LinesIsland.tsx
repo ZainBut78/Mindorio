@@ -6,6 +6,7 @@ import { BOARD_SIZE, linesEngine, type LinesConfig } from '@mindorio/engine-line
 import { GameFrame } from '../shell/GameFrame';
 import type { GameLabels } from '../shell/types';
 import { useGameSession } from '../shell/useGameSession';
+import { arrowStep, moveCursor } from '../boardKeys';
 import { Ball, LinesBoard } from './LinesBoard';
 import type { LinesLabels } from './labels';
 
@@ -16,23 +17,6 @@ function readBest(gameId: string): number {
   const value = storageGetJSON<unknown>(bestKey(gameId), 0);
   return typeof value === 'number' ? value : 0;
 }
-
-const LAST_INDEX = BOARD_SIZE - 1;
-const clamp = (value: number): number => Math.min(LAST_INDEX, Math.max(0, value));
-
-/** Where the arrow-key cursor goes next. Stays on the board edge. */
-function moveCursor(cursor: number, dRow: number, dColumn: number): number {
-  const row = clamp(Math.floor(cursor / BOARD_SIZE) + dRow);
-  const column = clamp((cursor % BOARD_SIZE) + dColumn);
-  return row * BOARD_SIZE + column;
-}
-
-const ARROW_STEPS: Record<string, [number, number]> = {
-  ArrowUp: [-1, 0],
-  ArrowDown: [1, 0],
-  ArrowLeft: [0, -1],
-  ArrowRight: [0, 1],
-};
 
 /**
  * The Lines screen. The engine decides the rules; this component only turns clicks and keys
@@ -84,10 +68,10 @@ export function LinesIsland({
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
-    const step = ARROW_STEPS[event.key];
+    const step = arrowStep(event.key);
     if (step) {
       event.preventDefault();
-      setCursor(moveCursor(cursor, step[0], step[1]));
+      setCursor(moveCursor(cursor, step[0], step[1], BOARD_SIZE));
       return;
     }
     if (event.key === 'Enter' || event.key === ' ') {

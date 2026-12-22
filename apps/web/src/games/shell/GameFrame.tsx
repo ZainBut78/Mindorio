@@ -48,6 +48,7 @@ export function GameFrame<State, Move>({
   labels,
   endInfo,
   stats,
+  onHint,
   children,
 }: {
   session: GameSession<State, Move>;
@@ -55,6 +56,8 @@ export function GameFrame<State, Move>({
   endInfo?: ReactNode;
   /** Game-specific items added to the stats line (for example next balls and best score). */
   stats?: ReactNode;
+  /** Replaces the default Hint (which only highlights a move), for games where a hint fills a cell. */
+  onHint?: () => void;
   children: ReactNode;
 }) {
   const { status, won, lost } = session;
@@ -77,7 +80,7 @@ export function GameFrame<State, Move>({
             <ToolButton
               icon="hint"
               label={labels.hint}
-              onClick={session.showHint}
+              onClick={onHint ?? session.showHint}
               disabled={ended || paused}
             />
           ) : null}

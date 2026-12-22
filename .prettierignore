@@ -8,3 +8,4 @@ pnpm-lock.yaml
 *.sql
 apps/web/public/og-default.png
 lighthouse-reports/*.json
+packages/engine-sudoku/puzzles/*.json

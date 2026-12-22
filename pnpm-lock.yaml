@@ -379,6 +379,9 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      sudoku-core:
+        specifier: 4.1.1
+        version: 4.1.1
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
@@ -2685,6 +2688,10 @@ packages:
       babel-plugin-macros:
         optional: true
 
+  sudoku-core@4.1.1:
+    resolution: {integrity: sha512-gOBaqLfIJiWjK96SXpbpy7Z4oCopdLmzLRy34b8yC+/D3UpGCquBxiFFSxadWvwtBU9s3y4iKKzO25H9KvJgog==}
+    engines: {node: '>=20'}
+
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
     engines: {node: '>=18'}
@@ -4876,6 +4883,8 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
+
+  sudoku-core@4.1.1: {}
 
   supports-color@10.2.2: {}
 

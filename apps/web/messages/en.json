@@ -103,5 +103,19 @@
     "howTo": "Click a ball, then an empty cell it can reach. Keyboard: arrow keys move, Enter or Space picks or moves, Escape cancels.",
     "unreachable": "That ball cannot reach that square.",
     "cell": "Row {row}, column {column}: {state}"
+  },
+  "sudoku": {
+    "cell": "Row {row}, column {column}: {state}",
+    "empty": "empty",
+    "clue": "clue {digit}",
+    "wrong": "wrong {digit}",
+    "mistakes": "Mistakes",
+    "notesOn": "Notes: on",
+    "notesOff": "Notes: off",
+    "erase": "Erase",
+    "pad": "Number pad",
+    "refused": "That move is not allowed here.",
+    "lost": "Too many mistakes. Game over.",
+    "howTo": "Sudoku board. Arrow keys move, digits 1 to 9 fill a cell, Backspace erases, N switches notes."
   }
 }

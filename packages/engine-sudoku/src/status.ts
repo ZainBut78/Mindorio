@@ -1,0 +1,18 @@
+import { type SudokuState } from './types';
+
+/** Won when every cell shows its answer. */
+export function isWon(state: SudokuState): boolean {
+  return state.solution.every((digit, cell) => state.digits[cell] === digit);
+}
+
+/** Lost only when a mistake limit is set and has been reached. */
+export function isLost(state: SudokuState): boolean {
+  return state.mistakeLimit !== null && state.mistakes >= state.mistakeLimit;
+}
+
+/** Cells the player filled in correctly. Clues do not count. */
+export function scoreOf(state: SudokuState): number {
+  return state.solution.filter(
+    (digit, cell) => state.givens[cell] === null && state.digits[cell] === digit,
+  ).length;
+}

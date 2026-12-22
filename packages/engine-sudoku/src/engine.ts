@@ -1,42 +1,22 @@
-import { IllegalMoveError } from '@mindorio/core';
-import { ENGINE_ID, type SudokuConfig, type SudokuEngine, type SudokuState } from './types';
+import { startingState } from './start';
+import { applyMove, hintMove, isValidMove, legalMoves } from './moves';
+import { isLost, isWon, scoreOf } from './status';
+import { deserializeState, serializeState } from './save';
+import { ENGINE_ID, type SudokuEngine } from './types';
 
-/** 'skeleton' = contract plumbing only, no rules yet. Set to 'ready' when the engine plays a full game. */
-export const ENGINE_STATUS: 'skeleton' | 'ready' = 'skeleton';
+/** Every rule is written, so the engine plays a whole game. */
+export const ENGINE_STATUS: 'skeleton' | 'ready' = 'ready';
 
-export const DEFAULT_CONFIG: SudokuConfig = { variant: 'classic', difficulty: 'medium' };
-
-/**
- * SKELETON implementation of the GameEngine contract: it satisfies the interface and the contract
- * tests but has NO rules. Build the real engine by replacing each method (see ENGINE_GUIDE.md).
- */
 export const sudokuEngine: SudokuEngine = {
   id: ENGINE_ID,
-
-  create: (_config, seed) => ({ seed }),
-
-  isValidMove: () => false,
-
-  apply() {
-    throw new IllegalMoveError('sudoku: engine not implemented yet');
-  },
-
-  isWon: () => false,
-
-  legalMoves: () => [],
-
-  score: () => 0,
-
-  serialize: (state) => JSON.stringify(state),
-
-  deserialize(json): SudokuState {
-    const raw: unknown = JSON.parse(json);
-    const seed =
-      typeof raw === 'object' && raw !== null
-        ? (raw as Record<string, unknown>)['seed']
-        : undefined;
-    if (typeof seed !== 'number' && typeof seed !== 'string')
-      throw new TypeError('sudoku: bad save');
-    return { seed };
-  },
+  create: startingState,
+  isValidMove,
+  apply: applyMove,
+  isWon,
+  isLost,
+  hint: hintMove,
+  legalMoves,
+  score: scoreOf,
+  serialize: serializeState,
+  deserialize: deserializeState,
 };
