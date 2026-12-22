@@ -52,7 +52,7 @@
     "wordsearchSub": "Temas · imprimir",
     "todayTitle": "Desafios de hoje",
     "todaySpider": "Spider · 2 naipes",
-    "todayKiller": "Killer Sudoku · Difícil",
+    "todayKiller": "Killer Sudoku · Médio",
     "todayRiddle": "Charada do dia",
     "streakTitle": "Sua sequência",
     "streakDays": "{days, plural, one {# dia} other {# dias}}",
@@ -120,6 +120,8 @@
     "pad": "Teclado numérico",
     "refused": "Essa jogada não é permitida aqui.",
     "lost": "Erros demais. Fim de jogo.",
-    "howTo": "Tabuleiro de sudoku. As setas movem, os números de 1 a 9 preenchem a casa, Backspace apaga, N liga e desliga as notas."
+    "howTo": "Tabuleiro de sudoku. As setas movem, os números de 1 a 9 preenchem a casa, Backspace apaga, N liga e desliga as notas.",
+    "cage": "soma da gaiola {sum}",
+    "morePages": "Mais sudoku"
   }
 }

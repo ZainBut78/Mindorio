@@ -11,10 +11,12 @@ export function sudokuConfigFor(entry: RouteEntry): SudokuConfig {
   const raw = entry.engine?.config ?? {};
   const difficulty = raw['difficulty'];
   if (!isDifficulty(difficulty)) throw new Error(`${entry.id}: unknown sudoku difficulty`);
+  const variant = raw['variant'] === 'killer' ? 'killer' : 'classic';
   const limit = raw['mistakeLimit'];
   return {
+    variant,
     difficulty,
     mistakeLimit: typeof limit === 'number' ? limit : null,
-    puzzles: puzzleBank(difficulty),
+    puzzles: puzzleBank(variant, difficulty),
   };
 }

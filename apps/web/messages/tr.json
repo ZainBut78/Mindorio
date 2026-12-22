@@ -52,7 +52,7 @@
     "wordsearchSub": "Temalar · yazdır",
     "todayTitle": "Bugünün meydan okumaları",
     "todaySpider": "Örümcek · 2 takım",
-    "todayKiller": "Killer Sudoku · Zor",
+    "todayKiller": "Killer Sudoku · Orta",
     "todayRiddle": "Günün bilmecesi",
     "streakTitle": "Serin",
     "streakDays": "{days, plural, one {# gün} other {# gün}}",
@@ -120,6 +120,8 @@
     "pad": "Sayı tuşları",
     "refused": "Bu hamleye burada izin verilmiyor.",
     "lost": "Çok fazla hata. Oyun bitti.",
-    "howTo": "Sudoku tahtası. Ok tuşları hareket ettirir, 1 ile 9 arası rakam hücreyi doldurur, Backspace siler, N not modunu değiştirir."
+    "howTo": "Sudoku tahtası. Ok tuşları hareket ettirir, 1 ile 9 arası rakam hücreyi doldurur, Backspace siler, N not modunu değiştirir.",
+    "cage": "kafes toplamı {sum}",
+    "morePages": "Diğer sudokular"
   }
 }

@@ -52,7 +52,7 @@
     "wordsearchSub": "Temi · stampa",
     "todayTitle": "Sfide di oggi",
     "todaySpider": "Spider · 2 semi",
-    "todayKiller": "Killer Sudoku · Difficile",
+    "todayKiller": "Killer Sudoku · Medio",
     "todayRiddle": "Indovinello del giorno",
     "streakTitle": "La tua serie",
     "streakDays": "{days, plural, one {# giorno} other {# giorni}}",
@@ -120,6 +120,8 @@
     "pad": "Tastierino numerico",
     "refused": "Questa mossa non è permessa qui.",
     "lost": "Troppi errori. Partita finita.",
-    "howTo": "Tabellone Sudoku. Le frecce spostano, le cifre da 1 a 9 riempiono la cella, Backspace cancella, N cambia le note."
+    "howTo": "Tabellone Sudoku. Le frecce spostano, le cifre da 1 a 9 riempiono la cella, Backspace cancella, N cambia le note.",
+    "cage": "somma della gabbia {sum}",
+    "morePages": "Altri sudoku"
   }
 }

@@ -20,7 +20,7 @@ const SIZE = 9;
 const ERASE_KEYS = ['Backspace', 'Delete', '0'];
 
 /**
- * The Sudoku screen. The engine decides the rules; this component turns clicks and keys into
+ * The Sudoku screen, for classic and killer. The engine decides the rules; this component turns clicks and keys into
  * moves: pick a cell, then a digit (or erase). Notes mode writes pencil marks instead.
  */
 export function SudokuIsland({
@@ -38,7 +38,11 @@ export function SudokuIsland({
     engine: sudokuEngine,
     config,
     // The puzzle bank is left out: it is big, and the saved state already holds the puzzle.
-    saveSettings: { difficulty: config.difficulty, mistakeLimit: config.mistakeLimit },
+    saveSettings: {
+      variant: config.variant,
+      difficulty: config.difficulty,
+      mistakeLimit: config.mistakeLimit,
+    },
     gameId,
     difficulty: config.difficulty,
   });

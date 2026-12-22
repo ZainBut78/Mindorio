@@ -48,7 +48,7 @@
     "wordsearchSub": "Themes · print",
     "todayTitle": "Today’s challenges",
     "todaySpider": "Spider · 2 suits",
-    "todayKiller": "Killer Sudoku · Hard",
+    "todayKiller": "Killer Sudoku · Medium",
     "todayRiddle": "Riddle of the day",
     "streakTitle": "Your streak",
     "streakDays": "{days, plural, one {# day} other {# days}}",
@@ -116,6 +116,8 @@
     "pad": "Number pad",
     "refused": "That move is not allowed here.",
     "lost": "Too many mistakes. Game over.",
-    "howTo": "Sudoku board. Arrow keys move, digits 1 to 9 fill a cell, Backspace erases, N switches notes."
+    "howTo": "Sudoku board. Arrow keys move, digits 1 to 9 fill a cell, Backspace erases, N switches notes.",
+    "cage": "cage sum {sum}",
+    "morePages": "More sudoku"
   }
 }

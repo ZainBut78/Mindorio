@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { pathOf, registry, type Entry } from './registry';
 
 const sudoku = registry.find((e) => e.id === 'game-sudoku') as Entry;
@@ -9,6 +9,22 @@ const cell = (page: Page, row: number, column: number) =>
 
 /** Cells that still show nothing (no digit, notes allowed). */
 const emptyCells = (page: Page) => page.getByRole('gridcell', { name: /: empty$/ });
+
+/** Row and column of a cell. Every game is random, so tests look for a cell that is really empty. */
+async function placeOf(cellLocator: Locator): Promise<{ row: number; column: number }> {
+  const name = (await cellLocator.getAttribute('aria-label')) ?? '';
+  const [, row, column] = /Row (\d), column (\d)/.exec(name) ?? [];
+  return { row: Number(row), column: Number(column) };
+}
+
+/** Selects the cell left of an empty one and moves right with the keyboard. Returns the empty cell. */
+async function arrowToEmptyCell(page: Page): Promise<Locator> {
+  const empty = page.getByRole('gridcell', { name: /column [2-9]: empty$/ }).first();
+  const { row, column } = await placeOf(empty);
+  await cell(page, row, column - 1).click();
+  await page.getByRole('grid').press('ArrowRight');
+  return cell(page, row, column);
+}
 
 test.describe('Sudoku screen', () => {
   test('en: 81 cells, clues are named, no console errors', async ({ page }) => {
@@ -39,9 +55,8 @@ test.describe('Sudoku screen', () => {
   }) => {
     await url(page);
     // Pin the cell by its row and column: the emptyCells locator changes after each move.
-    const name = (await emptyCells(page).first().getAttribute('aria-label')) ?? '';
-    const [, row, column] = /Row (\d), column (\d)/.exec(name) ?? [];
-    const target = cell(page, Number(row), Number(column));
+    const { row, column } = await placeOf(emptyCells(page).first());
+    const target = cell(page, row, column);
     await target.click();
     await expect(target).toHaveAttribute('aria-selected', 'true');
     await page
@@ -56,13 +71,12 @@ test.describe('Sudoku screen', () => {
 
   test('keyboard: arrows select, a digit fills, Escape clears the selection', async ({ page }) => {
     await url(page);
-    await page.getByRole('grid').focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(cell(page, 1, 2)).toHaveAttribute('aria-selected', 'true');
+    const target = await arrowToEmptyCell(page);
+    await expect(target).toHaveAttribute('aria-selected', 'true');
     await page.keyboard.press('7');
-    await expect(cell(page, 1, 2)).toHaveAttribute('aria-label', /: (7|wrong 7)$/);
+    await expect(target).toHaveAttribute('aria-label', /: (7|wrong 7)$/);
     await page.keyboard.press('Escape');
-    await expect(cell(page, 1, 2)).toHaveAttribute('aria-selected', 'false');
+    await expect(target).toHaveAttribute('aria-selected', 'false');
   });
 
   test('notes: N switches the pad to pencil marks, which leave the cell empty', async ({
@@ -75,10 +89,10 @@ test.describe('Sudoku screen', () => {
       'aria-pressed',
       'true',
     );
-    await page.keyboard.press('ArrowRight');
+    const target = await arrowToEmptyCell(page);
     await page.keyboard.press('3');
-    await expect(cell(page, 1, 2)).toHaveAttribute('aria-label', /: empty$/);
-    await expect(cell(page, 1, 2)).toContainText('3');
+    await expect(target).toHaveAttribute('aria-label', /: empty$/);
+    await expect(target).toContainText('3');
   });
 
   test('hint fills exactly one correct cell', async ({ page }) => {
@@ -91,9 +105,8 @@ test.describe('Sudoku screen', () => {
 
   test('hint fills the selected cell when it is empty', async ({ page }) => {
     await url(page);
-    const name = (await emptyCells(page).last().getAttribute('aria-label')) ?? '';
-    const [, row, column] = /Row (\d), column (\d)/.exec(name) ?? [];
-    const target = cell(page, Number(row), Number(column));
+    const { row, column } = await placeOf(emptyCells(page).last());
+    const target = cell(page, row, column);
     await target.click();
     await page.getByRole('button', { name: 'Hint' }).click();
     await expect(target).toHaveAttribute('aria-label', /: \d$/);

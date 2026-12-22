@@ -10,6 +10,8 @@ export interface SudokuLabels {
   clue: string;
   /** Template with {digit}. */
   wrong: string;
+  /** Killer only: template with {sum}, added after the cell text. */
+  cage: string;
   mistakes: string;
   notesOn: string;
   notesOff: string;
@@ -27,6 +29,7 @@ export async function getSudokuLabels(locale: Locale): Promise<SudokuLabels> {
     empty: t('empty'),
     clue: t('clue'),
     wrong: t('wrong'),
+    cage: t('cage'),
     mistakes: t('mistakes'),
     notesOn: t('notesOn'),
     notesOff: t('notesOff'),

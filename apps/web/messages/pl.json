@@ -52,7 +52,7 @@
     "wordsearchSub": "Motywy · drukuj",
     "todayTitle": "Dzisiejsze wyzwania",
     "todaySpider": "Pająk · 2 kolory",
-    "todayKiller": "Killer Sudoku · Trudne",
+    "todayKiller": "Killer Sudoku · Średnie",
     "todayRiddle": "Zagadka dnia",
     "streakTitle": "Twoja seria",
     "streakDays": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
@@ -120,6 +120,8 @@
     "pad": "Klawiatura cyfr",
     "refused": "Ten ruch jest tu niedozwolony.",
     "lost": "Za dużo błędów. Koniec gry.",
-    "howTo": "Plansza sudoku. Strzałki przesuwają, cyfry 1–9 wypełniają pole, Backspace usuwa, N przełącza notatki."
+    "howTo": "Plansza sudoku. Strzałki przesuwają, cyfry 1–9 wypełniają pole, Backspace usuwa, N przełącza notatki.",
+    "cage": "suma klatki {sum}",
+    "morePages": "Więcej sudoku"
   }
 }
