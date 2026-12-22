@@ -3,7 +3,8 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { storageGetJSON, storageSetJSON } from '@mindorio/core';
 import { BOARD_SIZE, linesEngine, type LinesConfig } from '@mindorio/engine-lines';
-import { GameFrame } from '../shell/GameFrame';
+import { BOARD_SIZE_CLASS } from '../shell/boardSize';
+import { GameFrame, Stat } from '../shell/GameFrame';
 import type { GameLabels } from '../shell/types';
 import { useGameSession } from '../shell/useGameSession';
 import { arrowStep, moveCursor } from '../boardKeys';
@@ -104,12 +105,9 @@ export function LinesIsland({
           <Ball key={i} colour={colour} className="size-5 sm:size-6" />
         ))}
       </span>
-      <span>
-        {text.bestScore}:{' '}
-        <span data-stat="best" className="font-serif text-sm text-text sm:text-base">
-          {best}
-        </span>
-      </span>
+      <Stat name="best" label={text.bestScore}>
+        {best}
+      </Stat>
     </>
   );
 
@@ -121,7 +119,7 @@ export function LinesIsland({
       stats={stats}
     >
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="w-full max-w-[min(34rem,calc(100svh_-_26rem))]">
+        <div className={BOARD_SIZE_CLASS}>
           <LinesBoard
             board={session.state.board}
             selected={activeSelected}

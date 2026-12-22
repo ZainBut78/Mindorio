@@ -89,6 +89,53 @@ test.describe('Sudoku screen', () => {
     await expect(page.locator('[data-stat="mistakes"]')).toHaveText('0');
   });
 
+  test('hint fills the selected cell when it is empty', async ({ page }) => {
+    await url(page);
+    const name = (await emptyCells(page).last().getAttribute('aria-label')) ?? '';
+    const [, row, column] = /Row (\d), column (\d)/.exec(name) ?? [];
+    const target = cell(page, Number(row), Number(column));
+    await target.click();
+    await page.getByRole('button', { name: 'Hint' }).click();
+    await expect(target).toHaveAttribute('aria-label', /: \d$/);
+  });
+
+  test('selecting a digit highlights every cell with the same digit', async ({ page }) => {
+    await url(page);
+    const clue = page.getByRole('gridcell', { name: /: clue \d$/ }).first();
+    await clue.click();
+    const digit = /clue (\d)$/.exec((await clue.getAttribute('aria-label')) ?? '')?.[1];
+    // Same-digit cells are exactly the ones with this background; the selected cell has its own.
+    const highlighted = await page
+      .getByRole('gridcell')
+      .evaluateAll((cells) =>
+        cells
+          .filter((el) => getComputedStyle(el).backgroundColor === 'rgb(234, 215, 164)')
+          .map((el) => el.getAttribute('aria-label')?.slice(-1)),
+      );
+    const sameDigit = await page.getByRole('gridcell', { name: `clue ${digit}` }).count();
+    expect(sameDigit).toBeGreaterThan(1);
+    expect(highlighted).toEqual(Array.from({ length: sameDigit - 1 }, () => digit));
+  });
+
+  test('desktop: the number pad is to the right of the grid', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await url(page);
+    const grid = await page.getByRole('grid').boundingBox();
+    const pad = await page.getByRole('group', { name: 'Number pad' }).boundingBox();
+    expect(pad?.x ?? 0).toBeGreaterThan((grid?.x ?? 0) + (grid?.width ?? 0));
+    expect((pad?.y ?? 0) + (pad?.height ?? 0)).toBeLessThanOrEqual(800);
+  });
+
+  test('a digit on the pad is dimmed once all nine are placed', async ({ page }) => {
+    await url(page);
+    const pad = page.getByRole('group', { name: 'Number pad' });
+    await expect(pad.getByRole('button', { disabled: true })).toHaveCount(0);
+    const open = await emptyCells(page).count();
+    for (let i = 0; i < open - 1; i += 1) await page.getByRole('button', { name: 'Hint' }).click();
+    // One open cell is left, so eight digits are complete.
+    await expect(pad.getByRole('button', { disabled: true })).toHaveCount(8);
+  });
+
   test('every sudoku page in English renders its grid', async ({ page }) => {
     for (const entry of registry.filter((e) => e.id.startsWith('game-sudoku') && e.locales.en)) {
       await page.goto(pathOf(entry, 'en'));

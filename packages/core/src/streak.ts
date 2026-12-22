@@ -3,7 +3,7 @@ import { storageGetJSON, storageSetJSON } from './storage';
 
 /**
  * Daily streak, stored on this device only (no account). A day counts when the player finishes
- * (wins) at least one game. Days are UTC calendar days, like the daily challenges.
+ * at least one game, won or lost. Days are UTC calendar days, like the daily challenges.
  */
 export interface StreakData {
   /** Length of the run ending on `last`. */
@@ -53,7 +53,7 @@ export function currentStreak(today: Date | string = new Date()): number {
   return streakAsOf(readStreakData(), today);
 }
 
-/** Call once a game is won. Returns the new streak length. */
+/** Call once a game is finished, won or lost. Returns the new streak length. */
 export function recordActivity(today: Date | string = new Date()): number {
   const next = withActivity(readStreakData(), today);
   storageSetJSON(STREAK_KEY, next);

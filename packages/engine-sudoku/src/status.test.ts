@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isLost, isWon, scoreOf } from './status';
+import { isDigitDone, isLost, isWon, scoreOf } from './status';
 import { applyMove } from './moves';
 import { firstEmptyCell, freshState, wrongDigitFor } from './fixtures';
 
@@ -24,6 +24,16 @@ describe('isLost', () => {
     const state = { ...freshState({ mistakeLimit: 2 }), mistakes: 1 };
     expect(isLost(state)).toBe(false);
     expect(isLost({ ...state, mistakes: 2 })).toBe(true);
+  });
+});
+
+describe('isDigitDone', () => {
+  it('is true only when all nine cells of the digit are right', () => {
+    const state = freshState();
+    expect(isDigitDone(state, 5)).toBe(false);
+    const digits = state.digits.map((shown, cell) => (state.solution[cell] === 5 ? 5 : shown));
+    expect(isDigitDone({ ...state, digits }, 5)).toBe(true);
+    expect(isDigitDone({ ...state, digits }, 6)).toBe(false);
   });
 });
 

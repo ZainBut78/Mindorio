@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { hintMove } from './moves';
-import { legalMoves } from './moves';
-import { applyMove } from './moves';
+import { applyMove, hintMove, legalMoves } from './moves';
 import { isWon } from './status';
-import { freshState } from './fixtures';
+import { freshState, wrongDigitFor } from './fixtures';
 
 describe('legalMoves', () => {
   it('lists a placement for each digit in each empty cell', () => {
@@ -31,6 +29,21 @@ describe('hint', () => {
     }
     expect(isWon(state)).toBe(true);
     expect(state.mistakes).toBe(0);
+  });
+
+  it('fills the selected cell when it is empty or wrong', () => {
+    const state = freshState();
+    const cell = state.givens.lastIndexOf(null);
+    const answer = { kind: 'place', cell, digit: state.solution[cell] };
+    expect(hintMove(state, cell)).toEqual(answer);
+    const wrong = applyMove(state, { kind: 'place', cell, digit: wrongDigitFor(state, cell) });
+    expect(hintMove(wrong, cell)).toEqual(answer);
+  });
+
+  it('fills the first open cell when the selected cell is already right', () => {
+    const state = freshState();
+    const clue = state.givens.findIndex((digit) => digit !== null);
+    expect(hintMove(state, clue)).toEqual(hintMove(state));
   });
 
   it('gives nothing once the puzzle is complete', () => {

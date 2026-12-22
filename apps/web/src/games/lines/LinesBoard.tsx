@@ -61,7 +61,7 @@ export function LinesBoard({
       aria-activedescendant={cellId(cursor)}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="group grid w-full gap-[3px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+      className="group grid w-full gap-[2px] rounded-lg sm:gap-[3px] outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
       style={{ gridTemplateColumns: `repeat(${BOARD_SIZE}, minmax(0, 1fr))` }}
     >
       {rows.map((row) => (

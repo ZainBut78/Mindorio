@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import {
   createGameShell,
@@ -20,7 +20,7 @@ import {
 interface SavedGame {
   v: 1;
   seed: Seed;
-  /** Hash of the config: a save from another variant/difficulty is ignored. */
+  /** The game's settings as JSON: a save from another variant/difficulty is ignored. */
   cfg: string;
   state: string;
   moves: number;
@@ -31,6 +31,8 @@ interface SavedGame {
 export interface GameSessionOptions<Config, State, Move> {
   engine: GameEngine<Config, State, Move>;
   config: Config;
+  /** The part of the config that goes into the save. Needed when the config holds a big puzzle bank. */
+  saveSettings?: unknown;
   /** Route registry id of the page (also the storage key), e.g. "game-klondike". */
   gameId: string;
   difficulty?: Difficulty;
@@ -63,9 +65,8 @@ function isSavedGame(x: unknown): x is SavedGame {
 /**
  * The reference binding between a `GameEngine` and the UI. Every game island uses it:
  *  - state lives in the core zustand shell (timer, undo/redo, moves),
- *  - progress is saved to localStorage after every move (core storage helpers, "mindorio:" prefix),
- *  - a finished game (won, or lost for endless games) records its result and stops the clock;
- *    a win also counts for today's streak.
+ *  - progress is saved to localStorage after every move and when the tab is hidden or closed,
+ *  - a finished game (won or lost) records its result, stops the clock and counts for today's streak.
  *
  * The first render (server and client) is a fixed-seed idle game so static HTML and hydration agree.
  * After mount, a saved game is restored, or a new random game starts when there is no usable save.
@@ -73,10 +74,11 @@ function isSavedGame(x: unknown): x is SavedGame {
 export function useGameSession<Config, State, Move>({
   engine,
   config,
+  saveSettings = config,
   gameId,
   difficulty,
 }: GameSessionOptions<Config, State, Move>) {
-  const cfgKey = useMemo(() => JSON.stringify(config), [config]);
+  const cfgKey = JSON.stringify(saveSettings);
   const [shell] = useState(() => createGameShell<State>(engine.create(config, 0)));
   const seedRef = useRef<Seed>(0);
   const [ready, setReady] = useState(false);
@@ -131,23 +133,41 @@ export function useGameSession<Config, State, Move>({
     setReady(true);
   }, [gameId, cfgKey, restoreSaved, newGame]);
 
-  // Save progress after every change (never before the restore ran, never once won).
+  /** Writes the game to storage. An untouched or finished game is never saved. */
+  const saveGame = useCallback(() => {
+    const s = shell.getState();
+    const finished = s.status === 'won' || engine.isLost?.(s.present) === true;
+    if (finished || (s.moves === 0 && s.status === 'idle')) return;
+    const save: SavedGame = {
+      v: 1,
+      seed: seedRef.current,
+      cfg: cfgKey,
+      state: engine.serialize(s.present),
+      moves: s.moves,
+      elapsedMs: s.elapsedMs,
+      status: s.status,
+    };
+    storageSetJSON(saveKey(gameId), save);
+  }, [shell, engine, gameId, cfgKey]);
+
+  // Save after each move, and when the tab is hidden or closed so the clock is kept too.
+  // Clock ticks do not save: they come 4 times a second. Never saves before the restore ran.
   useEffect(() => {
     if (!ready) return;
-    return shell.subscribe((s) => {
-      if (s.status === 'won' || (s.moves === 0 && s.status === 'idle')) return;
-      const save: SavedGame = {
-        v: 1,
-        seed: seedRef.current,
-        cfg: cfgKey,
-        state: engine.serialize(s.present),
-        moves: s.moves,
-        elapsedMs: s.elapsedMs,
-        status: s.status,
-      };
-      storageSetJSON(saveKey(gameId), save);
+    const stopWatchingMoves = shell.subscribe((now, before) => {
+      if (now.moves !== before.moves) saveGame();
     });
-  }, [ready, shell, engine, gameId, cfgKey]);
+    const onHide = (): void => {
+      if (document.hidden) saveGame();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', saveGame);
+    return () => {
+      stopWatchingMoves();
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', saveGame);
+    };
+  }, [ready, shell, saveGame]);
 
   // Clock: tick while running; pause automatically when the tab is hidden.
   useEffect(() => {

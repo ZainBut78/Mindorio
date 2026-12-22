@@ -26,6 +26,14 @@ describe('ui components (server markup)', () => {
     expect(gold).toContain('min-h-[2.75rem]');
   });
 
+  it('Button size="icon" is a 44px square without the normal side padding', () => {
+    const icon = renderToStaticMarkup(<Button size="icon">+</Button>);
+    expect(icon).toContain('min-h-[2.75rem]');
+    expect(icon).toContain('min-w-[2.75rem]');
+    expect(icon).not.toContain('px-[1.125rem]');
+    expect(renderToStaticMarkup(<Button>Go</Button>)).toContain('px-[1.125rem]');
+  });
+
   it('AdSlot reserves the exact fixed sizes', () => {
     const rail = renderToStaticMarkup(<AdSlot variant="rail" label="Ad" />);
     expect(rail).toContain('width:300px');

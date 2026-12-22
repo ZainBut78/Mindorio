@@ -21,13 +21,13 @@ export function GameBoard({
     <section
       aria-label={label}
       data-game-board
-      className="rounded-[2.25rem] bg-wood p-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(230,199,122,0.25),inset_0_-2px_6px_rgba(0,0,0,0.5)] sm:rounded-[3rem] sm:p-4"
+      className="rounded-[1.5rem] bg-wood p-2 shadow-[0_14px_36px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(230,199,122,0.25),inset_0_-2px_6px_rgba(0,0,0,0.5)] sm:rounded-[3rem] sm:p-4"
     >
-      <div className="rounded-[1.75rem] border border-gold p-px sm:rounded-[2.3rem]">
+      <div className="rounded-[1.1rem] border border-gold p-px sm:rounded-[2.3rem]">
         <div
           data-felt
           className={cn(
-            'relative min-h-[22rem] overflow-hidden rounded-[1.7rem] bg-[var(--felt)] sm:rounded-[2.25rem]',
+            'relative min-h-[22rem] overflow-hidden rounded-[1.05rem] bg-[var(--felt)] sm:rounded-[2.25rem]',
             'shadow-[inset_0_0_70px_rgba(0,0,0,0.55),inset_0_0_8px_rgba(0,0,0,0.7)]',
             className,
           )}

@@ -1,9 +1,15 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import { sudokuEngine, type SudokuConfig, type SudokuMove } from '@mindorio/engine-sudoku';
+import {
+  hintMove,
+  sudokuEngine,
+  type SudokuConfig,
+  type SudokuMove,
+} from '@mindorio/engine-sudoku';
 import { arrowStep, moveCursor } from '../boardKeys';
-import { GameFrame } from '../shell/GameFrame';
+import { BOARD_SIZE_CLASS } from '../shell/boardSize';
+import { GameFrame, Stat } from '../shell/GameFrame';
 import type { GameLabels } from '../shell/types';
 import { useGameSession } from '../shell/useGameSession';
 import { SudokuBoard } from './SudokuBoard';
@@ -31,6 +37,8 @@ export function SudokuIsland({
   const session = useGameSession({
     engine: sudokuEngine,
     config,
+    // The puzzle bank is left out: it is big, and the saved state already holds the puzzle.
+    saveSettings: { difficulty: config.difficulty, mistakeLimit: config.mistakeLimit },
     gameId,
     difficulty: config.difficulty,
   });
@@ -40,9 +48,9 @@ export function SudokuIsland({
   const [message, setMessage] = useState('');
   const { state } = session;
 
-  /** Hint fills one correct cell at once. */
+  /** Hint fills the selected cell, or the first open cell when the selected one is right. */
   function playHint(): void {
-    const move = sudokuEngine.hint?.(state);
+    const move = hintMove(state, selected);
     if (move) session.play(move);
   }
 
@@ -75,13 +83,9 @@ export function SudokuIsland({
 
   const mistakeLimit = config.mistakeLimit;
   const stats = (
-    <span>
-      {text.mistakes}{' '}
-      <span data-stat="mistakes" className="font-serif text-sm text-text sm:text-base">
-        {state.mistakes}
-      </span>
-      {mistakeLimit !== null ? ` / ${mistakeLimit}` : ''}
-    </span>
+    <Stat name="mistakes" label={text.mistakes}>
+      {mistakeLimit === null ? state.mistakes : `${state.mistakes}/${mistakeLimit}`}
+    </Stat>
   );
 
   return (
@@ -92,31 +96,34 @@ export function SudokuIsland({
       onHint={playHint}
     >
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="w-full max-w-[min(34rem,calc(100svh_-_26rem))]">
-          <SudokuBoard
+        <div className="flex w-full flex-col items-center gap-3 lg:flex-row lg:items-start lg:justify-center lg:gap-7">
+          <div className={BOARD_SIZE_CLASS}>
+            <SudokuBoard
+              state={state}
+              selected={selected}
+              cursor={cursor}
+              labels={text}
+              onPick={(index) => {
+                setCursor(index);
+                setSelected(index);
+                setMessage('');
+              }}
+              onKeyDown={onKeyDown}
+            />
+          </div>
+          <SudokuPad
             state={state}
-            selected={selected}
-            cursor={cursor}
             labels={text}
-            onPick={(index) => {
-              setCursor(index);
-              setSelected(index);
-              setMessage('');
-            }}
-            onKeyDown={onKeyDown}
+            noteMode={noteMode}
+            onDigit={placeDigit}
+            onErase={() => playOnSelected((cell) => ({ kind: 'erase', cell }))}
+            onToggleNotes={() => setNoteMode((on) => !on)}
           />
         </div>
-        <SudokuPad
-          labels={text}
-          noteMode={noteMode}
-          onDigit={placeDigit}
-          onErase={() => playOnSelected((cell) => ({ kind: 'erase', cell }))}
-          onToggleNotes={() => setNoteMode((on) => !on)}
-        />
         <p role="status" aria-live="polite" className="min-h-5 text-center text-sm text-card">
           {message}
         </p>
-        <p className="max-w-md text-center text-xs text-card/80">{text.howTo}</p>
+        <p className="hidden max-w-md text-center text-xs text-card/80 sm:block">{text.howTo}</p>
       </div>
     </GameFrame>
   );

@@ -27,34 +27,35 @@ function describeCell(state: SudokuState, cell: number, labels: SudokuLabels): s
     .replace('{state}', text);
 }
 
-/** Thick lines between the 3×3 boxes; thin lines between cells. */
+const BOX_LINE_RIGHT = 'border-r-2 border-r-[#2a160c] sm:border-r-[3px]';
+const BOX_LINE_BOTTOM = 'border-b-2 border-b-[#2a160c] sm:border-b-[3px]';
+
+/** Thick dark lines between the 3×3 boxes, thin light lines between cells, none at the outer edge. */
 function edgeClass(cell: number): string {
   const row = Math.floor(cell / SIZE);
   const column = cell % SIZE;
-  return cn(
-    column === 2 || column === 5 ? 'border-r-[2px]' : 'border-r',
-    row === 2 || row === 5 ? 'border-b-[2px]' : 'border-b',
-    column === 8 && 'border-r-0',
-    row === 8 && 'border-b-0',
-  );
+  const right = column % 3 === 2 ? BOX_LINE_RIGHT : 'border-r border-r-[#d8c9a3]';
+  const bottom = row % 3 === 2 ? BOX_LINE_BOTTOM : 'border-b border-b-[#d8c9a3]';
+  return cn(column < SIZE - 1 && right, row < SIZE - 1 && bottom);
 }
 
-/** Background and text for a cell: gold for the selected cell, light tints for its row, column, box. */
+/** Cell background. The strongest reason wins: selected, same digit, then same row/column/box. */
 function toneClass(state: SudokuState, cell: number, selected: number | null): string {
-  if (cell === selected) return 'bg-gold text-[#1b1b1b]';
-  const related = selected !== null && peersOf(selected).includes(cell);
-  if (related) return 'bg-[#ebe0c2]';
-  return 'bg-[#f6efdc]';
+  if (selected === null) return 'bg-card';
+  if (cell === selected) return 'bg-[#d9b65e]';
+  const selectedDigit = state.digits[selected];
+  if (typeof selectedDigit === 'number' && state.digits[cell] === selectedDigit)
+    return 'bg-[#ead7a4]';
+  if (peersOf(selected).includes(cell)) return 'bg-[#f2e6c9]';
+  return 'bg-card';
 }
 
-/** The digit text colour: clues are dark, the player's digits blue, wrong digits red. */
-function digitClass(state: SudokuState, cell: number): string {
-  const digit = state.digits[cell];
-  if (digit === null || digit === undefined) return '';
-  if (state.givens[cell] !== null) return 'font-bold text-[#1b1b1b]';
-  return state.solution[cell] === digit
-    ? 'font-semibold text-[#1d4f91]'
-    : 'font-semibold text-[#b3261e]';
+/** Clues are dark, the player's digits brown serif. Wrong ones are red and underlined (not colour alone). */
+function digitClass(state: SudokuState, cell: number, selected: number | null): string {
+  if (state.givens[cell] !== null) return 'text-[#1b1712]';
+  if (state.digits[cell] !== state.solution[cell])
+    return 'font-serif text-[#a11212] underline decoration-2 underline-offset-2';
+  return cn('font-serif', cell === selected ? 'text-[#15110d]' : 'text-[#8a5d0b]');
 }
 
 /** Small pencil marks for the digits noted in an empty cell (3×3 mini grid). */
@@ -62,7 +63,7 @@ function Notes({ mask }: { mask: number }) {
   return (
     <span
       aria-hidden="true"
-      className="grid h-full w-full grid-cols-3 grid-rows-3 p-[1px] text-[0.5rem] leading-none text-[#4a4a4a]"
+      className="grid h-full w-full grid-cols-3 grid-rows-3 p-px text-[0.5rem] leading-none text-[#4a4036] sm:text-[0.7rem]"
     >
       {Array.from({ length: 9 }, (_, i) => (
         <span key={i} className="flex items-center justify-center">
@@ -96,7 +97,7 @@ export function SudokuBoard({
       aria-activedescendant={cellId(cursor)}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="group grid aspect-square w-full grid-cols-9 overflow-hidden rounded-md border-[3px] border-[#2a160c] bg-[#2a160c] outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+      className="group grid aspect-square w-full grid-cols-9 grid-rows-9 border-[3px] border-[#2a160c] bg-[#2a160c] outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
     >
       {rows.map((row) => (
         <div key={row} role="row" className="contents">
@@ -111,10 +112,10 @@ export function SudokuBoard({
                 aria-label={describeCell(state, cell, labels)}
                 onClick={() => onPick(cell)}
                 className={cn(
-                  'relative flex cursor-pointer items-center justify-center border-[#c9b98f] text-[clamp(0.9rem,4vw,1.35rem)]',
+                  'relative flex cursor-pointer items-center justify-center text-[1.2rem] font-bold lining-nums sm:text-[1.6rem]',
                   toneClass(state, cell, selected),
                   edgeClass(cell),
-                  digitClass(state, cell),
+                  digitClass(state, cell, selected),
                   cell === cursor &&
                     'group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#1b1b1b]',
                 )}

@@ -1,5 +1,11 @@
 export { cn } from './cn';
-export { Button, buttonClass, type ButtonProps, type ButtonVariant } from './Button';
+export {
+  Button,
+  buttonClass,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from './Button';
 export { Label } from './Label';
 export { Badge } from './Badge';
 export { Panel, type PanelProps } from './Panel';

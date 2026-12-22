@@ -61,11 +61,16 @@ export function legalMoves(state: SudokuState): SudokuMove[] {
   return moves;
 }
 
-/** A correct digit for the first cell that does not show its answer yet. Null when none is left. */
-export function hintMove(state: SudokuState): SudokuMove | null {
+/**
+ * The correct digit for the selected cell when it is empty or wrong, otherwise for the first such
+ * cell. Null when every cell is right.
+ */
+export function hintMove(state: SudokuState, selected: number | null = null): SudokuMove | null {
   if (isLost(state)) return null;
-  const cell = state.solution.findIndex((digit, index) => state.digits[index] !== digit);
+  const isOpen = (cell: number): boolean => state.digits[cell] !== state.solution[cell];
+  const firstOpen = state.solution.findIndex((_, cell) => isOpen(cell));
+  const cell = selected !== null && isOpen(selected) ? selected : firstOpen;
   const digit = state.solution[cell];
-  if (cell === -1 || digit === undefined) return null;
+  if (digit === undefined) return null;
   return { kind: 'place', cell, digit };
 }

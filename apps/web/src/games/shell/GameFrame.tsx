@@ -13,34 +13,106 @@ function formatTime(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-/** Icon-only 44px button on phones; icon + text from 640px up. The label is always the aria-label. */
+/** One number of the stats line, for example "Moves 12". `name` lets the tests find it. */
+export function Stat({
+  name,
+  label,
+  children,
+}: {
+  name: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <span>
+      {label}{' '}
+      <span data-stat={name} className="font-serif text-sm text-text sm:text-base">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/** Icon only on small screens, icon and text on desktop. The label is always the aria-label. */
 function ToolButton({
   icon,
   label,
+  compact,
   onClick,
   disabled,
 }: {
   icon: ToolIconName;
   label: string;
+  compact: boolean;
   onClick: () => void;
   disabled?: boolean;
 }) {
   return (
     <Button
+      size={compact ? 'icon' : 'default'}
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="size-11 px-0 sm:size-auto sm:px-[1.125rem]"
     >
       <ToolIcon name={icon} />
-      <span className="hidden sm:inline">{label}</span>
+      {compact ? null : <span>{label}</span>}
     </Button>
   );
 }
 
+/** The game buttons and the table colour picker. */
+function Controls<State, Move>({
+  session,
+  labels,
+  onHint,
+  compact,
+}: {
+  session: GameSession<State, Move>;
+  labels: GameLabels;
+  onHint?: () => void;
+  compact: boolean;
+}) {
+  const ended = session.won || session.lost;
+  const paused = session.status === 'paused';
+  const live = session.status === 'running' || paused;
+  return (
+    <GameToolbar label={labels.controls}>
+      <div className="flex gap-1 xl:gap-2">
+        <ToolButton icon="new" label={labels.newGame} compact={compact} onClick={session.newGame} />
+        <ToolButton
+          icon="undo"
+          label={labels.undo}
+          compact={compact}
+          onClick={session.undo}
+          disabled={!session.canUndo || ended}
+        />
+        {session.canHint ? (
+          <ToolButton
+            icon="hint"
+            label={labels.hint}
+            compact={compact}
+            onClick={onHint ?? session.showHint}
+            disabled={ended || paused}
+          />
+        ) : null}
+        <ToolButton
+          icon={paused ? 'play' : 'pause'}
+          label={paused ? labels.resume : labels.pause}
+          compact={compact}
+          onClick={session.togglePause}
+          disabled={!live || ended}
+        />
+      </div>
+      <BoardThemePicker label={labels.tableColor} names={labels.felt} />
+    </GameToolbar>
+  );
+}
+
 /**
- * Standard chrome around every game. On phones: a stats line, one row of icon buttons, then the
- * table colour picker. From 640px up: buttons on the left, stats and picker on the right.
+ * Standard chrome around every game: stats line, buttons, board and end screen.
+ * Desktop shows the buttons above the board. Small screens show them below it, so that the
+ * board gets the space. They are in the page twice and CSS hides one, so that the Tab order
+ * always matches what you see.
  * `endInfo` adds game-specific text (for example the score) to the end screen.
  */
 export function GameFrame<State, Move>({
@@ -60,67 +132,29 @@ export function GameFrame<State, Move>({
   onHint?: () => void;
   children: ReactNode;
 }) {
-  const { status, won, lost } = session;
+  const { won, lost } = session;
   const ended = won || lost;
-  const paused = status === 'paused';
-  const live = status === 'running' || paused;
+  const paused = session.status === 'paused';
 
   return (
     <div className="flex flex-col gap-3">
-      <GameToolbar label={labels.controls}>
-        <div className="order-2 flex w-full justify-center gap-1 sm:order-first sm:w-auto sm:justify-start sm:gap-2">
-          <ToolButton icon="new" label={labels.newGame} onClick={session.newGame} />
-          <ToolButton
-            icon="undo"
-            label={labels.undo}
-            onClick={session.undo}
-            disabled={!session.canUndo || ended}
-          />
-          {session.canHint ? (
-            <ToolButton
-              icon="hint"
-              label={labels.hint}
-              onClick={onHint ?? session.showHint}
-              disabled={ended || paused}
-            />
-          ) : null}
-          <ToolButton
-            icon={paused ? 'play' : 'pause'}
-            label={paused ? labels.resume : labels.pause}
-            onClick={session.togglePause}
-            disabled={!live || ended}
-          />
-        </div>
-        <div className="order-first flex w-full flex-wrap items-center justify-between gap-x-4 text-xs text-muted sm:order-last sm:ml-auto sm:w-auto sm:gap-x-5 sm:text-sm">
-          <span>
-            {labels.time}{' '}
-            <span data-stat="time" className="font-serif text-sm text-text sm:text-base">
-              {formatTime(session.elapsedMs)}
-            </span>
-          </span>
-          <span>
-            {labels.moves}{' '}
-            <span data-stat="moves" className="font-serif text-sm text-text sm:text-base">
-              {session.moves}
-            </span>
-          </span>
-          <span>
-            {labels.score}{' '}
-            <span data-stat="score" className="font-serif text-sm text-text sm:text-base">
-              {session.score}
-            </span>
-          </span>
-          {stats}
-        </div>
-        <div className="order-3 flex w-full justify-center sm:order-last sm:w-auto">
-          <BoardThemePicker
-            label={labels.tableColor}
-            names={{ red: labels.felt.red, green: labels.felt.green, navy: labels.felt.navy }}
-          />
-        </div>
-      </GameToolbar>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted sm:text-sm xl:justify-end xl:gap-x-5">
+        <Stat name="time" label={labels.time}>
+          {formatTime(session.elapsedMs)}
+        </Stat>
+        <Stat name="moves" label={labels.moves}>
+          {session.moves}
+        </Stat>
+        <Stat name="score" label={labels.score}>
+          {session.score}
+        </Stat>
+        {stats}
+      </div>
+      <div className="hidden xl:block">
+        <Controls session={session} labels={labels} onHint={onHint} compact={false} />
+      </div>
 
-      <GameBoard label={labels.board} className="p-2 sm:p-6">
+      <GameBoard label={labels.board} className="p-1.5 sm:p-4">
         {children}
         {paused && !ended ? (
           <div
@@ -148,6 +182,9 @@ export function GameFrame<State, Move>({
           </div>
         ) : null}
       </GameBoard>
+      <div className="xl:hidden">
+        <Controls session={session} labels={labels} onHint={onHint} compact />
+      </div>
     </div>
   );
 }

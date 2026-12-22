@@ -2,9 +2,10 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cn } from './cn';
 
 export type ButtonVariant = 'default' | 'gold';
+export type ButtonSize = 'default' | 'icon';
 
 const base =
-  'inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md border px-[1.125rem] ' +
+  'inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md border ' +
   'text-sm font-semibold tracking-[0.04em] no-underline transition-colors box-border ' +
   'disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -13,11 +14,27 @@ const variants: Record<ButtonVariant, string> = {
   gold: 'border-gold bg-gold text-surface hover:border-gold-light hover:bg-gold-light',
 };
 
-export function buttonClass(variant: ButtonVariant = 'default', className?: string): string {
-  return cn(base, variants[variant], className);
+// Padding lives here, not in `base`: a px-0 in className loses to the button's own padding.
+const sizes: Record<ButtonSize, string> = {
+  default: 'px-[1.125rem]',
+  icon: 'min-w-[2.75rem] px-0',
+};
+
+export function buttonClass(
+  variant: ButtonVariant = 'default',
+  className?: string,
+  size: ButtonSize = 'default',
+): string {
+  return cn(base, sizes[size], variants[variant], className);
 }
 
-type CommonProps = { variant?: ButtonVariant; children: ReactNode; className?: string };
+type CommonProps = {
+  variant?: ButtonVariant;
+  /** "icon" is a 44px square with no padding, for a button that shows one icon or digit. */
+  size?: ButtonSize;
+  children: ReactNode;
+  className?: string;
+};
 
 export type ButtonProps = CommonProps &
   (
@@ -34,16 +51,16 @@ export type ButtonProps = CommonProps &
 /** Dark button with a gold-brown border; `variant="gold"` is the solid primary. Renders <a> when `href` is set. */
 export function Button(props: ButtonProps) {
   if (props.href !== undefined) {
-    const { variant, className, children, href, ...rest } = props;
+    const { variant, size, className, children, href, ...rest } = props;
     return (
-      <a href={href} className={buttonClass(variant, className)} {...rest}>
+      <a href={href} className={buttonClass(variant, className, size)} {...rest}>
         {children}
       </a>
     );
   }
-  const { variant, className, children, type, ...rest } = props;
+  const { variant, size, className, children, type, ...rest } = props;
   return (
-    <button type={type ?? 'button'} className={buttonClass(variant, className)} {...rest}>
+    <button type={type ?? 'button'} className={buttonClass(variant, className, size)} {...rest}>
       {children}
     </button>
   );

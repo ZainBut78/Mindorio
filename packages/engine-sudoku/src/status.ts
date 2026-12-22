@@ -10,6 +10,11 @@ export function isLost(state: SudokuState): boolean {
   return state.mistakeLimit !== null && state.mistakes >= state.mistakeLimit;
 }
 
+/** True once all nine cells of this digit are filled in correctly. */
+export function isDigitDone(state: SudokuState, digit: number): boolean {
+  return state.solution.every((answer, cell) => answer !== digit || state.digits[cell] === digit);
+}
+
 /** Cells the player filled in correctly. Clues do not count. */
 export function scoreOf(state: SudokuState): number {
   return state.solution.filter(
