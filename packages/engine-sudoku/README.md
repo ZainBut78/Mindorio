@@ -1,8 +1,9 @@
 # @mindorio/engine-sudoku
 
-Sudoku engine — Classic and Killer sudoku (generator, solver, validator; will use sudoku-core).
+Sudoku engine: classic and killer sudoku. Puzzles are made and checked by scripts and stored in `puzzles/`;
+the browser never generates or solves one. For a walk through the code (Roman Urdu) read [LEARN.md](LEARN.md).
 
-**Status:** skeleton — implements the `GameEngine` contract with no rules yet (`ENGINE_STATUS = 'skeleton'`).
+**Status:** ready (`ENGINE_STATUS = 'ready'`).
 
 ## Rules for this package
 
