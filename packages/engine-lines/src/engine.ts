@@ -1,6 +1,6 @@
 import { ENGINE_ID, type LinesConfig, type LinesEngine, type LinesState } from './types';
 import { startingState } from './start';
-import { applyMove, isValidMove } from './moves';
+import { applyMove, hintMove, isValidMove, legalMoves } from './moves';
 import { isBoardFull } from './board';
 
 /** 'skeleton' until every rule works; the engine is 'ready' after the last step. */
@@ -18,6 +18,8 @@ export const linesEngine: LinesEngine = {
   create: (_config, seed): LinesState => startingState(seed),
   isValidMove,
   apply: applyMove,
+  hint: hintMove,
+  legalMoves,
   // Endless score game: there is no win, the game only ends when the board is full.
   isWon: () => false,
   isLost: (state) => isBoardFull(state.board),

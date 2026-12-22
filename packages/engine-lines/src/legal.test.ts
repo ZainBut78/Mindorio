@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { createRng } from '@mindorio/core';
+import { linesEngine } from './engine';
+import { emptyBoard } from './board';
+import { startingState } from './start';
+import { type Cell, type LinesState } from './types';
+
+const move = (from: number, to: number) => ({ kind: 'move' as const, from, to });
+
+/** A state where every cell holds a colour-1 ball. */
+function fullState(): LinesState {
+  return {
+    seed: 'full',
+    turn: 0,
+    board: Array.from({ length: 81 }, () => 1),
+    next: [0, 1, 2],
+    score: 0,
+  };
+}
+
+/** A state with the given colours; every other cell is empty. */
+function stateWith(cells: Record<number, number>): LinesState {
+  const board: Cell[] = emptyBoard();
+  for (const [cell, colour] of Object.entries(cells)) board[Number(cell)] = colour;
+  return { seed: 'test', turn: 0, board, next: [0, 1, 2], score: 0 };
+}
+
+describe('legalMoves', () => {
+  it('lists only valid moves, and there are some at the start', () => {
+    const state = startingState(5);
+    const moves = linesEngine.legalMoves?.(state) ?? [];
+    expect(moves.length).toBeGreaterThan(0);
+    for (const m of moves) expect(linesEngine.isValidMove(state, m)).toBe(true);
+  });
+
+  it('lists every reachable empty cell for a ball', () => {
+    // A single ball in the corner can reach all 80 other cells (no walls).
+    const moves = linesEngine.legalMoves?.(stateWith({ 0: 3 })) ?? [];
+    expect(moves).toHaveLength(80);
+  });
+
+  it('is empty on a full board', () => {
+    const full = fullState();
+    expect(linesEngine.legalMoves?.(full)).toEqual([]);
+  });
+});
+
+describe('hint', () => {
+  it('suggests the move that makes a line', () => {
+    // Four balls of colour 2 in row 0, one more at cell 13. Moving 13 → 4 makes a line of 5.
+    const state = stateWith({ 0: 2, 1: 2, 2: 2, 3: 2, 13: 2 });
+    expect(linesEngine.hint?.(state)).toEqual(move(13, 4));
+  });
+
+  it('suggests some legal move when no line is possible', () => {
+    const state = stateWith({ 0: 1 });
+    const suggested = linesEngine.hint?.(state);
+    expect(suggested).not.toBeNull();
+    expect(linesEngine.isValidMove(state, suggested as never)).toBe(true);
+  });
+
+  it('gives null when no move exists', () => {
+    const full = fullState();
+    expect(linesEngine.hint?.(full)).toBeNull();
+  });
+});
+
+describe('random games', () => {
+  it('every simulated game ends with a full board, never stuck with moves left', () => {
+    let stuck = 0;
+    let longest = 0;
+    for (let seed = 0; seed < 50; seed += 1) {
+      let state = startingState(seed);
+      const rng = createRng(`pick|${seed}`);
+      let turns = 0;
+      while (!linesEngine.isLost?.(state) && turns < 2000) {
+        const moves = linesEngine.legalMoves?.(state) ?? [];
+        if (moves.length === 0) break;
+        state = linesEngine.apply(state, rng.pick(moves));
+        turns += 1;
+      }
+      longest = Math.max(longest, turns);
+      if (!linesEngine.isLost?.(state)) stuck += 1;
+    }
+    expect(stuck).toBe(0);
+    expect(longest).toBeLessThan(2000);
+  });
+});

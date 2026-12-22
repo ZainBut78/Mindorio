@@ -47,3 +47,20 @@ function spawnAfterMove(
     score: state.score + cleared.removed * POINTS_PER_BALL,
   };
 }
+
+/** Every valid move in this state. Empty when no ball can move (for example, a full board). */
+export function legalMoves(state: LinesState): LinesMove[] {
+  const moves: LinesMove[] = [];
+  state.board.forEach((cell, from) => {
+    if (typeof cell !== 'number') return;
+    for (const to of reachableCells(state.board, from)) moves.push({ kind: 'move', from, to });
+  });
+  return moves;
+}
+
+/** A move that makes a line if there is one, otherwise any legal move. Null when no move exists. */
+export function hintMove(state: LinesState): LinesMove | null {
+  const moves = legalMoves(state);
+  const lineMove = moves.find((move) => applyMove(state, move).score > state.score);
+  return lineMove ?? moves[0] ?? null;
+}
