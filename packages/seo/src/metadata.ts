@@ -1,7 +1,7 @@
 import type { Locale } from '@mindorio/core';
 import { DEFAULT_LOCALE, LOCALES } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { pathOf } from '@mindorio/content';
+import { hasLocale, pathOf, routeFor } from '@mindorio/content';
 import { absoluteUrl, DEFAULT_OG_IMAGE, HREFLANG, OG_LOCALE, SITE_NAME } from './config';
 
 /** Structurally compatible with Next.js `Metadata` (kept free of a `next` dependency). */
@@ -40,10 +40,14 @@ export interface BuildMetadataOptions {
 /** hreflang map: one URL per locale plus `x-default` → the /en/ version. */
 export function buildHreflang(entry: RouteEntry, siteUrl: string): Record<string, string> {
   const languages: Record<string, string> = {};
+  // Only the languages where this page exists are listed.
   for (const locale of LOCALES) {
-    languages[HREFLANG[locale]] = absoluteUrl(siteUrl, pathOf(entry, locale));
+    if (hasLocale(entry, locale))
+      languages[HREFLANG[locale]] = absoluteUrl(siteUrl, pathOf(entry, locale));
   }
-  languages['x-default'] = absoluteUrl(siteUrl, pathOf(entry, DEFAULT_LOCALE));
+  if (hasLocale(entry, DEFAULT_LOCALE)) {
+    languages['x-default'] = absoluteUrl(siteUrl, pathOf(entry, DEFAULT_LOCALE));
+  }
   return languages;
 }
 
@@ -53,7 +57,7 @@ export function canonicalUrl(entry: RouteEntry, locale: Locale, siteUrl: string)
 
 export function buildMetadata(options: BuildMetadataOptions): PageMetadata {
   const { entry, locale, siteUrl, indexing } = options;
-  const route = entry.locales[locale];
+  const route = routeFor(entry, locale);
   const url = canonicalUrl(entry, locale, siteUrl);
   const image = {
     url: absoluteUrl(siteUrl, options.ogImagePath ?? DEFAULT_OG_IMAGE.path),

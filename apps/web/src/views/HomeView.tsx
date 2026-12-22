@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
-import { getEntryById, getSiteStats, getText, pathOf } from '@mindorio/content';
+import { getEntryById, getSiteStats, getText, pathOf, routeFor } from '@mindorio/content';
 import { organizationJsonLd, websiteJsonLd } from '@mindorio/seo';
 import { Button, Label, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -21,7 +21,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
   const c = await getTranslations({ locale, namespace: 'common' });
   const { text } = getText(locale, entry.id);
-  const route = entry.locales[locale];
+  const route = routeFor(entry, locale);
   // Counts come from the route registry / content config, never typed into copy.
   const stats = getSiteStats();
 

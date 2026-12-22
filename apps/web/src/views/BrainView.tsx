@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { getText, pathOf } from '@mindorio/content';
+import { getText, pathOf, routeFor } from '@mindorio/content';
 import { webApplicationJsonLd } from '@mindorio/seo';
 import { Badge, Button, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -14,7 +14,7 @@ export async function BrainView(props: ViewProps) {
   const h = await getTranslations({ locale, namespace: 'home' });
   const c = await getTranslations({ locale, namespace: 'common' });
   const { text } = getText(locale, entry.id);
-  const route = entry.locales[locale];
+  const route = routeFor(entry, locale);
 
   return (
     <PageLayout rail={<SiteRail locale={locale} />} adLabel={c('advertisement')}>

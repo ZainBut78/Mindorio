@@ -17,8 +17,10 @@ export interface Entry {
   id: string;
   type: 'home' | 'hub' | 'game' | 'quiz' | 'brain' | 'legal';
   parent?: string;
-  locales: Record<Locale, { slug: string; title: string; description: string; h1: string }>;
-  alternates: Record<Locale, string>;
+  locales: Partial<
+    Record<Locale, { slug: string; title: string; description: string; h1: string }>
+  >;
+  alternates: Partial<Record<Locale, string>>;
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +33,12 @@ export const registry: Entry[] = JSON.parse(
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ?? 'https://mindorio.com';
 export const INDEXING = process.env.NEXT_PUBLIC_INDEXING === 'true';
 
-export const pathOf = (e: Entry, l: Locale): string => e.alternates[l];
+export const pathOf = (e: Entry, l: Locale): string => {
+  const url = e.alternates[l];
+  if (!url) throw new Error(`${e.id} has no ${l} page`);
+  return url;
+};
 
-export const allRoutes = registry.flatMap((entry) => LOCALES.map((locale) => ({ entry, locale })));
+export const allRoutes = registry.flatMap((entry) =>
+  LOCALES.filter((locale) => entry.locales[locale]).map((locale) => ({ entry, locale })),
+);

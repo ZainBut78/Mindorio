@@ -14,12 +14,15 @@ import {
 import { INDEXING, SITE_URL } from '../src/lib/site';
 
 const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../out');
+// Pages that exist in a locale (partial-locale pages like sudoku-evil have fewer).
+const pageCount = registry.reduce((n, e) => n + Object.keys(e.locales).length, 0);
 const lastmod = new Date().toISOString().slice(0, 10);
 
 // 1) Every registry page must exist as static HTML.
 const missing: string[] = [];
 for (const entry of registry) {
   for (const locale of LOCALES) {
+    if (!entry.locales[locale]) continue; // pages that do not exist in this locale
     const file = path.join(out, pathOf(entry, locale), 'index.html');
     if (!existsSync(file)) missing.push(pathOf(entry, locale));
   }
@@ -130,5 +133,5 @@ await writeFile(path.join(out, 'robots.txt'), buildRobotsTxt(SITE_URL));
 await writeFile(path.join(out, '_headers'), buildHeadersFile(INDEXING));
 
 console.log(
-  `✓ postbuild: ${registry.length * LOCALES.length} pages, ${LOCALES.length} sitemaps + index, robots.txt, _headers (indexing ${INDEXING ? 'ON' : 'OFF → noindex'})`,
+  `✓ postbuild: ${pageCount} pages, ${LOCALES.length} sitemaps + index, robots.txt, _headers (indexing ${INDEXING ? 'ON' : 'OFF → noindex'})`,
 );

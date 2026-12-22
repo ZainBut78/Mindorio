@@ -20,6 +20,7 @@ async function checkPage(
 ) {
   const { entry, locale } = route;
   const expected = entry.locales[locale];
+  if (!expected) throw new Error(`${entry.id} has no ${locale} page`);
 
   // exactly one H1, with the registry text
   await expect(page.locator('h1')).toHaveCount(1);
@@ -65,9 +66,12 @@ async function checkPage(
   if (label === 'desktop') {
     // hreflang: all locales + x-default → /en/ version
     const alts = await hreflangMap(page);
-    expect(Object.keys(alts).sort()).toEqual(['en', 'it', 'pl', 'pt-BR', 'tr', 'x-default']);
-    for (const l of LOCALES) expect(alts[HREFLANG[l]]).toBe(`${SITE}${pathOf(entry, l)}`);
-    expect(alts['x-default']).toBe(`${SITE}${pathOf(entry, 'en')}`);
+    const shown = LOCALES.filter((l) => entry.locales[l]);
+    const keys = shown.map((l) => HREFLANG[l]);
+    if (entry.locales.en) keys.push('x-default');
+    expect(Object.keys(alts).sort()).toEqual([...keys].sort());
+    for (const l of shown) expect(alts[HREFLANG[l]]).toBe(`${SITE}${pathOf(entry, l)}`);
+    if (entry.locales.en) expect(alts['x-default']).toBe(`${SITE}${pathOf(entry, 'en')}`);
 
     // JSON-LD parses, with the types each page kind must have
     const raw = await page.$$eval('script[type="application/ld+json"]', (els) =>
@@ -111,7 +115,7 @@ for (const route of allRoutes) {
 
     // reciprocal hreflang: every alternate page lists exactly the same set back
     const mine = await hreflangMap(page);
-    for (const l of LOCALES) {
+    for (const l of LOCALES.filter((other) => entry.locales[other])) {
       const html = await (await request.get(pathOf(entry, l))).text();
       const theirs = Object.fromEntries(
         [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => [
@@ -148,6 +152,7 @@ for (const route of allRoutes) {
   });
 }
 
-test('registry sanity: every entry produces 5 pages', () => {
-  expect(allRoutes).toHaveLength(registry.length * LOCALES.length);
+test('registry sanity: every page that exists in a locale gets a route', () => {
+  const pageCount = registry.reduce((n, entry) => n + Object.keys(entry.locales).length, 0);
+  expect(allRoutes).toHaveLength(pageCount);
 });

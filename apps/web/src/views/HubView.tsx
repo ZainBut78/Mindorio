@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { childrenOf, getText, pathOf } from '@mindorio/content';
+import { childrenOf, getText, hasLocale, pathOf, routeFor } from '@mindorio/content';
 import { Label, PageLayout, Panel } from '@mindorio/ui';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
@@ -20,13 +20,22 @@ export async function HubView(props: ViewProps) {
           {t('inSection')}
         </h2>
         <div className="grid gap-3.5 sm:grid-cols-2">
-          {kids.map((k) => (
-            <Panel key={k.id} as="a" href={pathOf(k, locale)} className="flex flex-col gap-1.5 p-5">
-              <Label>{t('open')}</Label>
-              <span className="font-serif text-xl font-bold text-text">{k.locales[locale].h1}</span>
-              <span className="text-sm text-muted">{k.locales[locale].description}</span>
-            </Panel>
-          ))}
+          {kids
+            .filter((k) => hasLocale(k, locale))
+            .map((k) => (
+              <Panel
+                key={k.id}
+                as="a"
+                href={pathOf(k, locale)}
+                className="flex flex-col gap-1.5 p-5"
+              >
+                <Label>{t('open')}</Label>
+                <span className="font-serif text-xl font-bold text-text">
+                  {routeFor(k, locale).h1}
+                </span>
+                <span className="text-sm text-muted">{routeFor(k, locale).description}</span>
+              </Panel>
+            ))}
         </div>
       </section>
       <Prose text={text} faqHeading={t('faq')} />

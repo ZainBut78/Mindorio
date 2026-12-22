@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
 import { LOCALES } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { ancestry, getEntryById, pathOf } from '@mindorio/content';
+import { ancestry, getEntryById, pathOf, routeFor, switchPath } from '@mindorio/content';
 import { HREFLANG } from '@mindorio/seo';
 import { Footer, Header, LanguageSwitcher, LargeTextToggle } from '@mindorio/ui';
 import { LOCALE_LABELS } from '@/lib/site';
@@ -44,12 +44,12 @@ export async function SiteShell({
     locale: l,
     hreflang: HREFLANG[l],
     label: LOCALE_LABELS[l],
-    href: pathOf(entry, l),
+    href: switchPath(entry, l),
   }));
 
   const link = (id: string) => {
     const e = getEntryById(id);
-    return { label: e ? e.locales[locale].h1 : id, href: footerPath(id, locale) };
+    return { label: e ? routeFor(e, locale).h1 : id, href: footerPath(id, locale) };
   };
 
   return (

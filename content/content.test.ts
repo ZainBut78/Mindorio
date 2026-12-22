@@ -20,8 +20,9 @@ describe('route registry', () => {
     expect(validateRegistry(registry, textBundles.en)).toEqual([]);
   });
 
-  it('generates one static param set per locale × entry', () => {
-    expect(allStaticParams()).toHaveLength(registry.length * LOCALES.length);
+  it('generates one static param set per page that exists in a locale', () => {
+    const pages = registry.reduce((sum, e) => sum + Object.keys(e.locales).length, 0);
+    expect(allStaticParams()).toHaveLength(pages);
   });
 
   it('resolves localized slugs and breadcrumbs', () => {
@@ -45,13 +46,13 @@ describe('route registry', () => {
 describe('registry validator (build must fail on these)', () => {
   it('rejects duplicate titles in one locale', () => {
     const r = clone();
-    r[2]!.locales.en.title = r[1]!.locales.en.title;
+    r[2]!.locales.en!.title = r[1]!.locales.en!.title;
     expect(validateRegistry(r).join('\n')).toMatch(/duplicate title/);
   });
 
   it('rejects duplicate descriptions in one locale', () => {
     const r = clone();
-    r[2]!.locales.pl.description = r[1]!.locales.pl.description;
+    r[2]!.locales.pl!.description = r[1]!.locales.pl!.description;
     expect(validateRegistry(r).join('\n')).toMatch(/duplicate description/);
   });
 
@@ -70,11 +71,11 @@ describe('registry validator (build must fail on these)', () => {
 
   it('rejects wrong category slugs and missing locales', () => {
     const r = clone();
-    r[1]!.locales['pt-br'].slug = 'games';
+    r[1]!.locales['pt-br']!.slug = 'games';
     expect(validateRegistry(r).join('\n')).toMatch(/hub slug must be "jogos"/);
     const r2 = clone();
     delete (r2[1]!.locales as Partial<Record<string, unknown>>)['tr'];
-    expect(validateRegistry(r2).join('\n')).toMatch(/missing locale "tr"/);
+    expect(validateRegistry(r2).join('\n')).toMatch(/needs a "fallback" page/);
   });
 
   it('requires an engine binding on game/quiz/brain pages and rejects bad ones', () => {
@@ -111,6 +112,25 @@ describe('registry validator (build must fail on these)', () => {
     }
     for (const id of ['privacy', 'cookies', 'terms', 'about', 'contact', 'licenses']) {
       expect(getEntryById(`legal-${id}`)?.type).toBe('legal');
+    }
+  });
+});
+
+describe('page bodies', () => {
+  // Other pages may fall back to English (flagged todo). Sudoku pages must have their own text.
+  it('every sudoku page has its own body in each locale where the page exists', () => {
+    for (const entry of registry.filter((e) => e.id.startsWith('game-sudoku'))) {
+      for (const locale of LOCALES) {
+        if (!entry.locales[locale]) continue;
+        expect(textBundles[locale][entry.id], `${entry.id} [${locale}]`).toBeDefined();
+      }
+    }
+  });
+
+  it('no two pages share the same lead text in one locale', () => {
+    for (const locale of LOCALES) {
+      const leads = Object.values(textBundles[locale]).map((text) => text.lead);
+      expect(new Set(leads).size).toBe(leads.length);
     }
   });
 });

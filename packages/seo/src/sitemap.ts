@@ -1,7 +1,7 @@
 import type { Locale } from '@mindorio/core';
 import { DEFAULT_LOCALE, LOCALES } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { pathOf } from '@mindorio/content';
+import { hasLocale, pathOf } from '@mindorio/content';
 import { absoluteUrl, HREFLANG } from './config';
 
 const esc = (s: string): string =>
@@ -16,22 +16,27 @@ export function buildLocaleSitemap(
   siteUrl: string,
   lastmod: string,
 ): string {
-  const urls = entries.map((entry) => {
-    const alts = LOCALES.map(
-      (l) =>
-        `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${esc(absoluteUrl(siteUrl, pathOf(entry, l)))}"/>`,
-    );
-    alts.push(
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(absoluteUrl(siteUrl, pathOf(entry, DEFAULT_LOCALE)))}"/>`,
-    );
-    return [
-      '  <url>',
-      `    <loc>${esc(absoluteUrl(siteUrl, pathOf(entry, locale)))}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      ...alts,
-      '  </url>',
-    ].join('\n');
-  });
+  // Only pages that exist in this locale; each lists just the locales where the page exists.
+  const urls = entries
+    .filter((entry) => hasLocale(entry, locale))
+    .map((entry) => {
+      const alts = LOCALES.filter((l) => hasLocale(entry, l)).map(
+        (l) =>
+          `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${esc(absoluteUrl(siteUrl, pathOf(entry, l)))}"/>`,
+      );
+      if (hasLocale(entry, DEFAULT_LOCALE)) {
+        alts.push(
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(absoluteUrl(siteUrl, pathOf(entry, DEFAULT_LOCALE)))}"/>`,
+        );
+      }
+      return [
+        '  <url>',
+        `    <loc>${esc(absoluteUrl(siteUrl, pathOf(entry, locale)))}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        ...alts,
+        '  </url>',
+      ].join('\n');
+    });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -96,14 +101,14 @@ export function checkHreflang(entries: RouteEntry[], siteUrl: string): HreflangP
   const problems: HreflangProblem[] = [];
   for (const entry of entries) {
     for (const locale of LOCALES) {
-      if (!entry.locales[locale])
-        problems.push({ id: entry.id, message: `missing locale ${locale}` });
-      if (!entry.alternates[locale])
-        problems.push({ id: entry.id, message: `missing alternate ${locale}` });
-      else if (
-        absoluteUrl(siteUrl, entry.alternates[locale]) !==
-        absoluteUrl(siteUrl, pathOf(entry, locale))
-      ) {
+      const alt = entry.alternates[locale];
+      if (!hasLocale(entry, locale)) {
+        if (alt !== undefined)
+          problems.push({ id: entry.id, message: `alternate ${locale} but no ${locale} page` });
+        continue;
+      }
+      if (!alt) problems.push({ id: entry.id, message: `missing alternate ${locale}` });
+      else if (absoluteUrl(siteUrl, alt) !== absoluteUrl(siteUrl, pathOf(entry, locale))) {
         problems.push({ id: entry.id, message: `alternate ${locale} does not match the page URL` });
       }
     }

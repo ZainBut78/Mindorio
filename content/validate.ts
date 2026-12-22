@@ -28,6 +28,22 @@ export const HUB_SLUGS: Record<string, Record<Locale, string>> = {
 const TYPES: readonly RouteType[] = ['home', 'hub', 'game', 'quiz', 'brain', 'legal'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
 
+/** A page missing some locales must name a fallback that exists in every locale. */
+function fallbackProblems(entry: RouteEntry, entries: RouteEntry[]): string[] {
+  const missing = LOCALES.filter((locale) => !entry.locales?.[locale]);
+  if (missing.length === 0) {
+    return entry.fallback ? [`${entry.id}: fallback is only for pages missing a locale`] : [];
+  }
+  const fallback = entries.find((e) => e.id === entry.fallback);
+  if (!fallback) return [`${entry.id}: missing ${missing.join(', ')} needs a "fallback" page`];
+  const gaps = LOCALES.filter((locale) => !fallback.locales?.[locale]);
+  if (gaps.length > 0)
+    return [
+      `${entry.id}: fallback "${fallback.id}" must exist in every locale (missing ${gaps.join(', ')})`,
+    ];
+  return [];
+}
+
 /** Returns a list of human-readable problems. Empty list = registry is valid. */
 export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): string[] {
   const errors: string[] = [];
@@ -77,10 +93,14 @@ export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): str
       errors.push(`${id}: parent "${entry.parent}" does not exist`);
     }
 
+    if (!LOCALES.some((locale) => entry.locales?.[locale])) errors.push(`${id}: has no locale`);
+    errors.push(...fallbackProblems(entry, entries));
+
     for (const locale of LOCALES) {
       const lr = entry.locales?.[locale];
       if (!lr) {
-        errors.push(`${id}: missing locale "${locale}"`);
+        if (entry.alternates?.[locale] !== undefined)
+          errors.push(`${id}: alternates.${locale} given, but the page has no ${locale} page`);
         continue;
       }
       for (const field of ['title', 'description', 'h1'] as const) {
@@ -149,7 +169,8 @@ export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): str
     );
     if (extra.length > 0) errors.push(`${id}: alternates has unknown locales: ${extra.join(', ')}`);
 
-    if (texts && !texts[id]) errors.push(`${id}: no English body text in content/texts/en.json`);
+    if (texts && entry.locales?.en && !texts[id])
+      errors.push(`${id}: no English body text in content/texts/en.json`);
   }
 
   for (const hubId of Object.keys(HUB_SLUGS)) {

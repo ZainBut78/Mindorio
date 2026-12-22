@@ -8,7 +8,7 @@ import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
 import { PageIntro, type ViewProps } from './shared';
 import { SITE_URL } from '@/lib/site';
-import { pathOf } from '@mindorio/content';
+import { pathOf, routeFor } from '@mindorio/content';
 
 /** Game page: server-rendered SEO text around ONE client island (see src/games/). */
 export async function GameView(props: ViewProps) {
@@ -17,7 +17,7 @@ export async function GameView(props: ViewProps) {
   const c = await getTranslations({ locale, namespace: 'common' });
   const island = await renderGameIsland(entry, locale);
   const { text } = getText(locale, entry.id);
-  const route = entry.locales[locale];
+  const route = routeFor(entry, locale);
 
   return (
     <GameLayout

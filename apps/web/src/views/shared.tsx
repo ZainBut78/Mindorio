@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { ancestry, pathOf } from '@mindorio/content';
+import { ancestry, pathOf, routeFor } from '@mindorio/content';
 import { breadcrumbJsonLd } from '@mindorio/seo';
 import { Breadcrumbs } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -18,7 +18,7 @@ export interface ViewProps {
 /** Breadcrumb trail for non-home pages (home shows just the brand, so it gets none). */
 export function crumbsFor(entry: RouteEntry, locale: Locale) {
   return ancestry(entry).map((e) => ({
-    name: e.type === 'home' ? 'Mindorio' : e.locales[locale].h1,
+    name: e.type === 'home' ? 'Mindorio' : routeFor(e, locale).h1,
     href: pathOf(e, locale),
   }));
 }
@@ -40,7 +40,7 @@ export async function PageIntro({
       <Breadcrumbs label={c('breadcrumb')} items={crumbs} />
       <header className="flex flex-col gap-3">
         <h1 className="font-serif text-[2rem] leading-tight text-text sm:text-[2.5rem]">
-          {entry.locales[locale].h1}
+          {routeFor(entry, locale).h1}
         </h1>
         {lead ? (
           <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{lead}</p>

@@ -10,8 +10,31 @@ export function routePath(locale: Locale, slug: string): string {
   return slug === '' ? `/${locale}/` : `/${locale}/${slug}/`;
 }
 
+export function hasLocale(entry: RouteEntry, locale: Locale): boolean {
+  return entry.locales[locale] !== undefined;
+}
+
+/** The page's copy in one locale. Throws if the page does not exist in that locale. */
+export function routeFor(entry: RouteEntry, locale: Locale): LocaleRoute {
+  const route = entry.locales[locale];
+  if (!route) throw new Error(`${entry.id} has no ${locale} page`);
+  return route;
+}
+
 export function pathOf(entry: RouteEntry, locale: Locale): string {
-  return routePath(locale, entry.locales[locale].slug);
+  return routePath(locale, routeFor(entry, locale).slug);
+}
+
+/** Where the language switcher links: the same page, or the fallback page when this locale lacks it. */
+export function switchPath(
+  entry: RouteEntry,
+  locale: Locale,
+  entries: RouteEntry[] = registry,
+): string {
+  if (hasLocale(entry, locale)) return pathOf(entry, locale);
+  const fallback = entry.fallback ? getEntryById(entry.fallback, entries) : undefined;
+  if (!fallback) throw new Error(`${entry.id} has no ${locale} page and no fallback`);
+  return pathOf(fallback, locale);
 }
 
 export function getEntryById(id: string, entries: RouteEntry[] = registry): RouteEntry | undefined {
@@ -25,7 +48,7 @@ export function findEntry(
   entries: RouteEntry[] = registry,
 ): RouteEntry | undefined {
   const slug = (slugParts ?? []).join('/');
-  return entries.find((e) => e.locales[locale].slug === slug);
+  return entries.find((e) => e.locales[locale]?.slug === slug);
 }
 
 export function childrenOf(parentId: string, entries: RouteEntry[] = registry): RouteEntry[] {
@@ -57,15 +80,12 @@ export function allStaticParams(entries: RouteEntry[] = registry): StaticParam[]
   const out: StaticParam[] = [];
   for (const locale of LOCALES) {
     for (const entry of entries) {
-      const slug = entry.locales[locale].slug;
-      out.push({ locale, slug: slug === '' ? [] : slug.split('/') });
+      const route = entry.locales[locale];
+      // A page that does not exist in this locale gets no static page.
+      if (route) out.push({ locale, slug: route.slug === '' ? [] : route.slug.split('/') });
     }
   }
   return out;
-}
-
-export function localeRoute(entry: RouteEntry, locale: Locale): LocaleRoute {
-  return entry.locales[locale];
 }
 
 export { DEFAULT_LOCALE };

@@ -54,10 +54,18 @@ describe('buildMetadata', () => {
 describe('sitemaps', () => {
   it('lists every page of the locale with all alternates', () => {
     const xml = buildLocaleSitemap('pl', registry, SITE, '2026-12-21');
-    expect(xml.match(/<url>/g)).toHaveLength(registry.length);
+    // Only pages that exist in pl are listed; partial pages list just their own locales.
+    const plPages = registry.filter((entry) => entry.locales.pl);
+    const altCount = plPages.reduce(
+      (sum, entry) => sum + Object.keys(entry.locales).length + (entry.locales.en ? 1 : 0),
+      0,
+    );
+    expect(xml.match(/<url>/g)).toHaveLength(plPages.length);
     expect(xml).toContain(`<loc>${SITE}/pl/gry/pasjans-klondike/</loc>`);
-    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(registry.length);
-    expect(xml.match(/rel="alternate"/g)).toHaveLength(registry.length * (LOCALES.length + 1));
+    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(
+      plPages.filter((entry) => entry.locales.en).length,
+    );
+    expect(xml.match(/rel="alternate"/g)).toHaveLength(altCount);
   });
 
   it('builds an index with one sitemap per locale and a robots.txt that points to it', () => {

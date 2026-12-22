@@ -14,7 +14,7 @@ test('titles and descriptions are unique per locale across the built HTML', asyn
   for (const locale of LOCALES) {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
-    for (const entry of registry) {
+    for (const entry of registry.filter((page) => page.locales[locale])) {
       const html = await (await request.get(pathOf(entry, locale))).text();
       const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
       const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
@@ -40,9 +40,12 @@ test('robots.txt references the sitemap index; sitemaps list every page with alt
     const res = await request.get(`/sitemap-${l}.xml`);
     expect(res.status()).toBe(200);
     const xml = await res.text();
-    expect(xml.match(/<url>/g)).toHaveLength(registry.length);
-    for (const entry of registry) expect(xml).toContain(`<loc>${SITE}${pathOf(entry, l)}</loc>`);
-    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(registry.length);
+    // Only pages that exist in this locale; x-default only where the English page exists.
+    const pages = registry.filter((page) => page.locales[l]);
+    expect(xml.match(/<url>/g)).toHaveLength(pages.length);
+    for (const entry of pages) expect(xml).toContain(`<loc>${SITE}${pathOf(entry, l)}</loc>`);
+    const withEnglish = pages.filter((page) => page.locales.en);
+    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(withEnglish.length);
     for (const l2 of LOCALES) expect(xml).toContain(`hreflang="${HREFLANG[l2]}"`);
   }
 });

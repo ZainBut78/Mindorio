@@ -36,9 +36,15 @@ export interface RouteEntry {
   parent?: string;
   /** Required for game / quiz / brain pages, forbidden elsewhere. */
   engine?: EngineRef;
-  locales: Record<Locale, LocaleRoute>;
-  /** Same page in every locale: locale → absolute path (e.g. "/tr/oyunlar/"). */
-  alternates: Record<Locale, string>;
+  /** Only the locales where this page exists. A missing locale gets no page and no hreflang. */
+  locales: Partial<Record<Locale, LocaleRoute>>;
+  /** Each existing locale → its absolute path (e.g. "/tr/oyunlar/"). */
+  alternates: Partial<Record<Locale, string>>;
+  /**
+   * Route id to link to in a locale this page does not have (the language switcher uses it).
+   * Required when a locale is missing; the fallback page must exist in every locale.
+   */
+  fallback?: string;
 }
 
 export interface TextSection {
