@@ -113,3 +113,8 @@ export function clearLines(board: readonly Cell[]): { board: Cell[]; removed: nu
   for (const cell of lineCells) cleared[cell] = null;
   return { board: cleared, removed: lineCells.length };
 }
+
+/** True when no cell is empty. That ends the game. */
+export function isBoardFull(board: readonly Cell[]): boolean {
+  return emptyCellIndexes(board).length === 0;
+}
