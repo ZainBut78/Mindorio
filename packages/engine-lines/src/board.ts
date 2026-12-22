@@ -67,3 +67,49 @@ export function findLineCells(board: readonly Cell[]): number[] {
   }
   return [...found].sort((a, b) => a - b);
 }
+
+/** The cells directly above, below, left and right of `cell`, if they are on the board. */
+export function neighbourIndexes(cell: number): number[] {
+  const row = Math.floor(cell / BOARD_SIZE);
+  const column = cell % BOARD_SIZE;
+  const around = [
+    indexAt(row - 1, column),
+    indexAt(row + 1, column),
+    indexAt(row, column - 1),
+    indexAt(row, column + 1),
+  ];
+  return around.filter((index): index is number => index !== null);
+}
+
+/** Every empty cell a ball on `from` can reach, moving up, down, left or right through empty cells. */
+export function reachableCells(board: readonly Cell[], from: number): number[] {
+  const seen = new Set<number>([from]);
+  const reached: number[] = [];
+  const queue = [from];
+  // Breadth-first search: the queue grows while we loop over it, and for...of sees the new cells.
+  for (const cell of queue) {
+    for (const next of neighbourIndexes(cell)) {
+      if (seen.has(next) || board[next] !== null) continue;
+      seen.add(next);
+      reached.push(next);
+      queue.push(next);
+    }
+  }
+  return reached;
+}
+
+/** A copy of `board` where the ball on `from` has moved to `to`. */
+export function moveBall(board: readonly Cell[], from: number, to: number): Cell[] {
+  const moved = board.slice();
+  moved[to] = moved[from] ?? null;
+  moved[from] = null;
+  return moved;
+}
+
+/** A copy of `board` with every line removed, and how many balls were removed. */
+export function clearLines(board: readonly Cell[]): { board: Cell[]; removed: number } {
+  const lineCells = findLineCells(board);
+  const cleared = board.slice();
+  for (const cell of lineCells) cleared[cell] = null;
+  return { board: cleared, removed: lineCells.length };
+}

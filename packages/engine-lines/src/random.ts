@@ -7,10 +7,12 @@ export function drawColours(rng: Rng, count: number): number[] {
   return Array.from({ length: count }, () => rng.int(0, COLOUR_COUNT - 1));
 }
 
-/** A copy of `board` with `count` balls put on random empty cells. */
-export function placeRandomBalls(board: readonly Cell[], count: number, rng: Rng): Cell[] {
-  const cells = rng.shuffle(emptyCellIndexes(board)).slice(0, count);
+/** A copy of `board` with one ball of each colour put on a random empty cell. */
+export function placeBalls(board: readonly Cell[], colours: readonly number[], rng: Rng): Cell[] {
+  const cells = rng.shuffle(emptyCellIndexes(board)).slice(0, colours.length);
   const placed = board.slice();
-  for (const cell of cells) placed[cell] = rng.int(0, COLOUR_COUNT - 1);
+  cells.forEach((cell, i) => {
+    placed[cell] = colours[i] ?? null;
+  });
   return placed;
 }
