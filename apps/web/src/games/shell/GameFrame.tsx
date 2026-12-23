@@ -1,9 +1,10 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { createRng } from '@mindorio/core';
 import { BoardThemePicker, Button, GameBoard, GameToolbar } from '@mindorio/ui';
 import { ToolIcon, type ToolIconName } from './ToolIcon';
-import type { GameLabels } from './types';
+import type { GameLabels, GameLink } from './types';
 import type { GameSession } from './useGameSession';
 
 function formatTime(ms: number): string {
@@ -113,6 +114,13 @@ function Controls<State, Move>({
   );
 }
 
+/** Two games to play next: one of the same family, then one of another family. */
+function pickNextGames({ sameFamily, otherFamilies }: GameLabels, seed: number): GameLink[] {
+  const random = createRng(seed);
+  const first = random.pick(sameFamily.length > 0 ? sameFamily : otherFamilies);
+  return [first, random.pick(otherFamilies.filter((link) => link !== first))];
+}
+
 /** What the player sees over the board when the game is over. */
 function EndScreen<State, Move>({
   session,
@@ -123,6 +131,8 @@ function EndScreen<State, Move>({
   labels: GameLabels;
   info: ReactNode;
 }) {
+  // The playing time is the seed: it is different after every game.
+  const nextGames = pickNextGames(labels, session.elapsedMs);
   const numbers = [
     [labels.time, formatTime(session.elapsedMs)],
     [labels.moves, session.moves],
@@ -153,7 +163,7 @@ function EndScreen<State, Move>({
         className="flex flex-wrap items-center justify-center gap-x-4"
       >
         <span aria-hidden="true">{labels.tryNext}:</span>
-        {labels.otherGames.map(({ name, href }) => (
+        {nextGames.map(({ name, href }) => (
           <a
             key={href}
             href={href}

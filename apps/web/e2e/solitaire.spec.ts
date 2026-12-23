@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test';
 import { expect, test } from './test';
-import { checkEndScreen } from './endScreen';
+import { checkEndScreen, nextGames } from './endScreen';
 import { LOCALES, pathOf, registry } from './registry';
 import {
   card,
@@ -238,9 +238,22 @@ test.describe('playing', () => {
       await openKlondike(page, ['S13', 'H13', 'D13', 'C13'], 12, locale);
       // A tap on each King, by place, because the card names differ per language.
       for (const column of [6, 7, 8, 9]) await page.locator(`[data-place="${column}-0"]`).click();
-      await checkEndScreen(page, locale, ['game-lines', 'game-sudoku']);
+      await checkEndScreen(page, locale, 'game-klondike');
     });
   }
+
+  test('the end screen does not always offer the same two games', async ({ page }) => {
+    const offers = new Set<string>();
+    // 8 other solitaires and 2 other families: the same pair 6 times in a row is next to impossible.
+    for (let game = 0; game < 6; game += 1) {
+      await openKlondike(page, ['S13', 'H13', 'D13', 'C13'], 12);
+      await page.evaluate(() => sessionStorage.clear());
+      for (const suit of ['spades', 'hearts', 'diamonds', 'clubs'])
+        await card(page, `King of ${suit}`).click();
+      offers.add((await nextGames(page, 'en')).map((entry) => entry.id).join());
+    }
+    expect(offers.size).toBeGreaterThan(1);
+  });
 
   test('Klondike finishes by itself when every card is face up, and counts for the streak', async ({
     page,

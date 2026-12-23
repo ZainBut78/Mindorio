@@ -23,9 +23,11 @@ export interface GameLabels {
   felt: { red: string; green: string; navy: string };
   won: string;
   playAgain: string;
-  /** Heading above `otherGames`. */
+  /** Heading above the two links on the end screen. */
   tryNext: string;
-  otherGames: GameLink[];
+  /** Other games on the same engine. Empty when this game is the only one of its kind. */
+  sameFamily: GameLink[];
+  otherFamilies: GameLink[];
   noMoves: string;
 }
 

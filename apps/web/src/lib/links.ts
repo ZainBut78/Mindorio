@@ -21,17 +21,26 @@ export function dailyHref(id: string, locale: Locale): string {
   return `${pageHref(id, locale)}?daily=1`;
 }
 
-/** Two games of another kind to play next: the first page of each other engine in this language. */
-export function otherGames(current: RouteEntry, locale: Locale): GameLink[] {
-  const seenEngines = [current.engine?.id];
-  const pages: RouteEntry[] = [];
-  for (const entry of registry) {
-    if (entry.type !== 'game' || !hasLocale(entry, locale)) continue;
-    if (seenEngines.includes(entry.engine?.id)) continue;
-    seenEngines.push(entry.engine?.id);
-    pages.push(entry);
-  }
-  return pages
-    .slice(0, 2)
-    .map((entry) => ({ name: routeFor(entry, locale).h1, href: pathOf(entry, locale) }));
+const gameLink = (entry: RouteEntry, locale: Locale): GameLink => ({
+  name: routeFor(entry, locale).h1,
+  href: pathOf(entry, locale),
+});
+
+const gamesIn = (locale: Locale): RouteEntry[] =>
+  registry.filter((entry) => entry.type === 'game' && hasLocale(entry, locale));
+
+/** The other games on the same engine: another solitaire, another sudoku. */
+export function sameFamilyGames(current: RouteEntry, locale: Locale): GameLink[] {
+  return gamesIn(locale)
+    .filter((entry) => entry.engine?.id === current.engine?.id && entry.id !== current.id)
+    .map((entry) => gameLink(entry, locale));
+}
+
+/** One game of every other family: the first page of each engine. */
+export function otherFamilyGames(current: RouteEntry, locale: Locale): GameLink[] {
+  const games = gamesIn(locale);
+  return games
+    .filter((entry) => entry.engine?.id !== current.engine?.id)
+    .filter((entry) => games.find((game) => game.engine?.id === entry.engine?.id) === entry)
+    .map((entry) => gameLink(entry, locale));
 }

@@ -65,7 +65,7 @@ test('the result of a daily game holds the date', async ({ page }) => {
   while (!(await won.isVisible())) await hint(page);
   const result = JSON.parse((await stored(page, 'result:game-sudoku:daily')) ?? '{}');
   expect(result.daily).toBe('2027-03-01');
-  await checkEndScreen(page, 'en', ['game-klondike', 'game-lines']);
+  await checkEndScreen(page, 'en', 'game-sudoku');
   expect(await stored(page, 'result:game-sudoku')).toBeNull();
 });
 

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { otherGames } from '@/lib/links';
+import { otherFamilyGames, sameFamilyGames } from '@/lib/links';
 import type { GameLabels } from './shell/types';
 
 /** Server-side: builds the localised strings a game island needs (islands never load message files). */
@@ -25,7 +25,8 @@ export async function getGameLabels(entry: RouteEntry, locale: Locale): Promise<
     won: t('wonTitle'),
     playAgain: t('playAgain'),
     tryNext: t('tryNext'),
-    otherGames: otherGames(entry, locale),
+    sameFamily: sameFamilyGames(entry, locale),
+    otherFamilies: otherFamilyGames(entry, locale),
     noMoves: t('noMoves'),
   };
 }

@@ -84,7 +84,7 @@ test.describe('Color Lines screen', () => {
     const end = page.locator('[data-game-result="lost"]');
     await expect(end).toBeVisible();
     await expect(end).toContainText('Board full. Game over.');
-    await checkEndScreen(page, 'en', ['game-klondike', 'game-sudoku']);
+    await checkEndScreen(page, 'en', 'game-lines');
     const saved = await page.evaluate(() => localStorage.getItem('mindorio:game:game-lines'));
     expect(saved).toBeNull();
   });
