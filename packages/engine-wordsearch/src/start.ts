@@ -1,11 +1,13 @@
 import { createRng, type Rng, type Seed } from '@mindorio/core';
 import { ALPHABETS, toCapitals } from './alphabet';
+import { blockedWords } from './blockedWords';
 import {
   ALL_STEPS,
   countInGrid,
   DOWN,
   DOWN_RIGHT,
   lineFrom,
+  linesOf,
   RIGHT,
   UP_RIGHT,
   type Step,
@@ -97,15 +99,50 @@ function fillGrid(
   return letters;
 }
 
+/** The cells of a rude word in the grid. Inside a hidden word it is fine: "ass" is in "grass". */
+export function rudeLine({
+  settings,
+  letters,
+  size,
+  words,
+}: WordSearchState): number[] | undefined {
+  const isInHiddenWord = (line: number[]): boolean =>
+    words.some((word) => line.every((cell) => word.cells.includes(cell)));
+  for (const blocked of blockedWords(settings.language)) {
+    const rude = linesOf(blocked, letters, size).find((line) => !isInHiddenWord(line));
+    if (rude) return rude;
+  }
+  return undefined;
+}
+
+/** Changes random letters until no rude word is left. Null when only hidden words spell one. */
+function withoutRudeWords(state: WordSearchState, random: Rng): WordSearchState | null {
+  const letters = [...state.letters];
+  const alphabet = [...ALPHABETS[state.settings.language]];
+  const isRandomLetter = (cell: number): boolean =>
+    !state.words.some((word) => word.cells.includes(cell));
+  let line = rudeLine(state);
+  while (line) {
+    const cell = line.find(isRandomLetter);
+    if (cell === undefined) return null;
+    letters[cell] = random.pick(alphabet);
+    line = rudeLine({ ...state, letters });
+  }
+  return { ...state, letters };
+}
+
 /** One try. Null when a word finds no place, or can be read in the grid more than once. */
 function tryGrid(config: WordSearchConfig, seed: Seed, random: Rng): WordSearchState | null {
   const { language, theme, level } = config;
   const rules = LEVEL_RULES[level];
+  const size = rules.size;
   const words = hideWords(pickWords(config, random), rules, random);
   if (!words) return null;
-  const letters = fillGrid(words, rules.size, ALPHABETS[language], random);
-  if (words.some(({ text }) => countInGrid(text, letters, rules.size) !== 1)) return null;
-  return { seed, settings: { language, theme, level }, size: rules.size, letters, words };
+  const letters = fillGrid(words, size, ALPHABETS[language], random);
+  const settings = { language, theme, level };
+  const state = withoutRudeWords({ seed, settings, size, letters, words }, random);
+  if (!state || words.some(({ text }) => countInGrid(text, state.letters, size) !== 1)) return null;
+  return state;
 }
 
 /** A new puzzle. The same config and seed always give the same grid. */

@@ -142,7 +142,7 @@ function EndScreen<State, Move>({
     <div
       role="status"
       data-game-result={session.won ? 'won' : 'lost'}
-      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/75 p-4 text-center text-card"
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-bg/95 p-4 text-center text-card"
     >
       <p className="font-serif text-3xl font-bold text-gold-light">
         {session.won ? labels.won : labels.noMoves}
@@ -180,7 +180,7 @@ function EndScreen<State, Move>({
 /**
  * Standard chrome around every game: stats line, buttons, board and end screen.
  * Desktop shows the buttons above the board, or above `side` when there is one. Small screens
- * show them below the board, so that the board gets the space. They are in the page twice and CSS hides one, so that the Tab order
+ * show them below the board and `side`, so that the board gets the space. They are in the page twice and CSS hides one, so that the Tab order
  * always matches what you see.
  * `endInfo` adds game-specific text (for example the best score) to the end screen.
  */
@@ -207,7 +207,7 @@ export function GameFrame<State, Move>({
   onHint?: () => void;
   /** Game settings the player can change. Above the board on desktop, below it on small screens. */
   options?: ReactNode;
-  /** Something that belongs to the board: right of it on desktop, below the buttons on small screens. */
+  /** Something that belongs to the board: right of it on desktop, directly below it on small screens. */
   side?: ReactNode;
   boardClassName?: string;
   children: ReactNode;
@@ -223,7 +223,7 @@ export function GameFrame<State, Move>({
 
   // Busy until the saved or new game has replaced the table that every page starts with.
   return (
-    <div aria-busy={!session.ready} className="flex flex-col gap-3">
+    <div aria-busy={!session.ready} className="flex flex-col gap-2 sm:gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted sm:text-sm xl:justify-end xl:gap-x-5">
         {options ? <div className="mr-auto hidden xl:block">{options}</div> : null}
         {session.isDaily ? (
@@ -251,7 +251,7 @@ export function GameFrame<State, Move>({
 
       <div
         className={cn(
-          'flex flex-col gap-3',
+          'flex flex-col gap-2 sm:gap-3',
           side ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start' : undefined,
         )}
       >
@@ -271,15 +271,15 @@ export function GameFrame<State, Move>({
             {ended ? <EndScreen session={session} labels={labels} info={endInfo} /> : null}
           </GameBoard>
         </div>
-        <div className="xl:hidden">
-          <Controls session={session} labels={labels} onHint={onHint} compact />
-        </div>
         {side ? (
           <div className="flex flex-col gap-3">
             {desktopControls}
             {side}
           </div>
         ) : null}
+        <div className="xl:hidden">
+          <Controls session={session} labels={labels} onHint={onHint} compact />
+        </div>
       </div>
       {options ? <div className="flex justify-center xl:hidden">{options}</div> : null}
     </div>

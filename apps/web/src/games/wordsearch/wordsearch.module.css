@@ -1,11 +1,12 @@
 /*
- * The rem value is the height of everything around the grid on the first screen, buttons included.
+ * The rem value is the height of everything around the grid on the first screen: the word list on
+ * phones, the buttons on tablets.
  * On a low screen the grid stops shrinking, because the letters must stay readable.
  */
 .frame {
   container-type: inline-size;
   width: 100%;
-  max-width: min(40rem, max(18rem, calc(100svh - 21.75rem)));
+  max-width: min(40rem, max(18rem, calc(100svh - 20.5rem)));
   margin: auto;
 }
 @media (width >= 40rem) {
@@ -38,7 +39,8 @@
 }
 .largeLetters .grid,
 :global(html[data-large-text='true']) .grid {
-  --letter: 0.78;
+  /* W is the widest letter, and at this size it just stays inside its cell. */
+  --letter: 0.88;
 }
 
 .cell {
@@ -90,7 +92,7 @@
   line-height: 1;
 }
 .largeLetters .printGrid {
-  --letter: 0.78;
+  --letter: 0.88;
 }
 /* On the answer page only the letters of the words are black. */
 .otherLetter {
@@ -104,5 +106,5 @@
   margin: 8mm 0 0;
   padding: 0;
   list-style: none;
-  font-size: 13pt;
+  font-size: 15pt;
 }

@@ -9,7 +9,7 @@ export interface BreadcrumbItem {
 /** On phones the trail stays on one line, so that it never pushes a game down. A long name is cut. */
 export function Breadcrumbs({ items, label }: { items: BreadcrumbItem[]; label: string }) {
   return (
-    <nav aria-label={label}>
+    <nav aria-label={label} className="-mb-3 sm:mb-0">
       <ol className="flex items-center gap-x-2 text-sm text-muted sm:flex-wrap">
         {items.map((item, i) => {
           const last = i === items.length - 1;

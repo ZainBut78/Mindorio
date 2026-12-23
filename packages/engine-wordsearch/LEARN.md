@@ -41,12 +41,14 @@ Move sirf ek qisam ka hai: line ka pehla aur aakhri cell.
 
 ## 2. Naya grid kaise banta hai
 
-Ye sab `src/start.ts` mein hai. `tryGrid` upar se neeche parho, wo char qadam chalta hai:
+Ye sab `src/start.ts` mein hai. `tryGrid` upar se neeche parho, wo paanch qadam chalta hai:
 
 1. `pickWords` theme ki list se lafz chunta hai. RAIN aur RAINBOW saath nahi aate, warna RAIN do dafa mil jata.
 2. `hideWords` har lafz ko random jagah par rakhta hai. Lamba lafz pehle, kyun ke us ke liye jagah kam hoti hai.
 3. `fillGrid` baqi cells mein us zaban ke random huroof daalta hai.
-4. `countInGrid` ginta hai ke har lafz grid mein kitni dafa hai. Jawab 1 na ho to `null` wapas aata hai.
+4. `withoutRudeWords` dekhta hai ke random huroof se koi bura lafz to nahi ban gaya. Ban gaya ho to us ka ek random harf
+   badal deta hai, jab tak grid saaf na ho. Bure lafzon ki list `blockedWords.ts` mein hai.
+5. `countInGrid` ginta hai ke har lafz grid mein kitni dafa hai. Jawab 1 na ho to `null` wapas aata hai.
 
 `null` ka matlab: ye koshish nahi chali, dobara karo.
 
@@ -91,17 +93,18 @@ Lafz na mile to move khela hi nahi jata. Screen bas ek chhota sa paigham dikhati
 
 ## 4. Kaunsi file kya karti hai
 
-| File           | Kaam                                         |
-| -------------- | -------------------------------------------- |
-| `types.ts`     | data ki shakal, themes aur levels ke naam    |
-| `words/*.json` | lafzon ki lists, 5 zabanein                  |
-| `words.ts`     | lists parhta hai (sirf server par)           |
-| `alphabet.ts`  | har zaban ke huroof aur capital huroof       |
-| `grid.ts`      | seedhi lines ka hisaab                       |
-| `start.ts`     | naya grid                                    |
-| `moves.ts`     | rules, hint, jeet, score                     |
-| `save.ts`      | saved game ko check kar ke kholta hai        |
-| `engine.ts`    | sab ko jor kar `wordsearchEngine` banata hai |
+| File              | Kaam                                             |
+| ----------------- | ------------------------------------------------ |
+| `types.ts`        | data ki shakal, themes aur levels ke naam        |
+| `words/*.json`    | lafzon ki lists, 5 zabanein                      |
+| `words.ts`        | lists parhta hai (sirf server par)               |
+| `alphabet.ts`     | har zaban ke huroof aur capital huroof           |
+| `blockedWords.ts` | bure lafz jo random huroof se nahi banne chahiye |
+| `grid.ts`         | seedhi lines ka hisaab                           |
+| `start.ts`        | naya grid                                        |
+| `moves.ts`        | rules, hint, jeet, score                         |
+| `save.ts`         | saved game ko check kar ke kholta hai            |
+| `engine.ts`       | sab ko jor kar `wordsearchEngine` banata hai     |
 
 Screen ki files `apps/web/src/games/wordsearch/` mein hain. `PrintSheet.tsx` print wale do pages banati hai.
 

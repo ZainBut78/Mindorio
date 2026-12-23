@@ -128,6 +128,11 @@ export function WordSearchIsland({
     session.undo();
   }
 
+  const printButton = (
+    <Button data-print onClick={() => window.print()}>
+      {text.print}
+    </Button>
+  );
   const foundCount = words.filter((word) => word.found).length;
 
   return (
@@ -145,19 +150,17 @@ export function WordSearchIsland({
         }
         // Everyone gets the same daily game, so its settings cannot be changed.
         options={
-          session.isDaily ? null : (
-            <GameOptions settings={settings} labels={text} onChoose={changeOption} />
-          )
+          <div className="flex flex-col items-center gap-3">
+            {session.isDaily ? null : (
+              <GameOptions settings={settings} labels={text} onChoose={changeOption} />
+            )}
+            <div className="xl:hidden">{printButton}</div>
+          </div>
         }
         side={
-          <Panel className="flex flex-col gap-3 p-4">
-            <WordList state={state} labels={text} />
-            <p role="status" className="min-h-5 text-sm text-gold-light">
-              {message}
-            </p>
-            <Button data-print onClick={() => window.print()}>
-              {text.print}
-            </Button>
+          <Panel className="flex flex-col gap-3 px-3 py-1.5 sm:p-4">
+            <WordList state={state} message={message} labels={text} />
+            <div className="hidden xl:grid">{printButton}</div>
           </Panel>
         }
         // A little wider on phones, so that 12 cells have room for a finger.

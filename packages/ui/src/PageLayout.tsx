@@ -12,9 +12,13 @@ export function PageLayout({
   adLabel: string;
 }) {
   return (
-    <div className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-8">
+    <div className="mx-auto w-full max-w-[1280px] px-4 pb-6 pt-1 sm:px-8 sm:pt-6">
       <div className="flex gap-6">
-        <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col gap-5 outline-none">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex min-w-0 flex-1 flex-col gap-3 outline-none sm:gap-5"
+        >
           {children}
         </main>
         {rail}

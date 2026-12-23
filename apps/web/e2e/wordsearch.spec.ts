@@ -220,7 +220,7 @@ test.describe('theme and level', () => {
 test.describe('layout', () => {
   for (const entry of pages) {
     for (const locale of LOCALES.filter((one) => entry.locales[one])) {
-      test(`${entry.id} ${locale}, 375x667: first screen, cell size, list below, no errors`, async ({
+      test(`${entry.id} ${locale}, 375x667: grid and word list on the first screen, no errors`, async ({
         page,
       }) => {
         const errors: string[] = [];
@@ -235,17 +235,29 @@ test.describe('layout', () => {
         const stats = (await stat(page, 'found').boundingBox())!;
         expect(stats.y + stats.height).toBeLessThanOrEqual(grid.y);
 
-        const toolbar = page.locator('section').filter({ has: page.getByRole('radiogroup') });
-        const buttons = toolbar.locator('button:visible');
-        for (const index of [0, 1, 2]) {
-          const button = (await buttons.nth(index).boundingBox())!;
-          expect(button.y).toBeGreaterThanOrEqual(grid.y + grid.height);
-          expect(button.y + button.height).toBeLessThanOrEqual(PHONE.height);
-        }
-        const bar = (await toolbar.filter({ visible: true }).boundingBox())!;
         const list = (await page.locator('[data-word-list]').boundingBox())!;
-        // Only the heading of the list is between the buttons and the words.
-        expect(list.y - (bar.y + bar.height)).toBeLessThanOrEqual(80);
+        expect(list.y).toBeGreaterThanOrEqual(grid.y + grid.height);
+        expect(list.y - (grid.y + grid.height)).toBeLessThanOrEqual(40);
+        // Hard has 14 words. There the last lines may be below the first screen.
+        const visibleList = count < 14 ? list.height : list.height / 2;
+        expect(list.y + visibleList).toBeLessThanOrEqual(PHONE.height);
+        const words = await listed(page).evaluateAll((all) =>
+          all.map((word) => ({
+            left: word.getBoundingClientRect().left,
+            fontSize: parseFloat(getComputedStyle(word).fontSize),
+            isCut: word.scrollWidth > word.clientWidth,
+          })),
+        );
+        expect(new Set(words.map((word) => word.left)).size).toBe(3);
+        for (const word of words) {
+          expect(word.fontSize).toBeGreaterThanOrEqual(14);
+          expect(word.isCut).toBe(false);
+        }
+        const toolbar = page
+          .locator('section:visible')
+          .filter({ has: page.getByRole('radiogroup') });
+        const bar = (await toolbar.boundingBox())!;
+        expect(bar.y).toBeGreaterThanOrEqual(list.y + list.height);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
@@ -263,7 +275,7 @@ test.describe('layout', () => {
       await open(page, main, locale);
       const board = (await page.locator('[data-game-board]').boundingBox())!;
       const list = (await page.locator('[data-word-list]').boundingBox())!;
-      const print = (await page.locator('[data-print]').boundingBox())!;
+      const print = (await page.locator('[data-print]:visible').boundingBox())!;
       expect(board.y + board.height).toBeLessThanOrEqual(DESKTOP.height);
       expect(list.x).toBeGreaterThanOrEqual(board.x + board.width);
       expect(print.y + print.height).toBeLessThanOrEqual(DESKTOP.height);
@@ -276,22 +288,26 @@ test.describe('layout', () => {
     });
   }
 
-  test('the page for adults has larger letters in cells of the same size', async ({ page }) => {
-    const fontSize = async (entry: Entry) => {
+  test('the page for adults has larger letters in its cells', async ({ page }) => {
+    const letterShare = async (entry: Entry) => {
       await open(page, entry);
-      return cell(page, 0).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      return cell(page, 0).evaluate(
+        (el) => parseFloat(getComputedStyle(el).fontSize) / el.getBoundingClientRect().width,
+      );
     };
     await page.setViewportSize(PHONE);
-    expect(await fontSize(adults)).toBeGreaterThan((await fontSize(hard)) * 1.2);
+    expect(await letterShare(adults)).toBeGreaterThan((await letterShare(main)) * 1.2);
+    expect(await listed(page).count()).toBe(10);
   });
 });
 
-test('the daily game keeps its buttons on the first screen of a small phone', async ({ page }) => {
+test('the daily game keeps the whole word list on the first screen of a small phone', async ({
+  page,
+}) => {
   await page.setViewportSize(PHONE);
   for (const locale of LOCALES) {
     await page.goto(`${pathOf(main, locale)}?daily=1`);
-    const buttons = page.locator('section:visible').filter({ has: page.getByRole('radiogroup') });
-    const box = (await buttons.locator('button:visible').first().boundingBox())!;
+    const box = (await page.locator('[data-word-list]').boundingBox())!;
     expect(box.y + box.height, locale).toBeLessThanOrEqual(PHONE.height);
   }
 });
@@ -347,6 +363,12 @@ test.describe('printing', () => {
         expect(pageCount(await page.pdf({ format })), format).toBe(2);
 
       await page.emulateMedia({ media: 'print' });
+      const listSize = await page
+        .locator('[data-print-sheet] li')
+        .first()
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      // 14pt in CSS pixels.
+      expect(listSize).toBeGreaterThanOrEqual((14 * 96) / 72);
       for (const other of ['header', 'footer', 'main', 'aside'])
         await expect(page.locator(other).first()).toBeHidden();
       const [puzzle, answers] = await page.locator('[data-print-sheet] section').all();

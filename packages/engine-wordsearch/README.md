@@ -17,15 +17,16 @@ server, so that a page gets the words of one language and not of five.
 
 ## Layout
 
-| File              | Purpose                                                          |
-| ----------------- | ---------------------------------------------------------------- |
-| `src/types.ts`    | Config / state / move types, themes, levels and the engine id    |
-| `src/words/`      | The word lists, read by `src/words.ts`                           |
-| `src/alphabet.ts` | The letters of each language, and its capital letters            |
-| `src/grid.ts`     | Straight lines in a grid                                         |
-| `src/start.ts`    | A new puzzle: pick words, hide them, fill the grid               |
-| `src/moves.ts`    | Rules, hint, win and score                                       |
-| `src/save.ts`     | Reading and checking a saved game                                |
-| `src/engine.ts`   | The engine object (`wordsearchEngine`) implementing `GameEngine` |
-| `src/index.ts`    | Public API                                                       |
-| `src/*.test.ts`   | Vitest tests (`pnpm --filter @mindorio/engine-wordsearch test`)  |
+| File                  | Purpose                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| `src/types.ts`        | Config / state / move types, themes, levels and the engine id    |
+| `src/words/`          | The word lists, read by `src/words.ts`                           |
+| `src/alphabet.ts`     | The letters of each language, and its capital letters            |
+| `src/blockedWords.ts` | Rude words that random letters must not spell                    |
+| `src/grid.ts`         | Straight lines in a grid                                         |
+| `src/start.ts`        | A new puzzle: pick words, hide them, fill the grid               |
+| `src/moves.ts`        | Rules, hint, win and score                                       |
+| `src/save.ts`         | Reading and checking a saved game                                |
+| `src/engine.ts`       | The engine object (`wordsearchEngine`) implementing `GameEngine` |
+| `src/index.ts`        | Public API                                                       |
+| `src/*.test.ts`       | Vitest tests (`pnpm --filter @mindorio/engine-wordsearch test`)  |

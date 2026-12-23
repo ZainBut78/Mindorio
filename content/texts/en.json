@@ -951,21 +951,21 @@
     ]
   },
   "game-wordsearch-adults": {
-    "lead": "A word search for grown-ups does not have to be tiny. This page combines the hard level with larger letters: fourteen words, eight directions, and a grid you can read without hunting for your glasses.",
+    "lead": "A word search for grown-ups does not have to be tiny. Here the letters are as large as the cells allow: ten words, a grid of 12 by 12, and no need to hunt for your glasses.",
     "sections": [
       {
-        "h2": "A real challenge, easy on the eyes",
+        "h2": "Large letters, still a real puzzle",
         "paragraphs": [
-          "The letters fill most of their cell, both on the screen and on paper. The puzzle itself is not made easier: the grid is 14 by 14, and words also run backwards and upwards.",
-          "If you would like everything on the page to be larger, press “A+” or “Large text” at the top. The setting is remembered on this device.",
-          "Prefer a calmer round? Change the level to easy or medium. The letters then become even bigger, because the grid has fewer cells."
+          "Each letter fills almost its whole cell, on the screen and on paper. The words run to the right, straight down and along the diagonals, and they may cross. No word is written backwards, so you can read everything the normal way.",
+          "If you would like the rest of the page to be larger too, press “A+” or “Large text” at the top. The setting is remembered on this device.",
+          "You can change the level under the board. Easy has a smaller grid, so its letters are even bigger. Hard hides fourteen words in all eight directions, but its cells are smaller."
         ]
       },
       {
         "h2": "Everyday words, no tricks",
         "paragraphs": [
           "The lists contain words you use in the kitchen, at work, in the garden or on holiday. There are no strange abbreviations and no names of film stars. Begin with food, then try jobs, home or travel.",
-          "Each list has forty words and every puzzle picks fourteen, so the same theme gives you a different puzzle each time."
+          "Each list has forty words and every puzzle picks ten of them, so the same theme gives you a different puzzle each time."
         ]
       },
       {

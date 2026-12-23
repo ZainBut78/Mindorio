@@ -36,16 +36,23 @@ export function lineBetween(from: number, to: number, size: number): number[] | 
   return lineFrom(from, [Math.sign(down), Math.sign(right)], length, size);
 }
 
-/** How often the word can be read in the grid, in all 8 directions. */
-export function countInGrid(word: string, letters: readonly string[], size: number): number {
-  let count = 0;
-  for (const start of letters.keys()) {
-    // Most cells have another first letter, so this check saves nearly all of the work.
-    if (letters[start] !== word[0]) continue;
+/** All lines on which the word can be read in the grid, in all 8 directions. */
+export function linesOf(word: string, letters: readonly string[], size: number): number[][] {
+  const lines: number[][] = [];
+  const first = word.charAt(0);
+  // Jumps from one copy of the first letter to the next: most cells never have to be looked at.
+  for (let start = letters.indexOf(first); start >= 0; start = letters.indexOf(first, start + 1)) {
     for (const step of ALL_STEPS) {
+      const [down, right] = step;
+      // Nearly always wrong already, and much faster than making the whole line.
+      if (letters[start + down * size + right] !== word[1]) continue;
       const line = lineFrom(start, step, word.length, size);
-      if (line?.every((cell, i) => letters[cell] === word[i])) count += 1;
+      if (line?.every((cell, i) => letters[cell] === word[i])) lines.push(line);
     }
   }
-  return count;
+  return lines;
 }
+
+/** How often the word can be read in the grid. */
+export const countInGrid = (word: string, letters: readonly string[], size: number): number =>
+  linesOf(word, letters, size).length;

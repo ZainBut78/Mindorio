@@ -3,7 +3,7 @@ import { LOCALES } from '@mindorio/core';
 import { ALPHABETS } from './alphabet';
 import { configFor } from './fixtures';
 import { countInGrid, lineBetween } from './grid';
-import { LEVEL_RULES, startingState } from './start';
+import { LEVEL_RULES, rudeLine, startingState } from './start';
 import { LEVELS, THEMES, type HiddenWord } from './types';
 
 /** The direction of a word as "down,right", for example "1,0". */
@@ -20,7 +20,9 @@ describe('200 grids for each language and level', () => {
     const { size, wordCount } = LEVEL_RULES[level];
     for (let seed = 0; seed < 200; seed += 1) {
       const theme = THEMES[seed % THEMES.length]!;
-      const { letters, words } = startingState(configFor({ language, theme, level }), seed);
+      const state = startingState(configFor({ language, theme, level }), seed);
+      const { letters, words } = state;
+      expect(rudeLine(state), `seed ${seed}`).toBeUndefined();
       expect(letters).toHaveLength(size * size);
       expect(letters.every((letter) => ALPHABETS[language].includes(letter))).toBe(true);
       expect(new Set(words.map((word) => word.text)).size).toBe(wordCount);
@@ -88,6 +90,25 @@ describe('words in the grid', () => {
   it('refuses a list that is too short', () => {
     const words = ['rain', 'rainbow', 'sun'];
     expect(() => startingState({ ...configFor({}), words }, 1)).toThrow(RangeError);
+  });
+});
+
+describe('rude words', () => {
+  /** A 5x5 grid with `row` as its first row. The only hidden word is ASSET. */
+  const stateWith = (row: string, cells: number[]) => {
+    const letters = [...(row + '.'.repeat(20))];
+    const settings = { language: 'en', theme: 'nature', level: 'easy' } as const;
+    const words = [{ text: 'ASSET', cells, found: false }];
+    return { seed: 1, settings, size: 5, letters, words };
+  };
+
+  it('are found in both reading directions', () => {
+    expect(rudeLine(stateWith('ASS..', [20, 21, 22, 23, 24]))).toEqual([0, 1, 2]);
+    expect(rudeLine(stateWith('..SSA', [20, 21, 22, 23, 24]))).toEqual([4, 3, 2]);
+  });
+
+  it('are allowed inside a hidden word', () => {
+    expect(rudeLine(stateWith('ASSET', [0, 1, 2, 3, 4]))).toBeUndefined();
   });
 });
 

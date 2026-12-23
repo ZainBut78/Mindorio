@@ -863,15 +863,15 @@
       "id": "wordsearch",
       "config": {
         "theme": "food",
-        "level": "hard",
+        "level": "medium",
         "largeLetters": true
       }
     },
     "locales": {
       "en": {
         "slug": "games/word-search-for-adults",
-        "title": "Word Search for Adults – Large Letters | Mindorio",
-        "description": "A word search for adults with large letters: 14 words, all 8 directions and 10 everyday themes. Play free online or print it with the answers.",
+        "title": "Word Search for Adults – Extra Large Letters | Mindorio",
+        "description": "A word search for adults with extra large letters: 10 words, 10 everyday themes and nothing written backwards. Play free online or print it with the answers.",
         "h1": "Word Search for Adults"
       }
     },
