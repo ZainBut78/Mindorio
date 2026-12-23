@@ -86,12 +86,11 @@ test.describe('real data instead of fake numbers', () => {
   test('streak starts at zero in every language and counts are derived from the registry', async ({
     page,
   }) => {
-    const games = registry.filter((e) => e.type === 'game').length;
     for (const locale of LOCALES) {
+      const games = registry.filter((e) => e.type === 'game' && e.locales[locale]).length;
       await page.goto(urlOf(home, locale));
       await expect(page.locator('[data-streak="0"]')).toBeVisible();
       const body = await page.locator('main').innerText();
-      expect(body).not.toMatch(/\b15\b/);
       expect(body).not.toMatch(/\b200\b/);
       expect(body).toContain(String(games));
     }

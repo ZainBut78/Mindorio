@@ -26,11 +26,11 @@
   },
   "home": {
     "eyebrow": "Free · No sign-up · No download",
-    "lead": "Solitaire, sudoku, word search, riddles and a free brain test. Play instantly in your browser, in your own language.",
+    "lead": "Solitaire, sudoku, word search and a typing test. Play instantly in your browser, in your own language.",
     "ctaDaily": "Play today’s challenge",
     "ctaBrain": "Take the free brain test",
     "catGamesTitle": "Cards, sudoku & more",
-    "catGamesSub": "{count, plural, one {# game} other {# games}} · play vs computer",
+    "catGamesSub": "{count, plural, one {# game} other {# games}} · free to play",
     "catQuizTitle": "Riddles & quizzes",
     "catQuizSub": "General knowledge · flags · logic",
     "catBrainTitle": "Free IQ-style test",
@@ -57,7 +57,14 @@
     "streakNote": "Saved on this device. No account needed.",
     "faq": "Frequently asked questions",
     "catQuizTitleLevels": "{count, plural, one {# level} other {# levels}} of riddles",
-    "streakZero": "Start your streak today"
+    "streakZero": "Start your streak today",
+    "todayWordsearch": "Word Search · Medium",
+    "catSudoku": "Sudoku",
+    "catSudokuTitle": "Numbers and logic",
+    "catSudokuSub": "One solution · notes · hints",
+    "catCards": "Solitaire",
+    "catCardsTitle": "Klondike and Spider",
+    "catCardsSub": "A new daily deal for everyone"
   },
   "page": {
     "inSection": "In this section",

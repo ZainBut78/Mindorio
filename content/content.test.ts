@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '@mindorio/core';
 import {
+  allPages,
   allStaticParams,
   ancestry,
   findEntry,
@@ -8,6 +9,7 @@ import {
   getSiteStats,
   getText,
   hasLocale,
+  hasPage,
   registry,
   textBundles,
   validateRegistry,
@@ -24,11 +26,11 @@ function wordCount(text: PageText): number {
   return parts.join(' ').split(/\s+/).length;
 }
 
-const clone = (): RouteEntry[] => structuredClone(registry);
+const clone = (): RouteEntry[] => structuredClone(allPages);
 
 describe('route registry', () => {
   it('is valid', () => {
-    expect(validateRegistry(registry, textBundles.en)).toEqual([]);
+    expect(validateRegistry(allPages, textBundles.en)).toEqual([]);
   });
 
   it('generates one static param set per page that exists in a locale', () => {
@@ -102,11 +104,11 @@ describe('registry validator (build must fail on these)', () => {
   });
 
   it('derives site counts from the registry', () => {
-    const games = registry.filter((e) => e.type === 'game').length;
-    expect(getSiteStats()).toEqual({ games, riddleLevels: 0 });
+    const games = registry.filter((e) => e.type === 'game' && hasLocale(e, 'tr')).length;
+    expect(getSiteStats('tr')).toEqual({ games, riddleLevels: 0 });
     const r = clone();
     r.find((e) => e.id === 'quiz-riddles')!.engine = { id: 'quiz', config: { levels: 200 } };
-    expect(getSiteStats(r).riddleLevels).toBe(200);
+    expect(getSiteStats('tr', r).riddleLevels).toBe(200);
   });
 
   it('seeds all required page kinds', () => {
@@ -119,11 +121,30 @@ describe('registry validator (build must fail on these)', () => {
       'quiz-riddles',
       'brain-quick',
     ]) {
-      expect(getEntryById(id)).toBeDefined();
+      expect(getEntryById(id, allPages)).toBeDefined();
     }
     for (const id of ['privacy', 'cookies', 'terms', 'about', 'contact', 'licenses']) {
       expect(getEntryById(`legal-${id}`)?.type).toBe('legal');
     }
+  });
+});
+
+describe('pages that are not ready', () => {
+  const HIDDEN = ['hub-quiz', 'hub-brain', 'quiz-riddles', 'brain-quick'];
+
+  it('are not in the registry and get no page', () => {
+    expect(allPages.filter((e) => e.ready === false).map((e) => e.id)).toEqual(
+      expect.arrayContaining(HIDDEN),
+    );
+    for (const id of HIDDEN) expect(hasPage(id), id).toBe(false);
+    expect(findEntry('en', ['quiz', 'riddles'])).toBeUndefined();
+    expect(allStaticParams().map(({ slug }) => slug.join('/'))).not.toContain('quiz/riddles');
+  });
+
+  it('cannot be the parent or the fallback of a visible page', () => {
+    const r = clone();
+    delete r.find((e) => e.id === 'quiz-riddles')!.ready;
+    expect(validateRegistry(r)).toEqual(['quiz-riddles: needs "hub-quiz", which is not ready']);
   });
 });
 

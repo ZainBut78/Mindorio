@@ -3,16 +3,22 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
 import { LOCALES } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
-import { ancestry, getEntryById, pathOf, routeFor, switchPath } from '@mindorio/content';
+import { ancestry, getEntryById, hasPage, pathOf, routeFor, switchPath } from '@mindorio/content';
 import { HREFLANG } from '@mindorio/seo';
 import { Footer, Header, LanguageSwitcher, LargeTextToggle } from '@mindorio/ui';
 import { LOCALE_LABELS } from '@/lib/site';
 
-const NAV: { hubId: string; key: 'games' | 'quiz' | 'brain' }[] = [
+const ALL_HUBS: { hubId: string; key: 'games' | 'quiz' | 'brain' }[] = [
   { hubId: 'hub-games', key: 'games' },
   { hubId: 'hub-quiz', key: 'quiz' },
   { hubId: 'hub-brain', key: 'brain' },
 ];
+
+/** Hubs that are not ready are not in the menu. */
+const NAV = ALL_HUBS.filter(({ hubId }) => hasPage(hubId));
+
+/** The best known games, for the footer. */
+const FOOTER_GAMES = ['game-sudoku', 'game-klondike', 'game-wordsearch', 'game-typing'];
 
 const footerPath = (id: string, locale: Locale): string => {
   const e = getEntryById(id);
@@ -82,10 +88,13 @@ export async function SiteShell({
         columns={[
           {
             heading: tf('explore'),
-            links: NAV.map(({ hubId, key }) => ({
-              label: t(`nav.${key}`),
-              href: footerPath(hubId, locale),
-            })),
+            links: [
+              ...NAV.map(({ hubId, key }) => ({
+                label: t(`nav.${key}`),
+                href: footerPath(hubId, locale),
+              })),
+              ...FOOTER_GAMES.map(link),
+            ],
           },
           {
             heading: tf('legal'),

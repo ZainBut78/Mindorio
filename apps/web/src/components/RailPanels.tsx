@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
+import { hasPage } from '@mindorio/content';
 import { Label, Panel, RightRail } from '@mindorio/ui';
 import { dailyHref, pageHref } from '@/lib/links';
 import { StreakCounter } from './StreakCounter';
@@ -13,7 +14,9 @@ export async function SiteRail({ locale }: { locale: Locale }) {
   const challenges = [
     { label: t('todaySpider'), to: dailyHref('game-spider', locale) },
     { label: t('todayKiller'), to: dailyHref('game-sudoku-killer', locale) },
-    { label: t('todayRiddle'), to: pageHref('quiz-riddles', locale) },
+    hasPage('quiz-riddles')
+      ? { label: t('todayRiddle'), to: pageHref('quiz-riddles', locale) }
+      : { label: t('todayWordsearch'), to: dailyHref('game-wordsearch', locale) },
   ];
 
   return (

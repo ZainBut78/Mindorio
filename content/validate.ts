@@ -44,6 +44,14 @@ function fallbackProblems(entry: RouteEntry, entries: RouteEntry[]): string[] {
   return [];
 }
 
+/** A visible page cannot hang below a hidden one, or send visitors to it. */
+function hiddenPageProblems(entry: RouteEntry, entries: RouteEntry[]): string[] {
+  if (entry.ready === false) return [];
+  return entries
+    .filter((e) => e.ready === false && (e.id === entry.parent || e.id === entry.fallback))
+    .map((hidden) => `${entry.id}: needs "${hidden.id}", which is not ready`);
+}
+
 /** Returns a list of human-readable problems. Empty list = registry is valid. */
 export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): string[] {
   const errors: string[] = [];
@@ -94,7 +102,7 @@ export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): str
     }
 
     if (!LOCALES.some((locale) => entry.locales?.[locale])) errors.push(`${id}: has no locale`);
-    errors.push(...fallbackProblems(entry, entries));
+    errors.push(...fallbackProblems(entry, entries), ...hiddenPageProblems(entry, entries));
 
     for (const locale of LOCALES) {
       const lr = entry.locales?.[locale];

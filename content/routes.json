@@ -5,35 +5,35 @@
     "locales": {
       "en": {
         "slug": "",
-        "title": "Mindorio – Free Classic Mind Games, Solitaire & Brain Test",
-        "description": "Play free classic mind games online: solitaire, sudoku, word search, riddles and a free brain test. No sign-up, no download, in your own language.",
+        "title": "Mindorio – Free Solitaire, Sudoku and Word Games Online",
+        "description": "Play free classic mind games online: solitaire, sudoku, word search, Color Lines and a typing test. No sign-up, no download, in your own language.",
         "h1": "Classic mind games, beautifully made."
       },
       "tr": {
         "slug": "",
-        "title": "Mindorio – Ücretsiz Klasik Zeka Oyunları, Solitaire ve Zeka Testi",
-        "description": "Solitaire, sudoku, kelime avı, bilmeceler ve ücretsiz zeka testi gibi klasik zeka oyunlarını online oyna. Üyelik yok, indirme yok, kendi dilinde.",
+        "title": "Mindorio – Ücretsiz Sudoku, Solitaire ve Kelime Oyunları",
+        "description": "Sudoku, solitaire, kelime avı, renkli toplar ve klavye hız testi: klasik zeka oyunlarını ücretsiz oyna. Üyelik yok, indirme yok, kendi dilinde.",
         "h1": "Klasik zeka oyunları, özenle hazırlandı.",
         "translation": "todo"
       },
       "it": {
         "slug": "",
-        "title": "Mindorio – Giochi Mentali Classici Gratis, Solitari e Test QI",
-        "description": "Gioca online gratis a solitari, sudoku, cerca parole, indovinelli e a un test del QI gratuito. Senza registrazione, senza download, nella tua lingua.",
+        "title": "Mindorio – Solitari, Sudoku e Giochi di Parole Gratis",
+        "description": "Gioca online gratis a solitari, sudoku, crucipuzzle, palline colorate e al test di dattilografia. Senza registrazione, senza download, in italiano.",
         "h1": "Giochi mentali classici, fatti con eleganza.",
         "translation": "todo"
       },
       "pl": {
         "slug": "",
-        "title": "Mindorio – Darmowe Klasyczne Gry Logiczne, Pasjans i Test IQ",
-        "description": "Graj online za darmo w pasjansa, sudoku, wykreślanki, zagadki i zrób darmowy test IQ. Bez rejestracji, bez pobierania, w Twoim języku.",
+        "title": "Mindorio – Darmowe Pasjanse, Sudoku i Gry Słowne Online",
+        "description": "Graj online za darmo w pasjansa, sudoku, wykreślanki i kulki albo sprawdź szybkość pisania. Bez rejestracji, bez pobierania, w Twoim języku.",
         "h1": "Klasyczne gry logiczne w eleganckim wydaniu.",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "",
-        "title": "Mindorio – Jogos Mentais Clássicos Grátis, Paciência e Teste de QI",
-        "description": "Jogue online de graça paciência, sudoku, caça-palavras, charadas e faça um teste de QI grátis. Sem cadastro, sem download, no seu idioma.",
+        "title": "Mindorio – Paciência, Sudoku e Caça-Palavras Grátis",
+        "description": "Jogue online grátis paciência, sudoku, caça-palavras e bolinhas coloridas, ou faça o teste de digitação. Sem cadastro, sem download, no seu idioma.",
         "h1": "Jogos mentais clássicos, feitos com elegância.",
         "translation": "todo"
       }
@@ -53,35 +53,35 @@
     "locales": {
       "en": {
         "slug": "games",
-        "title": "Free Classic Games Online – Solitaire, Sudoku & More | Mindorio",
-        "description": "Browse every free classic game on Mindorio: solitaire and card games, sudoku and number puzzles, word games and more. Play instantly in your browser.",
+        "title": "Free Classic Games Online – Solitaire, Sudoku and More",
+        "description": "Browse every free classic game on Mindorio: solitaire and card games, sudoku, word search and more. Play at once in your browser, without an account.",
         "h1": "Classic games"
       },
       "tr": {
         "slug": "oyunlar",
-        "title": "Ücretsiz Klasik Oyunlar – Solitaire, Sudoku ve Daha Fazlası | Mindorio",
-        "description": "Mindorio’daki tüm ücretsiz klasik oyunlara göz at: solitaire ve kart oyunları, sudoku, sayı bulmacaları, kelime oyunları. Tarayıcında anında oyna.",
+        "title": "Ücretsiz Klasik Oyunlar – Sudoku, Solitaire ve Dahası",
+        "description": "Mindorio’daki bütün ücretsiz klasik oyunlar tek sayfada: sudoku, solitaire, kelime avı, renkli toplar ve klavye testi. Seç ve hemen tarayıcında oyna.",
         "h1": "Klasik oyunlar",
         "translation": "todo"
       },
       "it": {
         "slug": "giochi",
-        "title": "Giochi Classici Gratis Online – Solitari, Sudoku e Altro | Mindorio",
-        "description": "Sfoglia tutti i giochi classici gratuiti di Mindorio: solitari e giochi di carte, sudoku, rompicapi numerici, giochi di parole. Gioca subito dal browser.",
+        "title": "Giochi Classici Gratis Online – Solitari, Sudoku e Altro",
+        "description": "Tutti i giochi classici gratuiti di Mindorio in una pagina: solitari, sudoku, crucipuzzle, palline colorate e dattilografia. Gioca subito nel browser.",
         "h1": "Giochi classici",
         "translation": "todo"
       },
       "pl": {
         "slug": "gry",
-        "title": "Darmowe Klasyczne Gry Online – Pasjans, Sudoku i Więcej | Mindorio",
-        "description": "Przeglądaj wszystkie darmowe klasyczne gry w Mindorio: pasjanse i gry karciane, sudoku, łamigłówki liczbowe i gry słowne. Graj od razu w przeglądarce.",
+        "title": "Darmowe Klasyczne Gry Online – Pasjans, Sudoku i Inne",
+        "description": "Wszystkie darmowe klasyczne gry Mindorio na jednej stronie: pasjanse, sudoku, wykreślanka, kulki i test pisania. Wybierz grę i graj w przeglądarce.",
         "h1": "Klasyczne gry",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "jogos",
-        "title": "Jogos Clássicos Grátis Online – Paciência, Sudoku e Mais | Mindorio",
-        "description": "Veja todos os jogos clássicos grátis do Mindorio: paciência e jogos de cartas, sudoku, quebra-cabeças numéricos e jogos de palavras. Jogue direto no navegador.",
+        "title": "Jogos Clássicos Grátis Online – Paciência, Sudoku e Mais",
+        "description": "Todos os jogos clássicos grátis do Mindorio em uma página: paciência, sudoku, caça-palavras, bolinhas coloridas e digitação. Escolha e jogue agora.",
         "h1": "Jogos clássicos",
         "translation": "todo"
       }
@@ -97,6 +97,7 @@
   {
     "id": "hub-quiz",
     "type": "hub",
+    "ready": false,
     "parent": "home",
     "locales": {
       "en": {
@@ -145,6 +146,7 @@
   {
     "id": "hub-brain",
     "type": "hub",
+    "ready": false,
     "parent": "home",
     "locales": {
       "en": {
@@ -1010,6 +1012,7 @@
   {
     "id": "quiz-riddles",
     "type": "quiz",
+    "ready": false,
     "parent": "hub-quiz",
     "engine": {
       "id": "quiz",
@@ -1064,6 +1067,7 @@
   {
     "id": "brain-quick",
     "type": "brain",
+    "ready": false,
     "parent": "hub-brain",
     "engine": {
       "id": "braintest",

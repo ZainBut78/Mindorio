@@ -1,10 +1,10 @@
-import { registry, textBundles, validateRegistry } from '@mindorio/content';
+import { allPages, textBundles, validateRegistry } from '@mindorio/content';
 import { checkHreflang } from '@mindorio/seo';
 import { SITE_URL } from '../src/lib/site';
 
 const problems = [
-  ...validateRegistry(registry, textBundles.en),
-  ...checkHreflang(registry, SITE_URL).map((p) => `${p.id}: hreflang – ${p.message}`),
+  ...validateRegistry(allPages, textBundles.en),
+  ...checkHreflang(allPages, SITE_URL).map((p) => `${p.id}: hreflang – ${p.message}`),
 ];
 
 if (problems.length > 0) {
@@ -14,5 +14,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  `✓ route registry valid (${registry.length} pages × 5 locales, hreflang complete, titles/descriptions unique)`,
+  `✓ route registry valid (${allPages.length} pages × 5 locales, hreflang complete, titles/descriptions unique)`,
 );

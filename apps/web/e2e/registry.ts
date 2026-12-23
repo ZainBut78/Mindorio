@@ -16,6 +16,7 @@ export const HREFLANG: Record<Locale, string> = {
 export interface Entry {
   id: string;
   type: 'home' | 'hub' | 'game' | 'quiz' | 'brain' | 'legal';
+  ready?: boolean;
   parent?: string;
   engine?: { id: string };
   locales: Partial<
@@ -26,10 +27,15 @@ export interface Entry {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-/** The route registry is the single source of truth for what must exist in out/. */
-export const registry: Entry[] = JSON.parse(
+const allPages = JSON.parse(
   readFileSync(path.resolve(here, '../../../content/routes.json'), 'utf8'),
 ) as Entry[];
+
+/** Pages with "ready": false in routes.json. They must not exist in out/. */
+export const hiddenPages = allPages.filter((entry) => entry.ready === false);
+
+/** The route registry is the single source of truth for what must exist in out/. */
+export const registry = allPages.filter((entry) => entry.ready !== false);
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ?? 'https://mindorio.com';
 export const INDEXING = process.env.NEXT_PUBLIC_INDEXING === 'true';

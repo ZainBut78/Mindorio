@@ -30,11 +30,11 @@
   },
   "home": {
     "eyebrow": "Grátis · Sem cadastro · Sem download",
-    "lead": "Paciência, sudoku, caça-palavras, charadas e um teste de QI grátis. Jogue na hora no navegador, no seu idioma.",
+    "lead": "Paciência, sudoku, caça-palavras e um teste de digitação. Jogue na hora no navegador, no seu idioma.",
     "ctaDaily": "Jogar o desafio de hoje",
     "ctaBrain": "Fazer o teste de QI grátis",
     "catGamesTitle": "Cartas, sudoku e mais",
-    "catGamesSub": "{count, plural, one {# jogo} other {# jogos}} · jogue contra o computador",
+    "catGamesSub": "{count, plural, one {# jogo} other {# jogos}} · tudo grátis",
     "catQuizTitle": "Charadas e quizzes",
     "catQuizSub": "Conhecimentos gerais · bandeiras · lógica",
     "catBrainTitle": "Teste grátis estilo QI",
@@ -61,7 +61,14 @@
     "streakNote": "Salva neste dispositivo. Sem conta.",
     "faq": "Perguntas frequentes",
     "catQuizTitleLevels": "{count, plural, one {# nível} other {# níveis}} de charadas",
-    "streakZero": "Comece sua sequência hoje"
+    "streakZero": "Comece sua sequência hoje",
+    "todayWordsearch": "Caça-Palavras · Médio",
+    "catSudoku": "Sudoku",
+    "catSudokuTitle": "Números e lógica",
+    "catSudokuSub": "Uma solução · notas · dicas",
+    "catCards": "Paciência",
+    "catCardsTitle": "Klondike e Spider",
+    "catCardsSub": "Todo dia um jogo novo, igual para todos"
   },
   "page": {
     "inSection": "Nesta seção",

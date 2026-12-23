@@ -1,5 +1,14 @@
 import { expect, test } from './test';
-import { allRoutes, HREFLANG, INDEXING, LOCALES, pathOf, registry, SITE } from './registry';
+import {
+  allRoutes,
+  hiddenPages,
+  HREFLANG,
+  INDEXING,
+  LOCALES,
+  pathOf,
+  registry,
+  SITE,
+} from './registry';
 
 test('"/" answers 301 → /en/ (no language auto-detection)', async ({ request }) => {
   const res = await request.get('/', {
@@ -50,6 +59,21 @@ test('robots.txt references the sitemap index; sitemaps list every page with alt
   }
 });
 
+test('pages that are not ready do not exist, and no page or sitemap mentions them', async ({
+  request,
+}) => {
+  const hiddenPaths = hiddenPages.flatMap((entry) => Object.values(entry.alternates));
+  expect(hiddenPaths.length).toBeGreaterThan(0);
+  for (const hidden of hiddenPaths) expect((await request.get(hidden)).status(), hidden).toBe(404);
+  const sitemaps = LOCALES.map((locale) => `/sitemap-${locale}.xml`);
+  const pages = allRoutes.map(({ entry, locale }) => pathOf(entry, locale));
+  for (const url of [...sitemaps, ...pages]) {
+    const text = await (await request.get(url)).text();
+    for (const hidden of hiddenPaths)
+      expect(text.includes(hidden), `${hidden} in ${url}`).toBe(false);
+  }
+});
+
 test('indexing switch: X-Robots-Tag header matches NEXT_PUBLIC_INDEXING', async ({ request }) => {
   const res = await request.get('/en/');
   if (INDEXING) expect(res.headers()['x-robots-tag']).toBeUndefined();
@@ -68,7 +92,7 @@ test('header is 72px and nav links point at the localized category slugs', async
   const hrefs = await page.$$eval('header nav:visible a', (els) =>
     els.map((e) => e.getAttribute('href')),
   );
-  expect(hrefs).toEqual(['/tr/oyunlar/', '/tr/bilmeceler/', '/tr/zeka-testi/']);
+  expect(hrefs).toEqual(['/tr/oyunlar/']);
 });
 
 test('active nav item is underlined on category pages', async ({ page }) => {

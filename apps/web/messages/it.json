@@ -30,11 +30,11 @@
   },
   "home": {
     "eyebrow": "Gratis · Senza registrazione · Senza download",
-    "lead": "Solitari, sudoku, cerca parole, indovinelli e un test del QI gratuito. Gioca subito nel browser, nella tua lingua.",
+    "lead": "Solitari, sudoku, crucipuzzle e un test di dattilografia. Gioca subito nel browser, nella tua lingua.",
     "ctaDaily": "Gioca la sfida di oggi",
     "ctaBrain": "Fai il test del QI gratuito",
     "catGamesTitle": "Carte, sudoku e altro",
-    "catGamesSub": "{count, plural, one {# gioco} other {# giochi}} · sfida il computer",
+    "catGamesSub": "{count, plural, one {# gioco} other {# giochi}} · tutti gratis",
     "catQuizTitle": "Indovinelli e quiz",
     "catQuizSub": "Cultura generale · bandiere · logica",
     "catBrainTitle": "Test gratuito in stile QI",
@@ -48,7 +48,7 @@
     "spiderSub": "1, 2 o 4 semi",
     "killer": "Killer Sudoku",
     "killerSub": "Medio · gabbie con somme",
-    "wordsearch": "Cerca parole",
+    "wordsearch": "Crucipuzzle",
     "wordsearchSub": "Temi · stampa",
     "typing": "Test di dattilografia",
     "typingSub": "Velocità · 1, 3 o 5 min",
@@ -61,7 +61,14 @@
     "streakNote": "Salvata su questo dispositivo. Nessun account.",
     "faq": "Domande frequenti",
     "catQuizTitleLevels": "{count, plural, one {# livello} other {# livelli}} di indovinelli",
-    "streakZero": "Inizia la tua serie oggi"
+    "streakZero": "Inizia la tua serie oggi",
+    "todayWordsearch": "Crucipuzzle · Medio",
+    "catSudoku": "Sudoku",
+    "catSudokuTitle": "Numeri e logica",
+    "catSudokuSub": "Una soluzione · note · aiuti",
+    "catCards": "Solitari",
+    "catCardsTitle": "Klondike e Spider",
+    "catCardsSub": "Ogni giorno una partita uguale per tutti"
   },
   "page": {
     "inSection": "In questa sezione",

@@ -3,7 +3,11 @@ import { DEFAULT_LOCALE, LOCALES } from '@mindorio/core';
 import routesJson from './routes.json';
 import type { LocaleRoute, RouteEntry } from './types';
 
-export const registry = routesJson as unknown as RouteEntry[];
+/** Every page in routes.json, also the ones that are not ready. Only the validator needs these. */
+export const allPages = routesJson as unknown as RouteEntry[];
+
+/** The pages of the site. A page with "ready": false is left out, so nothing can build or link it. */
+export const registry = allPages.filter((entry) => entry.ready !== false);
 
 /** Absolute path of a page, always prefixed and with a trailing slash. */
 export function routePath(locale: Locale, slug: string): string {
@@ -36,6 +40,9 @@ export function switchPath(
   if (!fallback) throw new Error(`${entry.id} has no ${locale} page and no fallback`);
   return pathOf(fallback, locale);
 }
+
+/** False for a page that is not ready. Ask this before linking to a page that may be hidden. */
+export const hasPage = (id: string): boolean => getEntryById(id) !== undefined;
 
 export function getEntryById(id: string, entries: RouteEntry[] = registry): RouteEntry | undefined {
   return entries.find((e) => e.id === id);
@@ -91,17 +98,17 @@ export function allStaticParams(entries: RouteEntry[] = registry): StaticParam[]
 export { DEFAULT_LOCALE };
 
 export interface SiteStats {
-  /** Number of game pages in the registry (one per game page, locale-independent). */
+  /** Number of game pages in this language. */
   games: number;
   /** Riddle levels: `engine.config.levels` of the riddles page (0 until the content exists). */
   riddleLevels: number;
 }
 
 /** Counts shown on the site. Derived from the registry — never hard-coded in components. */
-export function getSiteStats(entries: RouteEntry[] = registry): SiteStats {
+export function getSiteStats(locale: Locale, entries: RouteEntry[] = registry): SiteStats {
   const levels = entries.find((e) => e.type === 'quiz')?.engine?.config['levels'];
   return {
-    games: entries.filter((e) => e.type === 'game').length,
+    games: entries.filter((e) => e.type === 'game' && hasLocale(e, locale)).length,
     riddleLevels: typeof levels === 'number' && levels > 0 ? Math.floor(levels) : 0,
   };
 }

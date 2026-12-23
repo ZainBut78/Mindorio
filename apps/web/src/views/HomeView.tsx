@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { getSiteStats, getText, routeFor } from '@mindorio/content';
+import { getSiteStats, getText, hasPage, routeFor } from '@mindorio/content';
 import { organizationJsonLd, websiteJsonLd } from '@mindorio/seo';
 import { Button, Label, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -23,7 +23,46 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   const { text } = getText(locale, entry.id);
   const route = routeFor(entry, locale);
   // Counts come from the route registry / content config, never typed into copy.
-  const stats = getSiteStats();
+  const stats = getSiteStats(locale);
+
+  // There is room for three. Sudoku and solitaire fill the places of hubs that are not ready.
+  const categories = [
+    {
+      id: 'hub-games',
+      label: c('nav.games'),
+      title: t('catGamesTitle'),
+      sub: t('catGamesSub', { count: stats.games }),
+    },
+    {
+      id: 'hub-quiz',
+      label: c('nav.quiz'),
+      title:
+        stats.riddleLevels > 0
+          ? t('catQuizTitleLevels', { count: stats.riddleLevels })
+          : t('catQuizTitle'),
+      sub: t('catQuizSub'),
+    },
+    {
+      id: 'hub-brain',
+      label: `${c('nav.brain')} · ${t('beta')}`,
+      title: t('catBrainTitle'),
+      sub: t('catBrainSub'),
+    },
+    {
+      id: 'game-sudoku',
+      label: t('catSudoku'),
+      title: t('catSudokuTitle'),
+      sub: t('catSudokuSub'),
+    },
+    {
+      id: 'game-klondike',
+      label: t('catCards'),
+      title: t('catCardsTitle'),
+      sub: t('catCardsSub'),
+    },
+  ]
+    .filter(({ id }) => hasPage(id))
+    .slice(0, 3);
 
   const popular = [
     { key: 'klondike', href: pageHref('game-klondike', locale), thumb: <KlondikeThumb /> },
@@ -53,7 +92,11 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
             <Button variant="gold" href={dailyHref('game-spider', locale)}>
               {t('ctaDaily')}
             </Button>
-            <Button href={pageHref('hub-brain', locale)}>{t('ctaBrain')}</Button>
+            {hasPage('hub-brain') ? (
+              <Button href={pageHref('hub-brain', locale)}>{t('ctaBrain')}</Button>
+            ) : (
+              <Button href={pageHref('hub-games', locale)}>{t('seeAll')}</Button>
+            )}
           </div>
         </div>
         <div aria-hidden="true" className="hidden shrink-0 -rotate-4 gap-2 md:flex">
@@ -65,42 +108,18 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
       </section>
 
       <section className="grid gap-3.5 sm:grid-cols-3">
-        <Panel
-          as="a"
-          href={pageHref('hub-games', locale)}
-          className="flex flex-col gap-1 px-[1.125rem] py-4"
-        >
-          <Label>{c('nav.games')}</Label>
-          <span className="font-serif text-xl font-bold text-text">{t('catGamesTitle')}</span>
-          <span className="text-[0.8125rem] text-muted">
-            {t('catGamesSub', { count: stats.games })}
-          </span>
-        </Panel>
-        <Panel
-          as="a"
-          href={pageHref('hub-quiz', locale)}
-          className="flex flex-col gap-1 px-[1.125rem] py-4"
-        >
-          <Label>{c('nav.quiz')}</Label>
-          <span className="font-serif text-xl font-bold text-text">
-            {stats.riddleLevels > 0
-              ? t('catQuizTitleLevels', { count: stats.riddleLevels })
-              : t('catQuizTitle')}
-          </span>
-          <span className="text-[0.8125rem] text-muted">{t('catQuizSub')}</span>
-        </Panel>
-        <Panel
-          as="a"
-          href={pageHref('hub-brain', locale)}
-          highlight
-          className="flex flex-col gap-1 px-[1.125rem] py-4"
-        >
-          <Label>
-            {c('nav.brain')} · {t('beta')}
-          </Label>
-          <span className="font-serif text-xl font-bold text-text">{t('catBrainTitle')}</span>
-          <span className="text-[0.8125rem] text-muted">{t('catBrainSub')}</span>
-        </Panel>
+        {categories.map(({ id, label, title, sub }) => (
+          <Panel
+            key={id}
+            as="a"
+            href={pageHref(id, locale)}
+            className="flex flex-col gap-1 px-[1.125rem] py-4"
+          >
+            <Label>{label}</Label>
+            <span className="font-serif text-xl font-bold text-text">{title}</span>
+            <span className="text-[0.8125rem] text-muted">{sub}</span>
+          </Panel>
+        ))}
       </section>
 
       <section className="flex flex-col gap-3.5">

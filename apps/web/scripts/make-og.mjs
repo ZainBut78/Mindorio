@@ -18,7 +18,7 @@ p{font:600 28px system-ui,Segoe UI,sans-serif;color:#bfb39a;margin:0;letter-spac
 .c{width:130px;height:182px;background:#fffaf0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6);color:#1b1b1b;font:700 38px system-ui,sans-serif;padding:12px 14px;position:relative}
 .c.r{color:#b8262a}.c span{position:absolute;right:14px;bottom:8px;font-size:64px}
 </style><div class="brand">MINDORIO</div><h1>Classic mind games, beautifully made.</h1>
-<p><span class="gold">Free</span> · Solitaire · Sudoku · Word search · Riddles · Brain test</p>
+<p><span class="gold">Free</span> · Solitaire · Sudoku · Word search · Typing test</p>
 <div class="cards">${card('A', '♠︎', false)}${card('K', '♥︎', true)}${card('Q', '♦︎', true)}</div>`;
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });

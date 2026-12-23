@@ -30,11 +30,11 @@
   },
   "home": {
     "eyebrow": "Za darmo · Bez rejestracji · Bez pobierania",
-    "lead": "Pasjanse, sudoku, wykreślanki, zagadki i darmowy test IQ. Graj od razu w przeglądarce, w swoim języku.",
+    "lead": "Pasjanse, sudoku, wykreślanka i test szybkości pisania. Graj od razu w przeglądarce, w swoim języku.",
     "ctaDaily": "Zagraj w dzisiejsze wyzwanie",
     "ctaBrain": "Zrób darmowy test IQ",
     "catGamesTitle": "Karty, sudoku i więcej",
-    "catGamesSub": "{count, plural, one {# gra} few {# gry} many {# gier} other {# gry}} · graj z komputerem",
+    "catGamesSub": "{count, plural, one {# gra} few {# gry} many {# gier} other {# gry}} · za darmo",
     "catQuizTitle": "Zagadki i quizy",
     "catQuizSub": "Wiedza ogólna · flagi · logika",
     "catBrainTitle": "Darmowy test w stylu IQ",
@@ -61,7 +61,14 @@
     "streakNote": "Zapisana na tym urządzeniu. Bez konta.",
     "faq": "Najczęstsze pytania",
     "catQuizTitleLevels": "{count, plural, one {# poziom} few {# poziomy} many {# poziomów} other {# poziomu}} zagadek",
-    "streakZero": "Zacznij swoją serię dziś"
+    "streakZero": "Zacznij swoją serię dziś",
+    "todayWordsearch": "Wykreślanka · Średnia",
+    "catSudoku": "Sudoku",
+    "catSudokuTitle": "Liczby i logika",
+    "catSudokuSub": "Jedno rozwiązanie · notatki · podpowiedzi",
+    "catCards": "Pasjanse",
+    "catCardsTitle": "Klondike i Pająk",
+    "catCardsSub": "Codziennie nowe rozdanie dla wszystkich"
   },
   "page": {
     "inSection": "W tej sekcji",

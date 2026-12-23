@@ -1,44 +1,69 @@
 {
   "home": {
-    "lead": "Mindorio is a free home for classic mind games: solitaire and card games, sudoku and number puzzles, word games, quizzes, riddles and a free IQ-style brain test. Everything runs in your browser, in your own language.",
+    "lead": "Mindorio is a quiet place for the games people have played for generations: solitaire, sudoku, word search, Color Lines and a typing test. Everything runs in your browser, and everything is free.",
     "sections": [
       {
-        "h2": "Why Mindorio",
+        "h2": "Sit down and play",
         "paragraphs": [
-          "We build the games people have enjoyed for generations and keep them calm, fast and easy to read. There is nothing to install and no account to create: open a game and play.",
-          "Your progress, settings and streak are saved on your own device. We do not ask for your email, and the brain test never asks for payment."
+          "There is nothing to install and no account to create. Open a game and the first board is already there. The letters and cards are large, and the “Large text” button makes everything a size bigger.",
+          "Games work with a mouse, a finger or a keyboard. Every colour in Color Lines also has its own symbol, so you never depend on colour alone."
         ]
       },
       {
-        "h2": "What you can play",
+        "h2": "Which game suits you today?",
         "paragraphs": [
-          "Pick a card game such as Klondike Solitaire, work through a sudoku, hunt for words, or test yourself with riddles of increasing difficulty. Every day there is a fresh challenge shared by all players, so you can compare how you did."
+          "For five calm minutes, take a word search or an easy round of solitaire with one suit. If you want to think harder, try Killer Sudoku, where small sums replace most of the starting digits. The typing test is good for a short break: one minute, and you know how fast you are.",
+          "Not sure? Start with today’s challenge. Everybody who opens it on the same day gets the same cards or the same grid, so you can compare your result with a friend."
+        ]
+      },
+      {
+        "h2": "Your games stay with you",
+        "paragraphs": [
+          "When you close the page in the middle of a game, it waits for you on the same device. Your best results and your streak are kept there too. A day counts for the streak when you finish at least one game, won or lost."
         ]
       }
     ],
     "faq": [
       {
         "q": "Is Mindorio really free?",
-        "a": "Yes. All games and the brain test are free to play. The site is supported by advertising, and we keep ads out of the way of the game."
+        "a": "Yes, every game is free, and you do not have to sign up."
       },
       {
-        "q": "Do I need to create an account?",
-        "a": "No. Your streak and settings are stored on your device, so there is nothing to sign up for."
+        "q": "Can I play on my phone?",
+        "a": "Yes. The boards are made to fit small screens, and you can play with one finger."
       },
       {
         "q": "Which languages are available?",
-        "a": "English, Turkish, Italian, Polish and Brazilian Portuguese. Use the language switcher in the header to change language at any time."
+        "a": "English, Turkish, Italian, Polish and Brazilian Portuguese. You can change the language in the menu at the top of every page."
       }
     ]
   },
   "hub-games": {
-    "lead": "Classic card games, puzzles and word games, free to play in your browser. Choose a game below and start playing straight away.",
+    "lead": "All our games on one page. Pick one and it opens at once: no account, no download, nothing to pay.",
     "sections": [
       {
-        "h2": "How our games work",
+        "h2": "Four kinds of games",
         "paragraphs": [
-          "Each game has clear rules, unlimited undo where the rules allow it, and a daily challenge so everyone plays the same deal. Games are designed to be readable on phones and tablets as well as on large screens."
+          "Card games: Klondike is the solitaire most people know, and Spider is the one to try when you want a longer game. Number puzzles: classic sudoku in several levels, and Killer Sudoku with sums.",
+          "Word games: word search with ten themes, which you can also print. Quick games: Color Lines, where you play for a high score, and the typing test with one, three or five minutes."
         ]
+      },
+      {
+        "h2": "The same in every game",
+        "paragraphs": [
+          "Board games have Undo, a hint for when you are stuck, and a pause button. Your game is saved on your device after each move. You choose the colour of the table: red, green or navy.",
+          "Most games also have a daily challenge, which gives every player the same start. When a game is over, we suggest two others, so you can go on or stop there."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which game is best for beginners?",
+        "a": "Word search and Color Lines take a minute to learn. For cards, start with Spider and one suit."
+      },
+      {
+        "q": "Can every solitaire game be won?",
+        "a": "No. The cards are shuffled at random, and some deals have no way out. Start a new game when nothing moves any more."
       }
     ]
   },

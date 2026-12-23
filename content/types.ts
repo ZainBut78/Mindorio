@@ -32,6 +32,11 @@ export interface EngineRef {
 export interface RouteEntry {
   id: string;
   type: RouteType;
+  /**
+   * The switch for a page that is not ready: `false` means no page, no sitemap, no hreflang and no
+   * links. Delete the line (or write `true`) to bring the page back.
+   */
+  ready?: boolean;
   /** Parent route id (breadcrumbs, hub listings). Absent only for the home route. */
   parent?: string;
   /** Required for game / quiz / brain pages, forbidden elsewhere. */
