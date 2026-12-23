@@ -52,9 +52,16 @@ export interface RouteEntry {
   fallback?: string;
 }
 
+export interface TextTable {
+  head: string[];
+  rows: string[][];
+}
+
 export interface TextSection {
   h2: string;
   paragraphs: string[];
+  /** Shown below the paragraphs. */
+  table?: TextTable;
 }
 
 export interface FaqItem {

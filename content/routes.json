@@ -1126,35 +1126,35 @@
     "locales": {
       "en": {
         "slug": "privacy-policy",
-        "title": "Privacy Policy – How Mindorio Handles Your Data | Mindorio",
-        "description": "Mindorio’s privacy policy: what is stored on your device, what anonymous data we collect, and how advertising partners may use cookies.",
+        "title": "Privacy Policy – What Mindorio Stores and What It Does Not",
+        "description": "Mindorio has no accounts and no tracking. Read what stays on your device, what our host Cloudflare receives, and which rights you have over your data.",
         "h1": "Privacy policy"
       },
       "tr": {
         "slug": "gizlilik-politikasi",
-        "title": "Gizlilik Politikası – Mindorio Verilerinizi Nasıl Kullanır | Mindorio",
-        "description": "Mindorio gizlilik politikası: cihazınızda neler saklanır, hangi anonim verileri topluyoruz ve reklam ortakları çerezleri nasıl kullanabilir.",
+        "title": "Gizlilik Politikası – Mindorio Neyi Saklar, Neyi Saklamaz",
+        "description": "Mindorio’da üyelik ve takip yoktur. Cihazınızda neyin kaldığını, Cloudflare’in hangi verileri aldığını ve KVKK kapsamındaki haklarınızı okuyun.",
         "h1": "Gizlilik politikası",
         "translation": "todo"
       },
       "it": {
         "slug": "informativa-sulla-privacy",
-        "title": "Informativa sulla Privacy – Come Mindorio Usa i Tuoi Dati",
-        "description": "L’informativa sulla privacy di Mindorio: cosa viene salvato sul tuo dispositivo, quali dati anonimi raccogliamo e come i partner pubblicitari usano i cookie.",
+        "title": "Informativa sulla Privacy – Cosa Salva Mindorio e Cosa No",
+        "description": "Mindorio non ha account e non ti traccia. Leggi cosa resta sul tuo dispositivo, quali dati riceve Cloudflare e quali diritti hai sui tuoi dati.",
         "h1": "Informativa sulla privacy",
         "translation": "todo"
       },
       "pl": {
         "slug": "polityka-prywatnosci",
-        "title": "Polityka Prywatności – Jak Mindorio Traktuje Twoje Dane | Mindorio",
-        "description": "Polityka prywatności Mindorio: co zapisujemy na Twoim urządzeniu, jakie anonimowe dane zbieramy i jak partnerzy reklamowi mogą używać plików cookie.",
+        "title": "Polityka Prywatności – Co Mindorio Zapisuje, a Czego Nie",
+        "description": "Mindorio nie ma kont i nikogo nie śledzi. Sprawdź, co zostaje na Twoim urządzeniu, jakie dane otrzymuje Cloudflare i jakie prawa Ci przysługują.",
         "h1": "Polityka prywatności",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "politica-de-privacidade",
-        "title": "Política de Privacidade – Como o Mindorio Trata Seus Dados | Mindorio",
-        "description": "A política de privacidade do Mindorio: o que fica salvo no seu dispositivo, quais dados anônimos coletamos e como parceiros de anúncios usam cookies.",
+        "title": "Política de Privacidade – O que o Mindorio Guarda ou Não",
+        "description": "O Mindorio não tem contas nem rastreamento. Leia o que fica no seu aparelho, quais dados a Cloudflare recebe e quais são os seus direitos pela LGPD.",
         "h1": "Política de privacidade",
         "translation": "todo"
       }
@@ -1174,35 +1174,35 @@
     "locales": {
       "en": {
         "slug": "cookie-policy",
-        "title": "Cookie Policy – Cookies and Local Storage on Mindorio",
-        "description": "How Mindorio uses cookies and your browser’s local storage for settings, game progress and, once enabled, advertising and measurement.",
+        "title": "Cookie Policy – Every Entry Mindorio Saves in Your Browser",
+        "description": "Mindorio sets no cookies today. This page lists every entry that the site saves in your browser, what each one is for, and how you can delete them.",
         "h1": "Cookie policy"
       },
       "tr": {
         "slug": "cerez-politikasi",
-        "title": "Çerez Politikası – Mindorio’da Çerezler ve Yerel Depolama",
-        "description": "Mindorio’nun ayarlar, oyun ilerlemesi ve etkinleştirildiğinde reklam ile ölçüm için çerezleri ve tarayıcı yerel depolamasını nasıl kullandığı.",
+        "title": "Çerez Politikası – Tarayıcınıza Kaydedilen Her Şey",
+        "description": "Mindorio bugün çerez kullanmıyor. Sitenin tarayıcınıza kaydettiği bütün bilgileri, ne işe yaradıklarını ve nasıl silineceklerini bu sayfada bulun.",
         "h1": "Çerez politikası",
         "translation": "todo"
       },
       "it": {
         "slug": "cookie-policy",
-        "title": "Cookie Policy – Cookie e Archiviazione Locale su Mindorio",
-        "description": "Come Mindorio usa i cookie e l’archiviazione locale del browser per impostazioni, progressi di gioco e, quando attivati, pubblicità e misurazioni.",
+        "title": "Cookie Policy – Tutto Ciò che Mindorio Salva nel Browser",
+        "description": "Oggi Mindorio non usa cookie. Qui trovi l’elenco completo di ciò che il sito salva nel tuo browser, a che cosa serve ogni voce e come cancellarla.",
         "h1": "Cookie policy",
         "translation": "todo"
       },
       "pl": {
         "slug": "polityka-cookies",
-        "title": "Polityka Cookies – Pliki Cookie i Pamięć Lokalna w Mindorio",
-        "description": "Jak Mindorio wykorzystuje pliki cookie i pamięć lokalną przeglądarki do ustawień, postępów w grach oraz, po włączeniu, reklam i pomiarów.",
+        "title": "Polityka Cookies – Wszystko, Co Zapisujemy w Przeglądarce",
+        "description": "Mindorio nie używa dziś plików cookie. Tu znajdziesz pełną listę danych zapisywanych w przeglądarce, ich przeznaczenie i sposób ich usunięcia.",
         "h1": "Polityka cookies",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "politica-de-cookies",
-        "title": "Política de Cookies – Cookies e Armazenamento Local no Mindorio",
-        "description": "Como o Mindorio usa cookies e o armazenamento local do navegador para configurações, progresso nos jogos e, quando ativados, anúncios e medições.",
+        "title": "Política de Cookies – Tudo o que Salvamos no Navegador",
+        "description": "Hoje o Mindorio não usa cookies. Veja aqui a lista completa do que o site salva no seu navegador, para que serve cada item e como apagar tudo.",
         "h1": "Política de cookies",
         "translation": "todo"
       }
@@ -1222,35 +1222,35 @@
     "locales": {
       "en": {
         "slug": "terms-of-service",
-        "title": "Terms of Service – Using Mindorio | Mindorio",
-        "description": "The terms for using Mindorio: free-to-play games and tests provided as is, acceptable use, intellectual property and how to reach us.",
+        "title": "Terms of Service – The Rules for Using Mindorio",
+        "description": "The rules for using Mindorio in plain words: free games for personal use, what is not allowed, what we cannot guarantee and who owns the content.",
         "h1": "Terms of service"
       },
       "tr": {
         "slug": "kullanim-kosullari",
-        "title": "Kullanım Koşulları – Mindorio’yu Kullanma Şartları | Mindorio",
-        "description": "Mindorio’yu kullanma koşulları: olduğu gibi sunulan ücretsiz oyun ve testler, kabul edilebilir kullanım, fikri mülkiyet ve bize ulaşma yolları.",
+        "title": "Kullanım Koşulları – Mindorio’yu Kullanma Kuralları",
+        "description": "Mindorio’yu kullanma kuralları sade bir dille: kişisel kullanım için ücretsiz oyunlar, izin verilmeyen davranışlar, sorumluluk ve içerik hakları.",
         "h1": "Kullanım koşulları",
         "translation": "todo"
       },
       "it": {
         "slug": "termini-di-servizio",
-        "title": "Termini di Servizio – Condizioni d’Uso di Mindorio | Mindorio",
-        "description": "Le condizioni per usare Mindorio: giochi e test gratuiti forniti così come sono, uso consentito, proprietà intellettuale e come contattarci.",
+        "title": "Termini di Servizio – Le Regole per Usare Mindorio",
+        "description": "Le regole di Mindorio in parole semplici: giochi gratuiti per uso personale, che cosa non è permesso, che cosa non garantiamo e di chi è il contenuto.",
         "h1": "Termini di servizio",
         "translation": "todo"
       },
       "pl": {
         "slug": "regulamin",
-        "title": "Regulamin Serwisu – Zasady Korzystania z Mindorio | Mindorio",
-        "description": "Zasady korzystania z Mindorio: darmowe gry i testy udostępniane w stanie takim, jakim są, dozwolone użycie, własność intelektualna i kontakt.",
+        "title": "Regulamin Serwisu – Zasady Korzystania z Mindorio",
+        "description": "Zasady Mindorio prostym językiem: darmowe gry do użytku osobistego, czego nie wolno robić, czego nie możemy zagwarantować i do kogo należą treści.",
         "h1": "Regulamin serwisu",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "termos-de-uso",
-        "title": "Termos de Uso – Condições para Usar o Mindorio | Mindorio",
-        "description": "As regras para usar o Mindorio: jogos e testes gratuitos oferecidos como estão, uso aceitável, propriedade intelectual e como falar conosco.",
+        "title": "Termos de Uso – As Regras para Usar o Mindorio",
+        "description": "As regras do Mindorio em linguagem simples: jogos grátis para uso pessoal, o que não é permitido, o que não garantimos e de quem é o conteúdo.",
         "h1": "Termos de uso",
         "translation": "todo"
       }
@@ -1270,35 +1270,35 @@
     "locales": {
       "en": {
         "slug": "about",
-        "title": "About Mindorio – Free Classic Mind Games for Everyone",
-        "description": "Mindorio is a free, multilingual home for classic mind games: card games, puzzles, word games, quizzes and a free brain test. Learn what we stand for.",
+        "title": "About Mindorio – Who Makes the Site and Its Puzzles",
+        "description": "Who makes Mindorio, how our sudoku, word search and card games are made and checked, and how you can tell us about a mistake that you have found.",
         "h1": "About Mindorio"
       },
       "tr": {
         "slug": "hakkimizda",
-        "title": "Mindorio Hakkında – Herkes İçin Ücretsiz Klasik Zeka Oyunları",
-        "description": "Mindorio; kart oyunları, bulmacalar, kelime oyunları, quizler ve ücretsiz zeka testi sunan çok dilli, ücretsiz bir klasik zeka oyunları sitesidir.",
+        "title": "Mindorio Hakkında – Siteyi ve Bulmacaları Kim Yapıyor?",
+        "description": "Mindorio’yu kim yapıyor, sudoku, kelime avı ve kart oyunları nasıl hazırlanıp kontrol ediliyor, bulduğunuz bir hatayı bize nasıl bildirebilirsiniz?",
         "h1": "Mindorio hakkında",
         "translation": "todo"
       },
       "it": {
         "slug": "chi-siamo",
-        "title": "Chi Siamo – Mindorio, Giochi Mentali Classici per Tutti",
-        "description": "Mindorio è una casa gratuita e multilingue per i giochi mentali classici: carte, rompicapi, giochi di parole, quiz e un test del QI gratuito.",
+        "title": "Chi Siamo – Chi Crea Mindorio e i Suoi Giochi",
+        "description": "Chi c’è dietro Mindorio, come nascono e come vengono controllati sudoku, crucipuzzle e solitari, e come puoi segnalarci un errore che hai trovato.",
         "h1": "Chi siamo",
         "translation": "todo"
       },
       "pl": {
         "slug": "o-nas",
-        "title": "O Mindorio – Darmowe Klasyczne Gry Logiczne dla Każdego",
-        "description": "Mindorio to darmowy, wielojęzyczny dom klasycznych gier logicznych: gry karciane, łamigłówki, gry słowne, quizy i darmowy test IQ.",
+        "title": "O Mindorio – Kto Tworzy Stronę i Łamigłówki",
+        "description": "Kto tworzy Mindorio, jak powstają i jak są sprawdzane nasze sudoku, wykreślanki i pasjanse oraz jak możesz zgłosić nam błąd, który udało Ci się znaleźć.",
         "h1": "O Mindorio",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "sobre",
-        "title": "Sobre o Mindorio – Jogos Mentais Clássicos Grátis para Todos",
-        "description": "O Mindorio é um lar gratuito e multilíngue para jogos mentais clássicos: cartas, quebra-cabeças, jogos de palavras, quizzes e um teste de QI grátis.",
+        "title": "Sobre o Mindorio – Quem Faz o Site e os Jogos",
+        "description": "Quem faz o Mindorio, como nossos sudokus, caça-palavras e jogos de paciência são criados e conferidos, e como avisar sobre um erro que você encontrou.",
         "h1": "Sobre o Mindorio",
         "translation": "todo"
       }
@@ -1318,35 +1318,35 @@
     "locales": {
       "en": {
         "slug": "contact",
-        "title": "Contact Mindorio – Questions, Feedback and Bug Reports",
-        "description": "Get in touch with the Mindorio team for questions, feedback, bug reports or partnership enquiries. We read every message.",
+        "title": "Contact Mindorio – Questions, Ideas and Mistakes",
+        "description": "Write to Mindorio with a question, an idea or a mistake that you have found. Here is our email address and what helps us to answer you quickly.",
         "h1": "Contact us"
       },
       "tr": {
         "slug": "iletisim",
-        "title": "Mindorio ile İletişim – Sorular, Geri Bildirim ve Hata Bildirimi",
-        "description": "Sorular, geri bildirim, hata bildirimi veya iş birliği teklifleri için Mindorio ekibiyle iletişime geçin. Her mesajı okuyoruz.",
+        "title": "Mindorio İletişim – Sorular, Öneriler ve Hatalar",
+        "description": "Bir sorunuz, öneriniz ya da bulduğunuz bir hata mı var? E-posta adresimizi ve size daha çabuk yanıt vermemize yardımcı olan bilgileri burada bulun.",
         "h1": "Bize ulaşın",
         "translation": "todo"
       },
       "it": {
         "slug": "contatti",
-        "title": "Contatta Mindorio – Domande, Feedback e Segnalazione di Errori",
-        "description": "Mettiti in contatto con il team di Mindorio per domande, feedback, segnalazioni di errori o proposte di collaborazione. Leggiamo ogni messaggio.",
+        "title": "Contatta Mindorio – Domande, Idee ed Errori",
+        "description": "Scrivi a Mindorio per una domanda, un’idea o un errore che hai trovato. Qui ci sono il nostro indirizzo email e le informazioni che ci aiutano.",
         "h1": "Contattaci",
         "translation": "todo"
       },
       "pl": {
         "slug": "kontakt",
-        "title": "Kontakt z Mindorio – Pytania, Opinie i Zgłaszanie Błędów",
-        "description": "Skontaktuj się z zespołem Mindorio w sprawie pytań, opinii, zgłoszeń błędów lub współpracy. Czytamy każdą wiadomość.",
+        "title": "Kontakt z Mindorio – Pytania, Pomysły i Błędy",
+        "description": "Masz pytanie albo pomysł, a może coś nie działa? Tutaj znajdziesz nasz adres e-mail i wskazówki, co napisać, żebyśmy mogli szybko pomóc.",
         "h1": "Skontaktuj się z nami",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "contato",
-        "title": "Fale com o Mindorio – Dúvidas, Sugestões e Relatos de Erros",
-        "description": "Entre em contato com a equipe do Mindorio para dúvidas, sugestões, relatos de erros ou propostas de parceria. Lemos todas as mensagens.",
+        "title": "Fale com o Mindorio – Dúvidas, Ideias e Erros",
+        "description": "Escreva para o Mindorio com uma dúvida, uma ideia ou um erro que você encontrou. Aqui estão nosso e-mail e as informações que mais nos ajudam.",
         "h1": "Fale conosco",
         "translation": "todo"
       }
@@ -1366,35 +1366,35 @@
     "locales": {
       "en": {
         "slug": "licenses",
-        "title": "Open-Source Licenses – Software and Fonts Used by Mindorio",
-        "description": "The open-source libraries and fonts that power Mindorio, with their licenses. Thank you to everyone who builds and shares free software.",
+        "title": "Open-Source Licenses – Software and Fonts We Use",
+        "description": "The open-source software and the fonts behind Mindorio, each with its license. Thank you to everyone who builds free software and shares it.",
         "h1": "Open-source licenses"
       },
       "tr": {
         "slug": "lisanslar",
-        "title": "Açık Kaynak Lisansları – Mindorio’da Kullanılan Yazılımlar",
-        "description": "Mindorio’yu çalıştıran açık kaynak kütüphaneler ve yazı tipleri, lisanslarıyla birlikte. Özgür yazılım üretip paylaşan herkese teşekkürler.",
+        "title": "Açık Kaynak Lisansları – Kullandığımız Yazılımlar",
+        "description": "Mindorio’nun arkasındaki açık kaynak yazılımlar ve yazı tipleri, lisanslarıyla birlikte. Özgür yazılım üreten ve paylaşan herkese teşekkür ederiz.",
         "h1": "Açık kaynak lisansları",
         "translation": "todo"
       },
       "it": {
         "slug": "licenze",
-        "title": "Licenze Open Source – Software e Font Usati da Mindorio",
-        "description": "Le librerie open source e i font che fanno funzionare Mindorio, con le relative licenze. Grazie a chi crea e condivide software libero.",
+        "title": "Licenze Open Source – Software e Font che Usiamo",
+        "description": "Il software open source e i font dietro a Mindorio, ognuno con la sua licenza. Grazie a tutte le persone che creano software libero e lo condividono.",
         "h1": "Licenze open source",
         "translation": "todo"
       },
       "pl": {
         "slug": "licencje",
-        "title": "Licencje Open Source – Oprogramowanie i Czcionki w Mindorio",
-        "description": "Biblioteki open source i czcionki, na których działa Mindorio, wraz z licencjami. Dziękujemy każdemu, kto tworzy i udostępnia wolne oprogramowanie.",
+        "title": "Licencje Open Source – Programy i Czcionki w Mindorio",
+        "description": "Oprogramowanie open source i czcionki, dzięki którym działa Mindorio, razem z licencjami. Dziękujemy wszystkim, którzy tworzą wolne programy.",
         "h1": "Licencje open source",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "licencas",
-        "title": "Licenças de Código Aberto – Software e Fontes Usados pelo Mindorio",
-        "description": "As bibliotecas de código aberto e as fontes que fazem o Mindorio funcionar, com suas licenças. Obrigado a quem cria e compartilha software livre.",
+        "title": "Licenças de Código Aberto – Programas e Fontes",
+        "description": "Os programas de código aberto e as fontes por trás do Mindorio, cada um com sua licença. Obrigado a todas as pessoas que criam software livre.",
         "h1": "Licenças de código aberto",
         "translation": "todo"
       }

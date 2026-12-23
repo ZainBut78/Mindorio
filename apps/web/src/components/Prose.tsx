@@ -1,4 +1,47 @@
-import type { PageText } from '@mindorio/content';
+import { CONTACT_EMAIL, type PageText, type TextTable } from '@mindorio/content';
+
+/** A paragraph in which our email address is a link. */
+function Paragraph({ text }: { text: string }) {
+  const [before, after] = text.split(CONTACT_EMAIL);
+  if (after === undefined) return <p>{text}</p>;
+  return (
+    <p>
+      {before}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      {after}
+    </p>
+  );
+}
+
+function Table({ table }: { table: TextTable }) {
+  return (
+    <table className="w-full max-w-3xl text-left text-[0.9375rem]">
+      <thead>
+        <tr className="border-b border-border-strong text-text">
+          {table.head.map((name) => (
+            <th key={name} scope="col" className="py-2 pr-4">
+              {name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map(([name, ...cells]) => (
+          <tr key={name} className="border-b border-border align-top">
+            <th scope="row" className="py-2 pr-4 font-semibold text-text">
+              {name}
+            </th>
+            {cells.map((cell) => (
+              <td key={cell} className="py-2 pr-4">
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 /** Page body copy as plain, crawlable HTML (sections + FAQ). Never rendered client-side. */
 export function Prose({ text, faqHeading }: { text: PageText; faqHeading: string }) {
@@ -8,8 +51,9 @@ export function Prose({ text, faqHeading }: { text: PageText; faqHeading: string
         <section key={s.h2} className="flex flex-col gap-2">
           <h2 className="font-serif text-[1.375rem] text-text">{s.h2}</h2>
           {s.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+            <Paragraph key={p} text={p} />
           ))}
+          {s.table ? <Table table={s.table} /> : null}
         </section>
       ))}
       {text.faq && text.faq.length > 0 && (

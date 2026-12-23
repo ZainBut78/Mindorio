@@ -302,5 +302,254 @@
         "a": "Tak, na tym urządzeniu, osobno dla każdego czasu. Konto nie jest potrzebne."
       }
     ]
+  },
+  "legal-privacy": {
+    "lead": "Mindorio prowadzi {owner}. Chcemy wiedzieć o Tobie jak najmniej: nie ma tu kont, a Twoje gry zostają na Twoim urządzeniu. Ostatnia zmiana: {date}.",
+    "sections": [
+      {
+        "h2": "Kto jest administratorem danych",
+        "paragraphs": [
+          "O tym, jak używane są dane osobowe na tej stronie, decyduje {owner}. W każdej sprawie dotyczącej prywatności napisz na adres {email}."
+        ]
+      },
+      {
+        "h2": "Co zostaje na Twoim urządzeniu",
+        "paragraphs": [
+          "Strona zapisuje ustawienia, rozpoczęte gry, najlepsze wyniki i Twoją serię w pamięci lokalnej przeglądarki. Te dane nie są do nas wysyłane i nie możemy ich zobaczyć. Pełną listę znajdziesz w polityce cookies.",
+          "Mindorio nie używa dziś plików cookie. Nie prowadzimy statystyk odwiedzin i nikogo nie śledzimy. Czcionki i pliki gier pochodzą z tej strony, a nie od innych firm."
+        ]
+      },
+      {
+        "h2": "Hosting i logi serwera",
+        "paragraphs": [
+          "Strona działa na serwerach Cloudflare. Gdy przeglądarka prosi o stronę, Cloudflare otrzymuje dane techniczne, tak jak każdy serwer: Twój adres IP, godzinę, adres strony i rodzaj przeglądarki. Są potrzebne, aby dostarczyć stronę i powstrzymać ataki. Podstawą prawną jest nasz prawnie uzasadniony interes, czyli sprawna i bezpieczna strona.",
+          "Cloudflare ma serwery w wielu krajach, więc te dane mogą być przetwarzane także poza Unią Europejską. Jak je chroni i jak długo przechowuje, wyjaśnia jego własna polityka prywatności."
+        ]
+      },
+      {
+        "h2": "Gdy do nas piszesz",
+        "paragraphs": [
+          "Jeśli wyślesz nam e-mail, otrzymamy Twój adres i treść wiadomości. Używamy ich tylko po to, by odpowiedzieć, i usuwamy je, gdy nie są już potrzebne. Nasza firma ma siedzibę w Pakistanie, więc tam czytamy wiadomości."
+        ]
+      },
+      {
+        "h2": "Reklamy",
+        "paragraphs": [
+          "Teraz w Mindorio nie ma reklam. Gdy zaczniemy je pokazywać, partner taki jak Google może używać plików cookie lub podobnych danych, aby dobierać i liczyć reklamy. Najpierw zmienimy tę stronę. Tam, gdzie prawo wymaga zgody, nic z tego nie ruszy bez Twojego „tak”, a odmowa też będzie możliwa."
+        ]
+      },
+      {
+        "h2": "Twoje prawa",
+        "paragraphs": [
+          "Chroni Cię RODO w Unii Europejskiej, UK GDPR w Wielkiej Brytanii, KVKK w Turcji i LGPD w Brazylii. Możesz zapytać, jakie dane o Tobie mamy, dostać ich kopię, poprawić je lub usunąć. Możesz też żądać ograniczenia ich użycia, wnieść sprzeciw i w każdej chwili wycofać zgodę.",
+          "Wystarczy e-mail na adres {email}. Nic to nie kosztuje. Możemy zadać Ci pytanie, by upewnić się, że dane naprawdę są Twoje. Masz także prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych lub do urzędu w swoim kraju."
+        ]
+      },
+      {
+        "h2": "Jak usunąć swoje dane",
+        "paragraphs": [
+          "Dane na urządzeniu: otwórz ustawienia przeglądarki, znajdź dane tej strony i usuń je. Gry, wyniki i ustawienia znikną, a my nie możemy ich przywrócić.",
+          "E-maile wysłane do nas: napisz na {email}, a je usuniemy."
+        ]
+      },
+      {
+        "h2": "Dzieci",
+        "paragraphs": [
+          "Gry są odpowiednie dla każdego wieku. Nigdy nie pytamy o imię, wiek ani adres. Jeśli sądzisz, że dziecko wysłało nam e-mailem dane osobowe, daj nam znać, a je usuniemy."
+        ]
+      }
+    ]
+  },
+  "legal-cookies": {
+    "lead": "Mindorio nie używa dziś plików cookie. Zapisuje jednak kilka rzeczy w pamięci lokalnej przeglądarki, żeby wszystko czekało na Ciebie tak, jak było. Ostatnia zmiana: {date}.",
+    "sections": [
+      {
+        "h2": "Czym jest pamięć lokalna?",
+        "paragraphs": [
+          "To jakby mały notes w przeglądarce. Tylko ta strona może przeczytać to, co w nim zapisała. Plik cookie wędruje na serwer z każdą stroną, a pamięć lokalna nie: jej zawartość zostaje na urządzeniu."
+        ]
+      },
+      {
+        "h2": "Wszystko, co zapisujemy",
+        "paragraphs": [
+          "Wpis powstaje dopiero wtedy, gdy używasz danej części strony. Nie ma daty ważności: zostaje, dopóki go nie usuniesz. Trzy kropki zastępują nazwę strony z grą."
+        ],
+        "table": {
+          "head": ["Nazwa", "Do czego służy"],
+          "rows": [
+            ["mindorio:largeText", "Pamięta, że wybrano duży tekst."],
+            ["mindorio:boardTheme", "Kolor stołu: czerwony, zielony albo granatowy."],
+            ["mindorio:streak", "Ile dni z rzędu udało Ci się skończyć grę i kiedy ostatnio."],
+            [
+              "mindorio:game:…",
+              "Gra, która nie jest jeszcze skończona, osobno dla każdej strony z grą. Gra dnia ma własny wpis."
+            ],
+            ["mindorio:result:…", "Wynik ostatniej skończonej gry na danej stronie."],
+            ["mindorio:best:…", "Twój najlepszy wynik w Kulkach."],
+            [
+              "mindorio:typing-best",
+              "Twoja największa szybkość pisania dla każdego języka i czasu."
+            ],
+            ["mindorio:typing-lessons", "Skończone ćwiczenia pisania."],
+            ["mindorio:typing-keyboard", "Czy rysunek klawiatury jest widoczny."],
+            ["mindorio:typing-layout", "Wybór między tureckimi klawiaturami Q i F."]
+          ]
+        }
+      },
+      {
+        "h2": "Dlaczego nie ma okna ze zgodą?",
+        "paragraphs": [
+          "Każdy z tych wpisów robi coś, o co prosisz, na przykład zachowuje rozpoczętą grę. Nie używamy ich do śledzenia ani do reklam. Dlatego strona nie prosi teraz o zgodę."
+        ]
+      },
+      {
+        "h2": "Gdy pojawią się reklamy",
+        "paragraphs": [
+          "Dziś w Mindorio nie ma reklam. Gdy się pojawią, partnerzy tacy jak Google mogą używać plików cookie. Wypiszemy je wtedy tutaj i zapytamy Cię o zgodę wszędzie tam, gdzie wymaga tego prawo."
+        ]
+      },
+      {
+        "h2": "Jak usunąć wpisy",
+        "paragraphs": [
+          "Znajdziesz je w ustawieniach przeglądarki, zwykle w części „Prywatność”, a potem „Dane witryn”. Możesz też całkiem zablokować zapisywanie. Gry nadal będą działać, ale po zamknięciu strony nic nie zostanie zapamiętane."
+        ]
+      }
+    ]
+  },
+  "legal-terms": {
+    "lead": "Oto zasady korzystania z Mindorio. Stronę prowadzi {owner}. Korzystając z niej, zgadzasz się na te zasady. Ostatnia zmiana: {date}.",
+    "sections": [
+      {
+        "h2": "Co wolno",
+        "paragraphs": [
+          "We wszystkie gry możesz grać za darmo, na własny użytek. Wykreślanki możesz drukować dla siebie i rodziny. Konto nie jest potrzebne."
+        ]
+      },
+      {
+        "h2": "Czego nie wolno",
+        "paragraphs": [
+          "Prosimy: nie atakuj i nie przeciążaj strony ani nie kopiuj stron, gier i tekstów za pomocą programów. Nie wolno publikować naszych gier i tekstów jako własnych ani ich sprzedawać."
+        ]
+      },
+      {
+        "h2": "Wyniki są dla przyjemności",
+        "paragraphs": [
+          "Punkty, czasy i szybkość pisania mają sprawiać Ci frajdę. Nie są zaświadczeniem i nikt ich nie weryfikuje."
+        ]
+      },
+      {
+        "h2": "Czego nie możemy obiecać",
+        "paragraphs": [
+          "Testujemy nasze gry, ale udostępniamy stronę taką, jaka jest. Może zawierać błędy i może czasem nie działać. Zapisana gra może zginąć, na przykład po wyczyszczeniu przeglądarki. W granicach dozwolonych przez prawo nie odpowiadamy za wynikające z tego szkody. Prawa, które ustawa daje Ci jako konsumentowi, pozostają bez zmian."
+        ]
+      },
+      {
+        "h2": "Do kogo należą treści",
+        "paragraphs": [
+          "Nazwa Mindorio, wygląd strony, nasze teksty i łamigłówki należą do nas. Oprogramowanie open source i czcionki mają własne licencje, opisane na stronie z licencjami."
+        ]
+      },
+      {
+        "h2": "Zmiany i pytania",
+        "paragraphs": [
+          "Możemy zmienić te zasady, gdy zmieni się strona. Data na górze pokazuje ostatnią zmianę. Jeśli coś jest niejasne, napisz na {email}."
+        ]
+      }
+    ]
+  },
+  "legal-about": {
+    "lead": "Mindorio to darmowa strona z klasycznymi grami logicznymi w pięciu językach. Tworzy ją {owner}. Chcemy gier, które otwierają się od razu, dobrze się czytają i nie przeszkadzają w myśleniu.",
+    "sections": [
+      {
+        "h2": "Jak powstają nasze sudoku",
+        "paragraphs": [
+          "Sudoku układa program. Zanim łamigłówka trafi na stronę, komputer ją rozwiązuje i sprawdza, czy ma dokładnie jedno rozwiązanie. O poziomie decydują metody potrzebne do rozwiązania, a nie tylko liczba cyfr widocznych na początku.",
+          "Klatki i sumy w Killer Sudoku tworzy nasz własny program. Drugi program szuka innego rozwiązania, a jeśli je znajdzie, łamigłówka idzie do kosza."
+        ]
+      },
+      {
+        "h2": "Jak powstają inne gry",
+        "paragraphs": [
+          "Listy słów do wykreślanki napisaliśmy sami, a program buduje nowy diagram do każdej gry. Sprawdza też, czy każde słowo jest ukryte dokładnie raz. Karty w pasjansach są tasowane losowo, dlatego niektórych rozdań nie da się wygrać, tak samo jak przy prawdziwym stole. Teksty do testu pisania powstały specjalnie dla tej strony.",
+          "Każda gra ma też testy automatyczne. Same rozgrywają setki gier i pilnują, by żadna zasada nie została złamana."
+        ]
+      },
+      {
+        "h2": "Języki",
+        "paragraphs": [
+          "Strona działa po polsku, angielsku, turecku, włosku i portugalsku (w wersji brazylijskiej). Wciąż poprawiamy teksty. Jeśli jakieś zdanie brzmi dziwnie, napisz do nas."
+        ]
+      },
+      {
+        "h2": "Widzisz błąd?",
+        "paragraphs": [
+          "Napisz na {email}. Podaj stronę, opisz, co się stało i co powinno było się stać. Bardzo pomaga nazwa telefonu lub komputera i zrzut ekranu. Sprawdzamy każde zgłoszenie o złej łamigłówce, złym słowie lub zepsutej zasadzie."
+        ]
+      }
+    ]
+  },
+  "legal-contact": {
+    "lead": "Masz pytanie, pomysł, a może coś poszło nie tak w grze? Wyślij nam e-mail w dowolnym z pięciu języków tej strony.",
+    "sections": [
+      {
+        "h2": "Nasz adres",
+        "paragraphs": ["E-mail: {email}", "Mindorio prowadzi {owner}."]
+      },
+      {
+        "h2": "Gdy coś nie działa",
+        "paragraphs": [
+          "Napisz, na której stronie to się stało i co działo się tuż przed błędem. Dodaj nazwę urządzenia i przeglądarki. Zrzut ekranu często mówi więcej niż długi opis."
+        ]
+      },
+      {
+        "h2": "Pytania o Twoje dane",
+        "paragraphs": [
+          "Pod tym samym adresem odpowiadamy na pytania o prywatność, na przykład gdy chcesz usunąć stary e-mail. Swoje prawa znajdziesz w polityce prywatności."
+        ]
+      },
+      {
+        "h2": "Kiedy odpowiadamy",
+        "paragraphs": ["Czytamy wiadomości osobiście, więc odpowiedź może zająć kilka dni."]
+      }
+    ]
+  },
+  "legal-licenses": {
+    "lead": "Mindorio opiera się na pracy wielu osób, które dzielą się swoim oprogramowaniem za darmo. Dziękujemy im wszystkim.",
+    "sections": [
+      {
+        "h2": "Programy i czcionki",
+        "paragraphs": [
+          "To najważniejsze projekty, z których korzystamy. Pełny tekst każdej licencji jest opublikowany razem z projektem."
+        ],
+        "table": {
+          "head": ["Nazwa", "Licencja"],
+          "rows": [
+            ["Next.js", "MIT"],
+            ["React", "MIT"],
+            ["next-intl", "MIT"],
+            ["Tailwind CSS", "MIT"],
+            ["zustand", "MIT"],
+            ["pure-rand", "MIT"],
+            ["interact.js", "MIT"],
+            ["Motion", "MIT"],
+            ["sudoku-core", "MIT"],
+            ["Playfair Display", "SIL OFL 1.1"],
+            ["Inter", "SIL OFL 1.1"]
+          ]
+        }
+      },
+      {
+        "h2": "Co jest nasze",
+        "paragraphs": [
+          "Listy słów, teksty do nauki pisania i kod gier napisaliśmy sami. Sudoku powstały z pomocą biblioteki sudoku-core."
+        ]
+      },
+      {
+        "h2": "Czcionki prosto od nas",
+        "paragraphs": [
+          "Obie czcionki leżą na tej stronie. Twoja przeglądarka nie musi prosić o nie innej firmy."
+        ]
+      }
+    ]
   }
 }

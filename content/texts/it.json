@@ -352,5 +352,253 @@
         "a": "Sì, su questo dispositivo, uno per ogni durata. Non serve un account."
       }
     ]
+  },
+  "legal-privacy": {
+    "lead": "Mindorio è gestito da {owner}. Vogliamo sapere di te il meno possibile: non ci sono account e le tue partite restano sul tuo dispositivo. Ultima modifica: {date}.",
+    "sections": [
+      {
+        "h2": "Chi è il titolare",
+        "paragraphs": [
+          "È {owner} a decidere come vengono usati i dati personali su questo sito. Per qualsiasi domanda sulla privacy scrivi a {email}."
+        ]
+      },
+      {
+        "h2": "Cosa resta sul tuo dispositivo",
+        "paragraphs": [
+          "Il sito salva le impostazioni, le partite aperte, i risultati migliori e la tua serie nella memoria locale del browser. Questi dati non ci vengono inviati e non possiamo vederli. La cookie policy li elenca uno per uno.",
+          "Oggi Mindorio non usa cookie. Non ci sono statistiche sui visitatori né strumenti di tracciamento. I font e i file dei giochi arrivano da questo sito e non da altre aziende."
+        ]
+      },
+      {
+        "h2": "Hosting e registri del server",
+        "paragraphs": [
+          "Il sito è ospitato da Cloudflare. Quando il browser chiede una pagina, Cloudflare riceve alcuni dati tecnici, come ogni server web: il tuo indirizzo IP, l’ora, l’indirizzo della pagina e il tipo di browser. Servono per consegnare la pagina e fermare gli attacchi. La base giuridica è il nostro legittimo interesse ad avere un sito sicuro e funzionante.",
+          "Cloudflare ha server in molti paesi, quindi questi dati possono essere trattati anche fuori dall’Unione europea. La sua informativa sulla privacy spiega come li protegge e per quanto tempo li conserva."
+        ]
+      },
+      {
+        "h2": "Quando ci scrivi",
+        "paragraphs": [
+          "Se ci mandi un’email, riceviamo il tuo indirizzo e il tuo testo. Li usiamo solo per risponderti e li cancelliamo quando non servono più. La nostra azienda si trova in Pakistan, quindi il messaggio viene letto lì."
+        ]
+      },
+      {
+        "h2": "Pubblicità",
+        "paragraphs": [
+          "Ora su Mindorio non c’è pubblicità. Quando la mostreremo, un partner come Google potrà usare cookie o dati simili per scegliere e contare gli annunci. Prima aggiorneremo questa pagina. Dove la legge richiede il tuo consenso, niente di tutto questo partirà senza il tuo sì, e potrai anche dire di no."
+        ]
+      },
+      {
+        "h2": "I tuoi diritti",
+        "paragraphs": [
+          "Hai diritti precisi grazie al GDPR nell’Unione europea, allo UK GDPR nel Regno Unito, alla KVKK in Turchia e alla LGPD in Brasile. Puoi chiedere quali dati abbiamo su di te, riceverne una copia, farli correggere o cancellare. Puoi chiedere di limitarne l’uso, opporti e ritirare un consenso in qualsiasi momento.",
+          "Basta un’email a {email} ed è gratis. Potremmo farti una domanda per essere sicuri che i dati siano davvero tuoi. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali o all’autorità del tuo paese."
+        ]
+      },
+      {
+        "h2": "Come cancellare i tuoi dati",
+        "paragraphs": [
+          "Dati sul dispositivo: apri le impostazioni del browser, cerca i dati di questo sito e cancellali. Partite, risultati e impostazioni spariscono e nemmeno noi possiamo recuperarli.",
+          "Email che ci hai mandato: chiedi a {email} e le cancelliamo."
+        ]
+      },
+      {
+        "h2": "Bambini",
+        "paragraphs": [
+          "I giochi sono adatti a tutte le età. Non chiediamo mai nome, età o indirizzo. Se pensi che un bambino ci abbia mandato dati personali per email, avvisaci e li cancelleremo."
+        ]
+      }
+    ]
+  },
+  "legal-cookies": {
+    "lead": "Oggi Mindorio non usa cookie. Conserva però alcune informazioni nella memoria locale del browser, così ritrovi il sito come l’avevi lasciato. Ultima modifica: {date}.",
+    "sections": [
+      {
+        "h2": "Che cos’è la memoria locale?",
+        "paragraphs": [
+          "È come un piccolo quaderno dentro il browser. Solo questo sito può leggere quello che ci ha scritto. Un cookie viaggia verso il server insieme a ogni pagina; la memoria locale no, e il suo contenuto resta sul dispositivo."
+        ]
+      },
+      {
+        "h2": "Tutto quello che salviamo",
+        "paragraphs": [
+          "Una voce nasce solo quando usi quella parte del sito. Non ha scadenza: resta finché non la cancelli. I tre puntini stanno al posto del nome della pagina di gioco."
+        ],
+        "table": {
+          "head": ["Nome", "A che cosa serve"],
+          "rows": [
+            ["mindorio:largeText", "Ricorda che hai scelto il testo grande."],
+            ["mindorio:boardTheme", "Il colore del tavolo: rosso, verde o blu."],
+            ["mindorio:streak", "Da quanti giorni di fila finisci una partita, e l’ultimo giorno."],
+            [
+              "mindorio:game:…",
+              "La partita che non hai ancora finito, una per ogni pagina di gioco. Quella del giorno ha una voce a parte."
+            ],
+            ["mindorio:result:…", "Il risultato dell’ultima partita finita in una pagina."],
+            ["mindorio:best:…", "Il tuo punteggio migliore in Palline colorate."],
+            ["mindorio:typing-best", "La tua velocità migliore per ogni lingua e durata."],
+            ["mindorio:typing-lessons", "Gli esercizi di dattilografia che hai finito."],
+            ["mindorio:typing-keyboard", "Se il disegno della tastiera è visibile."],
+            ["mindorio:typing-layout", "La scelta tra le tastiere turche Q e F."]
+          ]
+        }
+      },
+      {
+        "h2": "Perché non c’è una finestra per il consenso",
+        "paragraphs": [
+          "Tutte queste voci fanno qualcosa che hai chiesto tu, per esempio tenere aperta la partita. Non le usiamo per seguirti o per mostrarti pubblicità. Per questo ora il sito non ti chiede un consenso."
+        ]
+      },
+      {
+        "h2": "Quando mostreremo pubblicità",
+        "paragraphs": [
+          "Oggi non ci sono annunci. Quando ci saranno, partner come Google potranno usare cookie. Li elencheremo qui e, dove la legge lo prevede, ti chiederemo prima il permesso."
+        ]
+      },
+      {
+        "h2": "Come cancellare le voci",
+        "paragraphs": [
+          "Le trovi nelle impostazioni del browser, di solito sotto “Privacy” e poi “Dati dei siti”. Puoi anche bloccare del tutto la memoria. I giochi funzionano lo stesso, ma quando chiudi la pagina non viene ricordato nulla."
+        ]
+      }
+    ]
+  },
+  "legal-terms": {
+    "lead": "Queste sono le regole per usare Mindorio. Il sito è gestito da {owner}. Se lo usi, accetti queste regole. Ultima modifica: {date}.",
+    "sections": [
+      {
+        "h2": "Che cosa puoi fare",
+        "paragraphs": [
+          "Puoi giocare gratis a tutti i giochi, per uso personale. Puoi stampare i crucipuzzle per te e per la tua famiglia. Non serve un account."
+        ]
+      },
+      {
+        "h2": "Che cosa non è permesso",
+        "paragraphs": [
+          "Per favore, non attaccare e non sovraccaricare il sito, e non copiare pagine, giochi o testi con programmi automatici. Non puoi pubblicare come tuoi i nostri giochi e i nostri testi, né venderli."
+        ]
+      },
+      {
+        "h2": "I risultati sono un divertimento",
+        "paragraphs": [
+          "Punteggi, tempi e velocità di scrittura servono solo al tuo piacere. Non sono un certificato e noi non li verifichiamo."
+        ]
+      },
+      {
+        "h2": "Che cosa non possiamo promettere",
+        "paragraphs": [
+          "Proviamo i nostri giochi, ma offriamo il sito così com’è. Può contenere errori e può non essere raggiungibile per un po’. Una partita salvata può andare persa, per esempio quando svuoti il browser. Nei limiti della legge non rispondiamo dei danni che ne derivano. I diritti che la legge ti dà come consumatore restano gli stessi."
+        ]
+      },
+      {
+        "h2": "Di chi è il contenuto",
+        "paragraphs": [
+          "Il nome Mindorio, il design, i nostri testi e i nostri giochi appartengono a noi. Il software open source e i font mantengono le loro licenze, che trovi nella pagina delle licenze."
+        ]
+      },
+      {
+        "h2": "Modifiche e domande",
+        "paragraphs": [
+          "Possiamo cambiare queste regole quando cambia il sito. La data in alto indica l’ultima modifica. Se qualcosa non è chiaro, scrivi a {email}."
+        ]
+      }
+    ]
+  },
+  "legal-about": {
+    "lead": "Mindorio è un sito gratuito di giochi mentali classici in cinque lingue. Lo crea {owner}. Vogliamo giochi che si aprono subito, si leggono bene e ti lasciano in pace.",
+    "sections": [
+      {
+        "h2": "Come nascono i nostri sudoku",
+        "paragraphs": [
+          "I sudoku li crea un programma. Prima di pubblicare uno schema, il computer lo risolve e controlla che abbia una sola soluzione. Il livello dipende dai metodi necessari per risolverlo, non solo da quanti numeri vedi all’inizio.",
+          "Le gabbie e le somme del Killer Sudoku vengono dal nostro programma. Un secondo programma cerca un’altra soluzione: se la trova, lo schema viene scartato."
+        ]
+      },
+      {
+        "h2": "Come nascono gli altri giochi",
+        "paragraphs": [
+          "Per il crucipuzzle abbiamo scritto noi gli elenchi di parole. Il programma costruisce una griglia nuova a ogni partita e controlla che ogni parola sia nascosta una volta sola. Le carte dei solitari vengono mescolate a caso, quindi alcune partite non si possono vincere, proprio come su un tavolo vero. I testi del test di dattilografia sono stati scritti per questo sito.",
+          "Ogni gioco ha anche prove automatiche: giocano da sole centinaia di partite e controllano che nessuna regola venga violata."
+        ]
+      },
+      {
+        "h2": "Lingue",
+        "paragraphs": [
+          "Il sito esiste in italiano, inglese, turco, polacco e portoghese brasiliano. Stiamo ancora migliorando i testi. Se una frase ti suona strana, per favore scrivici."
+        ]
+      },
+      {
+        "h2": "Hai trovato un errore?",
+        "paragraphs": [
+          "Scrivi a {email}. Dicci la pagina, che cosa è successo e che cosa ti aspettavi. Il tipo di telefono o computer e una schermata ci aiutano molto. Controlliamo ogni segnalazione su uno schema sbagliato, una parola sbagliata o una regola che non funziona."
+        ]
+      }
+    ]
+  },
+  "legal-contact": {
+    "lead": "Hai una domanda, un’idea, oppure qualcosa è andato storto in un gioco? Mandaci un’email in una qualsiasi delle cinque lingue del sito.",
+    "sections": [
+      {
+        "h2": "Il nostro indirizzo",
+        "paragraphs": ["Email: {email}", "Mindorio è gestito da {owner}."]
+      },
+      {
+        "h2": "Se qualcosa non funziona",
+        "paragraphs": [
+          "Dicci in quale pagina eri e che cosa hai fatto subito prima. Aggiungi il nome del dispositivo e del browser. Spesso una schermata spiega più di tante parole."
+        ]
+      },
+      {
+        "h2": "Domande sui tuoi dati",
+        "paragraphs": [
+          "Lo stesso indirizzo vale per le domande sulla privacy, per esempio se vuoi far cancellare una vecchia email. I tuoi diritti sono spiegati nell’informativa sulla privacy."
+        ]
+      },
+      {
+        "h2": "Quando rispondiamo",
+        "paragraphs": [
+          "Leggiamo i messaggi di persona, quindi una risposta può richiedere qualche giorno."
+        ]
+      }
+    ]
+  },
+  "legal-licenses": {
+    "lead": "Mindorio si appoggia sul lavoro di molte persone che condividono gratis il loro software. Grazie a tutte.",
+    "sections": [
+      {
+        "h2": "Software e font",
+        "paragraphs": [
+          "Questi sono i progetti principali che usiamo. Il testo completo di ogni licenza è pubblicato insieme al progetto."
+        ],
+        "table": {
+          "head": ["Nome", "Licenza"],
+          "rows": [
+            ["Next.js", "MIT"],
+            ["React", "MIT"],
+            ["next-intl", "MIT"],
+            ["Tailwind CSS", "MIT"],
+            ["zustand", "MIT"],
+            ["pure-rand", "MIT"],
+            ["interact.js", "MIT"],
+            ["Motion", "MIT"],
+            ["sudoku-core", "MIT"],
+            ["Playfair Display", "SIL OFL 1.1"],
+            ["Inter", "SIL OFL 1.1"]
+          ]
+        }
+      },
+      {
+        "h2": "Che cosa è nostro",
+        "paragraphs": [
+          "Gli elenchi di parole, i testi di dattilografia e il codice dei giochi li abbiamo scritti noi. I sudoku sono stati creati con l’aiuto di sudoku-core."
+        ]
+      },
+      {
+        "h2": "Font senza giri inutili",
+        "paragraphs": [
+          "I due font si trovano su questo sito. Il tuo browser non deve chiederli a un’altra azienda."
+        ]
+      }
+    ]
   }
 }

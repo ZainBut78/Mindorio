@@ -177,117 +177,250 @@
     ]
   },
   "legal-privacy": {
-    "lead": "This policy explains what Mindorio stores and why. We aim to collect as little as possible.",
+    "lead": "Mindorio is run by {owner}. We want to know as little about you as possible: there are no accounts, and your games stay on your own device. Last changed: {date}.",
     "sections": [
       {
-        "h2": "What is stored on your device",
+        "h2": "Who is responsible",
         "paragraphs": [
-          "Mindorio saves settings such as large text, your streak and game progress in your browser’s local storage. This data stays on your device and is never sent to us."
+          "{owner} decides how personal data is used on this website. For every question about privacy, write to {email}."
         ]
       },
       {
-        "h2": "Anonymous data",
+        "h2": "What stays on your device",
         "paragraphs": [
-          "When you take the brain test we store your answers together with a random session identifier, response time and language, to calibrate question difficulty. This data contains no name, email address or other personal information."
+          "The site saves your settings, your open games, your best results and your streak in the local storage of your browser. This data is not sent to us, and we cannot see it. The cookie policy lists every single entry.",
+          "Mindorio sets no cookies today. There are no visitor statistics and no tracking. Fonts and game files come from this website itself and not from other companies."
+        ]
+      },
+      {
+        "h2": "Hosting and server logs",
+        "paragraphs": [
+          "The website is hosted by Cloudflare. When your browser asks for a page, Cloudflare receives technical data, as every web server does: your IP address, the time, the address of the page and the type of your browser. This is needed to deliver the page and to stop attacks. Our legal ground is our legitimate interest in a website that works and is safe.",
+          "Cloudflare has servers in many countries, so this data may be processed outside your own country and outside the EU. Its privacy policy explains how it protects the data and how long it keeps it."
+        ]
+      },
+      {
+        "h2": "When you write to us",
+        "paragraphs": [
+          "If you send us an email, we receive your address and your text. We use them only to answer you, and we delete them when they are no longer needed. Our company is in Pakistan, so your message is read there."
         ]
       },
       {
         "h2": "Advertising",
         "paragraphs": [
-          "Mindorio is supported by advertising. When ads are enabled, advertising partners may use cookies to show and measure ads. Where required, we will ask for your consent first. See the cookie policy for details."
+          "There is no advertising on Mindorio now. When we show ads, a partner such as Google may use cookies or similar data to choose the ads and to count them. We will change this page before that happens. Where the law asks for your consent, nothing of this starts until you agree, and you will be able to say no."
         ]
       },
       {
         "h2": "Your rights",
         "paragraphs": [
-          "You can clear all data stored by Mindorio at any time by clearing site data in your browser. For any privacy question, use the contact page."
+          "You have rights under the GDPR in the EU, the UK GDPR in the United Kingdom, the KVKK in Türkiye and the LGPD in Brazil. You can ask which data we have about you, get a copy, and have it corrected or deleted. You can ask us to limit its use, or object to it, and you can take back a consent at any time.",
+          "An email to {email} is enough, and it costs nothing. We may ask you a question to make sure that the data is really yours. You can also complain to the data protection authority of your country."
+        ]
+      },
+      {
+        "h2": "How to delete your data",
+        "paragraphs": [
+          "Data on your device: open the settings of your browser, look for the data of this website and delete it. Your games, results and settings are then gone, and we cannot bring them back.",
+          "Emails that you sent us: ask us at {email} and we will delete them."
+        ]
+      },
+      {
+        "h2": "Children",
+        "paragraphs": [
+          "The games are suitable for every age. We never ask for a name, an age or an address. If you believe that a child has sent us personal data by email, tell us and we will delete it."
         ]
       }
     ]
   },
   "legal-cookies": {
-    "lead": "This page explains how Mindorio uses cookies and similar technologies such as local storage.",
+    "lead": "Mindorio sets no cookies today. It does keep a few things in the local storage of your browser, so that you find the site as you left it. Last changed: {date}.",
     "sections": [
       {
-        "h2": "Strictly necessary storage",
+        "h2": "What is local storage?",
         "paragraphs": [
-          "We use your browser’s local storage to remember preferences like large text, your streak and saved games. This is needed for the site to work as you expect."
+          "Local storage is like a small notebook in your browser. Only this website can read what it has written there. A cookie travels to the server with every page; local storage does not. What is in it stays on your device."
         ]
       },
       {
-        "h2": "Advertising and measurement",
+        "h2": "Everything we save",
         "paragraphs": [
-          "Advertising is not enabled yet. When it is, partners may set cookies for ad delivery and measurement, and we will provide a way to accept or decline non-essential cookies."
+          "An entry appears only when you use that part of the site. It has no end date: it stays until you delete it. The three dots stand for the name of the game page."
+        ],
+        "table": {
+          "head": ["Name", "What it is for"],
+          "rows": [
+            ["mindorio:largeText", "Remembers that you chose large text."],
+            ["mindorio:boardTheme", "The colour of the game table: red, green or navy."],
+            [
+              "mindorio:streak",
+              "How many days in a row you have finished a game, and the last day."
+            ],
+            [
+              "mindorio:game:…",
+              "The game that you have not finished yet, one for each game page. Daily games have their own entry."
+            ],
+            ["mindorio:result:…", "The result of your last finished game on a page."],
+            ["mindorio:best:…", "Your best score in Color Lines."],
+            ["mindorio:typing-best", "Your best typing speed for each language and duration."],
+            ["mindorio:typing-lessons", "The typing exercises that you have finished."],
+            ["mindorio:typing-keyboard", "Whether the picture of the keyboard is shown."],
+            ["mindorio:typing-layout", "Your choice between the Turkish Q and F keyboards."]
+          ]
+        }
+      },
+      {
+        "h2": "Why there is no consent window",
+        "paragraphs": [
+          "All these entries do something that you asked for, like keeping your game open. We do not use them to follow you or to show you ads. That is why the site does not ask for your consent now."
         ]
       },
       {
-        "h2": "Managing cookies",
+        "h2": "When we show ads",
         "paragraphs": [
-          "You can block or delete cookies and site data in your browser settings. Blocking storage will not stop the games from working, but progress will not be remembered."
+          "Mindorio has no ads today. When we show them, partners such as Google may set cookies. We will then list those cookies here, and we will ask you first wherever the law says so."
+        ]
+      },
+      {
+        "h2": "How to delete the entries",
+        "paragraphs": [
+          "You find them in the settings of your browser, usually under “Privacy” and then “Site data”. You can also block storage completely. The games still work then, but nothing is remembered when you close the page."
         ]
       }
     ]
   },
   "legal-terms": {
-    "lead": "By using Mindorio you agree to these terms. They are written to be short and readable.",
+    "lead": "These are the rules for using Mindorio. The website is run by {owner}. If you use it, you agree to these rules. Last changed: {date}.",
     "sections": [
       {
-        "h2": "Using the site",
+        "h2": "What you may do",
         "paragraphs": [
-          "Mindorio is free for personal, non-commercial use. Please do not attempt to disrupt the site, scrape it at scale or misuse the brain test results."
+          "You may play every game free of charge for your own personal use. You may print word search puzzles for yourself and your family. You do not need an account."
         ]
       },
       {
-        "h2": "No warranty",
+        "h2": "What is not allowed",
         "paragraphs": [
-          "Games, quizzes and tests are provided as is, for entertainment. The brain test is not a clinical or certified IQ assessment. We do our best to keep the site available and accurate but cannot guarantee it."
+          "Please do not attack or overload the website, and do not copy pages, games or texts with programs. You may not publish our games or texts as your own or sell them."
         ]
       },
       {
-        "h2": "Intellectual property",
+        "h2": "Results are for fun",
         "paragraphs": [
-          "The Mindorio name, design and original content belong to Mindorio. Open-source components keep their own licenses, listed on the licenses page."
+          "Scores, times and typing speeds are for your own enjoyment. They are not a certificate, and we do not check them."
+        ]
+      },
+      {
+        "h2": "What we cannot promise",
+        "paragraphs": [
+          "We test our games, but we offer the website as it is. It can contain mistakes, and it can be offline for a time. A saved game can be lost, for example when you clear your browser. As far as the law allows, we are not liable for damage that comes from this. The rights that the law gives you as a consumer stay the same."
+        ]
+      },
+      {
+        "h2": "Who owns the content",
+        "paragraphs": [
+          "The name Mindorio, the design, our texts and our puzzles belong to us. Open-source software and fonts keep their own licenses, which you find on the licenses page."
+        ]
+      },
+      {
+        "h2": "Changes and questions",
+        "paragraphs": [
+          "We may change these rules when the website changes. The date at the top shows the last change. If something is not clear, write to {email}."
         ]
       }
     ]
   },
   "legal-about": {
-    "lead": "Mindorio is a free, multilingual home for classic mind games, made for people who like to think.",
+    "lead": "Mindorio is a free website for classic mind games in five languages. It is made by {owner}. We want games that open at once, are easy to read, and leave you in peace.",
     "sections": [
       {
-        "h2": "Our idea",
+        "h2": "How our sudoku puzzles are made",
         "paragraphs": [
-          "We think classic games deserve a beautiful, calm and fast place to be played. Cards, puzzles, words, riddles and a friendly brain test, with no sign-up and no download.",
-          "Mindorio is available in English, Turkish, Italian, Polish and Brazilian Portuguese, and we plan to keep adding games and languages."
+          "A program makes our sudoku puzzles. Before a puzzle goes on the site, the computer solves it and makes sure that it has exactly one solution. The level depends on the solving methods that the puzzle needs, and not only on the number of digits you see at the start.",
+          "Killer Sudoku gets its cages and sums from our own program. A second program searches for another solution, and a puzzle with two solutions is thrown away."
+        ]
+      },
+      {
+        "h2": "How the other games are made",
+        "paragraphs": [
+          "In a word search, we wrote the word lists and the program builds a new grid for every game. It checks that each word is hidden exactly once. Solitaire cards are shuffled at random, so some deals cannot be won, just like at a real table. The texts of the typing test were written for this website.",
+          "Every game also has automatic tests. They play hundreds of games by themselves and check that no rule is broken."
+        ]
+      },
+      {
+        "h2": "Languages",
+        "paragraphs": [
+          "The site is available in English, Turkish, Italian, Polish and Brazilian Portuguese. We are still improving the texts. If a sentence sounds strange in your language, please tell us."
+        ]
+      },
+      {
+        "h2": "Have you found a mistake?",
+        "paragraphs": [
+          "Write to {email}. Tell us the page, what happened and what you expected. The type of your phone or computer and a screenshot help us a lot. We check every report about a wrong puzzle, a wrong word or a broken rule."
         ]
       }
     ]
   },
   "legal-contact": {
-    "lead": "Questions, feedback or a bug to report? We would like to hear from you.",
+    "lead": "Do you have a question or an idea, or did something go wrong in a game? Send us an email, in any of the five languages of this site.",
     "sections": [
       {
-        "h2": "Get in touch",
+        "h2": "Our address",
+        "paragraphs": ["Email: {email}", "Mindorio is run by {owner}."]
+      },
+      {
+        "h2": "If something does not work",
         "paragraphs": [
-          "Email us at hello@mindorio.com. Please tell us which page you were on and what device and browser you use if you are reporting a problem.",
-          "We read every message, though we may take a few days to reply."
+          "Please tell us which page you were on and what you did just before it happened. Add the name of your device and your browser. A screenshot often shows more than many words."
         ]
+      },
+      {
+        "h2": "Questions about your data",
+        "paragraphs": [
+          "The same address is right for questions about privacy, for example when you want an old email deleted. The privacy policy explains your rights."
+        ]
+      },
+      {
+        "h2": "When you will hear from us",
+        "paragraphs": ["We read the messages ourselves, so an answer can take a few days."]
       }
     ]
   },
   "legal-licenses": {
-    "lead": "Mindorio is built on free and open-source software. Thank you to the people who make it.",
+    "lead": "Mindorio stands on the work of many people who share their software for free. Thank you to all of them.",
     "sections": [
       {
-        "h2": "Software",
+        "h2": "Software and fonts",
         "paragraphs": [
-          "Next.js, React, Tailwind CSS, next-intl, zustand and pure-rand are released under the MIT license."
+          "These are the main projects that we use. The full text of each license is published with the project itself."
+        ],
+        "table": {
+          "head": ["Name", "License"],
+          "rows": [
+            ["Next.js", "MIT"],
+            ["React", "MIT"],
+            ["next-intl", "MIT"],
+            ["Tailwind CSS", "MIT"],
+            ["zustand", "MIT"],
+            ["pure-rand", "MIT"],
+            ["interact.js", "MIT"],
+            ["Motion", "MIT"],
+            ["sudoku-core", "MIT"],
+            ["Playfair Display", "SIL OFL 1.1"],
+            ["Inter", "SIL OFL 1.1"]
+          ]
+        }
+      },
+      {
+        "h2": "What is ours",
+        "paragraphs": [
+          "We wrote the word lists, the typing texts and the program code of the games ourselves. Our sudoku puzzles were made with the help of sudoku-core."
         ]
       },
       {
-        "h2": "Fonts",
+        "h2": "Fonts without a detour",
         "paragraphs": [
-          "Playfair Display and Inter are released under the SIL Open Font License 1.1 and are self-hosted by this site."
+          "Both fonts are stored on this website. Your browser does not have to ask another company for them."
         ]
       }
     ]

@@ -406,5 +406,251 @@
         "a": "Açılır, ama on parmak için gerçek bir klavye gerekir. Dersleri bilgisayarda yapmanı öneririz."
       }
     ]
+  },
+  "legal-privacy": {
+    "lead": "Mindorio’yu {owner} işletir. Hakkınızda olabildiğince az şey bilmek isteriz: üyelik yoktur ve oyunlarınız kendi cihazınızda kalır. Son değişiklik: {date}.",
+    "sections": [
+      {
+        "h2": "Veri sorumlusu",
+        "paragraphs": [
+          "Bu sitede kişisel verilerin nasıl kullanılacağına {owner} karar verir. Gizlilikle ilgili her sorunuz için {email} adresine yazabilirsiniz."
+        ]
+      },
+      {
+        "h2": "Cihazınızda kalan bilgiler",
+        "paragraphs": [
+          "Site; ayarlarınızı, yarım kalan oyunlarınızı, en iyi sonuçlarınızı ve serinizi tarayıcınızın yerel depolama alanına kaydeder. Bu bilgiler bize gönderilmez, biz de onları göremeyiz. Tam listeyi çerez politikasında bulabilirsiniz.",
+          "Mindorio bugün çerez kullanmıyor. Ziyaretçi istatistiği ve takip de yok. Yazı tipleri ve oyun dosyaları başka şirketlerden değil, doğrudan bu siteden yüklenir."
+        ]
+      },
+      {
+        "h2": "Barındırma ve sunucu kayıtları",
+        "paragraphs": [
+          "Siteyi Cloudflare barındırır. Tarayıcınız bir sayfa istediğinde Cloudflare, her web sunucusu gibi bazı teknik bilgiler alır: IP adresiniz, saat, sayfanın adresi ve tarayıcınızın türü. Bu bilgiler sayfayı size ulaştırmak ve saldırıları önlemek için gereklidir. Hukuki dayanağımız, çalışan ve güvenli bir site sunmaktaki meşru menfaatimizdir.",
+          "Cloudflare’in birçok ülkede sunucusu vardır. Bu yüzden bu veriler yurt dışında işlenebilir. Verilerin nasıl korunduğunu ve ne kadar saklandığını Cloudflare kendi gizlilik politikasında açıklar."
+        ]
+      },
+      {
+        "h2": "Bize yazdığınızda",
+        "paragraphs": [
+          "E-posta gönderirseniz adresinizi ve yazdıklarınızı alırız. Bunları yalnızca size yanıt vermek için kullanır, gerek kalmayınca sileriz. Şirketimiz Pakistan’dadır; mesajınız orada okunur."
+        ]
+      },
+      {
+        "h2": "Reklamlar",
+        "paragraphs": [
+          "Mindorio’da şu anda reklam yoktur. Reklam gösterdiğimizde Google gibi bir iş ortağı, reklamları seçmek ve saymak için çerez ya da benzeri veriler kullanabilir. Bundan önce bu sayfayı güncelleriz. Kanunun onay istediği yerlerde, siz kabul etmeden bunların hiçbiri başlamaz; isterseniz reddedebilirsiniz."
+        ]
+      },
+      {
+        "h2": "Haklarınız",
+        "paragraphs": [
+          "Türkiye’de KVKK, Avrupa Birliği’nde GDPR, Birleşik Krallık’ta UK GDPR ve Brezilya’da LGPD size haklar tanır. Hakkınızda hangi verilerin bulunduğunu sorabilir, bir kopyasını isteyebilir, yanlış veriyi düzelttirebilir ya da sildirebilirsiniz. Kullanımın sınırlanmasını isteyebilir, kullanıma itiraz edebilir ve verdiğiniz onayı istediğiniz an geri alabilirsiniz.",
+          "Bunun için {email} adresine bir e-posta yeterlidir ve ücretsizdir. Verinin gerçekten size ait olduğundan emin olmak için bir soru sorabiliriz. Ayrıca Kişisel Verileri Koruma Kurumu’na ya da ülkenizdeki yetkili kuruma şikâyette bulunabilirsiniz."
+        ]
+      },
+      {
+        "h2": "Verilerinizi nasıl silersiniz?",
+        "paragraphs": [
+          "Cihazınızdaki veriler: tarayıcınızın ayarlarını açın, bu siteye ait verileri bulun ve silin. Oyunlarınız, sonuçlarınız ve ayarlarınız kaybolur; onları biz de geri getiremeyiz.",
+          "Bize gönderdiğiniz e-postalar: {email} adresinden isteyin, silelim."
+        ]
+      },
+      {
+        "h2": "Çocuklar",
+        "paragraphs": [
+          "Oyunlar her yaşa uygundur. Kimseden ad, yaş ya da adres istemeyiz. Bir çocuğun bize e-postayla kişisel veri gönderdiğini düşünüyorsanız haber verin, sileriz."
+        ]
+      }
+    ]
+  },
+  "legal-cookies": {
+    "lead": "Mindorio bugün çerez kullanmıyor. Yalnızca siteyi bıraktığınız gibi bulmanız için tarayıcınızın yerel depolama alanına birkaç bilgi kaydediyor. Son değişiklik: {date}.",
+    "sections": [
+      {
+        "h2": "Yerel depolama nedir?",
+        "paragraphs": [
+          "Yerel depolama, tarayıcınızın içindeki küçük bir not defteri gibidir. Bu sitenin yazdıklarını yalnızca bu site okuyabilir. Çerezler her sayfayla birlikte sunucuya gider, yerel depolamadaki bilgiler ise cihazınızda kalır."
+        ]
+      },
+      {
+        "h2": "Kaydettiğimiz her şey",
+        "paragraphs": [
+          "Bir kayıt ancak sitenin o bölümünü kullandığınızda oluşur. Son kullanma tarihi yoktur, siz silene kadar kalır. Üç nokta, oyun sayfasının adının yerine geçer."
+        ],
+        "table": {
+          "head": ["Ad", "Ne işe yarar?"],
+          "rows": [
+            ["mindorio:largeText", "Büyük yazıyı seçtiğinizi hatırlar."],
+            ["mindorio:boardTheme", "Oyun masasının rengi: kırmızı, yeşil ya da lacivert."],
+            ["mindorio:streak", "Art arda kaç gün oyun bitirdiğiniz ve son gün."],
+            [
+              "mindorio:game:…",
+              "Henüz bitirmediğiniz oyun; her oyun sayfası için bir tane. Günün oyunu ayrı kaydedilir."
+            ],
+            ["mindorio:result:…", "Bir sayfada bitirdiğiniz son oyunun sonucu."],
+            ["mindorio:best:…", "Renkli Toplar’daki en yüksek puanınız."],
+            ["mindorio:typing-best", "Her dil ve süre için en iyi yazma hızınız."],
+            ["mindorio:typing-lessons", "Bitirdiğiniz klavye alıştırmaları."],
+            ["mindorio:typing-keyboard", "Klavye resminin açık mı kapalı mı olduğu."],
+            ["mindorio:typing-layout", "Q ve F klavye arasındaki seçiminiz."]
+          ]
+        }
+      },
+      {
+        "h2": "Neden onay penceresi yok?",
+        "paragraphs": [
+          "Bu kayıtların hepsi sizin istediğiniz bir işi yapar, örneğin oyununuzu açık tutar. Onları sizi izlemek ya da reklam göstermek için kullanmayız. Bu yüzden site şu anda onay istemez."
+        ]
+      },
+      {
+        "h2": "Reklam gösterdiğimizde",
+        "paragraphs": [
+          "Bugün Mindorio’da reklam yok. Reklam gösterdiğimizde Google gibi iş ortakları çerez kullanabilir. O zaman bu çerezleri burada tek tek yazarız ve kanunun istediği her yerde önce size sorarız."
+        ]
+      },
+      {
+        "h2": "Kayıtlar nasıl silinir?",
+        "paragraphs": [
+          "Onları tarayıcınızın ayarlarında, çoğunlukla “Gizlilik” ve ardından “Site verileri” bölümünde bulursunuz. Depolamayı tamamen kapatabilirsiniz de. Oyunlar yine çalışır, ama sayfayı kapatınca hiçbir şey hatırlanmaz."
+        ]
+      }
+    ]
+  },
+  "legal-terms": {
+    "lead": "Bunlar Mindorio’yu kullanma kurallarıdır. Siteyi {owner} işletir. Siteyi kullandığınızda bu kuralları kabul etmiş olursunuz. Son değişiklik: {date}.",
+    "sections": [
+      {
+        "h2": "Neler yapabilirsiniz?",
+        "paragraphs": [
+          "Bütün oyunları kişisel kullanımınız için ücretsiz oynayabilirsiniz. Kelime avı bulmacalarını kendiniz ve aileniz için yazdırabilirsiniz. Üye olmanız gerekmez."
+        ]
+      },
+      {
+        "h2": "Nelere izin yok?",
+        "paragraphs": [
+          "Lütfen siteye saldırmayın, siteyi aşırı yüklemeyin; sayfaları, oyunları ya da metinleri programlarla kopyalamayın. Oyunlarımızı ve metinlerimizi kendinizinmiş gibi yayımlayamaz ve satamazsınız."
+        ]
+      },
+      {
+        "h2": "Sonuçlar eğlence içindir",
+        "paragraphs": [
+          "Puanlar, süreler ve yazma hızları yalnızca sizin keyfiniz içindir. Belge yerine geçmezler ve onları biz denetlemeyiz."
+        ]
+      },
+      {
+        "h2": "Neyi garanti edemeyiz?",
+        "paragraphs": [
+          "Oyunlarımızı test ederiz, ama siteyi olduğu gibi sunarız. Sitede hata olabilir ya da site bir süre açılmayabilir. Kayıtlı bir oyun kaybolabilir, örneğin tarayıcınızı temizlediğinizde. Kanunun izin verdiği ölçüde, bundan doğan zararlardan sorumlu değiliz. Tüketici olarak kanundan doğan haklarınız saklıdır."
+        ]
+      },
+      {
+        "h2": "İçerik kime ait?",
+        "paragraphs": [
+          "Mindorio adı, tasarım, metinlerimiz ve bulmacalarımız bize aittir. Açık kaynak yazılımlar ve yazı tipleri kendi lisanslarını korur; bunları lisanslar sayfasında bulabilirsiniz."
+        ]
+      },
+      {
+        "h2": "Değişiklikler ve sorular",
+        "paragraphs": [
+          "Site değiştikçe bu kuralları da değiştirebiliriz. En üstteki tarih son değişikliği gösterir. Anlaşılmayan bir şey varsa {email} adresine yazın."
+        ]
+      }
+    ]
+  },
+  "legal-about": {
+    "lead": "Mindorio, klasik zeka oyunları için beş dilde ücretsiz bir sitedir. Siteyi {owner} yapar. Hemen açılan, rahat okunan ve sizi yormayan oyunlar istiyoruz.",
+    "sections": [
+      {
+        "h2": "Sudoku bulmacalarımız nasıl hazırlanıyor?",
+        "paragraphs": [
+          "Sudokuları bir program üretir. Bulmaca siteye girmeden önce bilgisayar onu çözer ve tek bir çözümü olduğundan emin olur. Seviyeyi yalnızca başta görünen rakamların sayısı değil, çözmek için gereken yöntemler belirler.",
+          "Killer Sudoku’nun kafeslerini ve toplamlarını kendi programımız yapar. İkinci bir program başka bir çözüm arar; iki çözümü olan bulmaca atılır."
+        ]
+      },
+      {
+        "h2": "Öteki oyunlar nasıl hazırlanıyor?",
+        "paragraphs": [
+          "Kelime avındaki kelime listelerini biz yazdık; program her oyun için yeni bir tablo kurar ve her kelimenin yalnızca bir kez gizlendiğini kontrol eder. Solitaire kartları rastgele karıştırılır. Bu yüzden bazı dağıtımlar, gerçek masada olduğu gibi, kazanılamaz. Klavye testinin metinleri bu site için yazıldı.",
+          "Her oyunun otomatik testleri de vardır. Bu testler yüzlerce oyunu kendi kendine oynar ve hiçbir kuralın bozulmadığını kontrol eder."
+        ]
+      },
+      {
+        "h2": "Diller",
+        "paragraphs": [
+          "Site Türkçe, İngilizce, İtalyanca, Lehçe ve Brezilya Portekizcesi olarak yayımlanır. Metinleri geliştirmeye devam ediyoruz. Size tuhaf gelen bir cümle görürseniz lütfen bize yazın."
+        ]
+      },
+      {
+        "h2": "Bir hata mı buldunuz?",
+        "paragraphs": [
+          "{email} adresine yazın. Hangi sayfada olduğunuzu, ne olduğunu ve ne beklediğinizi anlatın. Telefonunuzun ya da bilgisayarınızın türü ve bir ekran görüntüsü çok işimize yarar. Yanlış bulmaca, yanlış kelime ya da bozuk kural bildirimlerinin hepsini kontrol ederiz."
+        ]
+      }
+    ]
+  },
+  "legal-contact": {
+    "lead": "Bir sorunuz ya da öneriniz mi var, yoksa oyunda bir şey mi ters gitti? Bize sitenin beş dilinden herhangi birinde e-posta gönderin.",
+    "sections": [
+      {
+        "h2": "Adresimiz",
+        "paragraphs": ["E-posta: {email}", "Mindorio’yu {owner} işletir."]
+      },
+      {
+        "h2": "Bir şey çalışmıyorsa",
+        "paragraphs": [
+          "Hangi sayfada olduğunuzu ve sorundan hemen önce ne yaptığınızı yazın. Cihazınızın ve tarayıcınızın adını da ekleyin. Bir ekran görüntüsü çoğu zaman uzun bir açıklamadan daha çok şey anlatır."
+        ]
+      },
+      {
+        "h2": "Verilerinizle ilgili sorular",
+        "paragraphs": [
+          "Gizlilik soruları için de aynı adresi kullanın, örneğin eski bir e-postanızın silinmesini istediğinizde. Haklarınızı gizlilik politikasında okuyabilirsiniz."
+        ]
+      },
+      {
+        "h2": "Ne zaman yanıt alırsınız?",
+        "paragraphs": ["Mesajları kendimiz okuruz, bu yüzden yanıt birkaç gün sürebilir."]
+      }
+    ]
+  },
+  "legal-licenses": {
+    "lead": "Mindorio, yazılımlarını ücretsiz paylaşan pek çok insanın emeği üzerinde duruyor. Hepsine teşekkür ederiz.",
+    "sections": [
+      {
+        "h2": "Yazılımlar ve yazı tipleri",
+        "paragraphs": [
+          "Bunlar kullandığımız başlıca projelerdir. Her lisansın tam metni projenin kendi sayfasında yayımlanır."
+        ],
+        "table": {
+          "head": ["Ad", "Lisans"],
+          "rows": [
+            ["Next.js", "MIT"],
+            ["React", "MIT"],
+            ["next-intl", "MIT"],
+            ["Tailwind CSS", "MIT"],
+            ["zustand", "MIT"],
+            ["pure-rand", "MIT"],
+            ["interact.js", "MIT"],
+            ["Motion", "MIT"],
+            ["sudoku-core", "MIT"],
+            ["Playfair Display", "SIL OFL 1.1"],
+            ["Inter", "SIL OFL 1.1"]
+          ]
+        }
+      },
+      {
+        "h2": "Bize ait olanlar",
+        "paragraphs": [
+          "Kelime listelerini, klavye testinin metinlerini ve oyunların program kodunu biz yazdık. Sudoku bulmacalarını sudoku-core yardımıyla hazırladık."
+        ]
+      },
+      {
+        "h2": "Yazı tipleri doğrudan bizden",
+        "paragraphs": [
+          "İki yazı tipi de bu sitede durur. Tarayıcınızın onlar için başka bir şirkete bağlanması gerekmez."
+        ]
+      }
+    ]
   }
 }

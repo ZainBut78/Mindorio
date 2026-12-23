@@ -5,6 +5,7 @@ import it from './texts/it.json';
 import pl from './texts/pl.json';
 import ptBr from './texts/pt-br.json';
 import tr from './texts/tr.json';
+import { fillIn } from './owner';
 import type { PageText, TextBundle } from './types';
 
 export const textBundles: Record<Locale, TextBundle> = {
@@ -21,10 +22,22 @@ export interface ResolvedText {
   todoTranslate: boolean;
 }
 
+/** The same text with the owner, the email address and the date in it. */
+function withFacts(text: PageText, locale: Locale): PageText {
+  return {
+    ...text,
+    lead: fillIn(text.lead, locale),
+    sections: text.sections.map((section) => ({
+      ...section,
+      paragraphs: section.paragraphs.map((paragraph) => fillIn(paragraph, locale)),
+    })),
+  };
+}
+
 export function getText(locale: Locale, id: string): ResolvedText {
   const own = textBundles[locale][id];
-  if (own) return { text: own, todoTranslate: false };
+  if (own) return { text: withFacts(own, locale), todoTranslate: false };
   const fallback = textBundles[DEFAULT_LOCALE][id];
   if (!fallback) throw new Error(`No body text for route "${id}"`);
-  return { text: fallback, todoTranslate: locale !== DEFAULT_LOCALE };
+  return { text: withFacts(fallback, locale), todoTranslate: locale !== DEFAULT_LOCALE };
 }
