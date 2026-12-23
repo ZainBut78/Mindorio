@@ -1,127 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
 import { checkEndScreen } from './endScreen';
-import { LOCALES, pathOf, registry, type Locale } from './registry';
+import { LOCALES, pathOf, registry } from './registry';
+import {
+  card,
+  dragTo,
+  expectReadable,
+  klondike,
+  openKlondike,
+  openSpider,
+  PHONE,
+  pile,
+  spider,
+  stat,
+} from './solitaireTable';
 
-const klondike = registry.find((entry) => entry.id === 'game-klondike')!;
-const spider = registry.find((entry) => entry.id === 'game-spider')!;
-const PHONE = { width: 375, height: 667 };
-
-type Suits = 1 | 2 | 4;
-interface Card {
-  suit: string;
-  rank: number;
-  faceUp: boolean;
-}
-const suitNames = ['S', 'H', 'D', 'C'];
-
-/** "H5 -S4" as cards; the minus means face down. */
-const cards = (text: string): Card[] =>
-  text
-    .split(' ')
-    .filter(Boolean)
-    .map((name) => ({
-      suit: name.replace('-', '')[0]!,
-      rank: Number(name.replace('-', '').slice(1)),
-      faceUp: !name.startsWith('-'),
-    }));
-
-/** Takes the given cards out of the deck. What is left has to go somewhere: see the two tables. */
-function restOf(deck: Card[], used: Card[]): Card[] {
-  const rest = [...deck];
-  for (const card of used) {
-    const at = rest.findIndex((other) => other.suit === card.suit && other.rank === card.rank);
-    if (at === -1) throw new Error(`${card.suit}${card.rank} is used too often`);
-    rest.splice(at, 1);
-  }
-  return rest;
-}
-const deckOf = (suits: string[]): Card[] =>
-  suits.flatMap((suit) =>
-    Array.from({ length: 13 }, (_, i) => ({ suit, rank: i + 1, faceUp: false })),
-  );
-
-/** Opens a page with a saved game, so that a test starts from a known table. */
-async function openTable(
-  page: Page,
-  entry: typeof klondike,
-  config: { variant: string; drawCount: number; suits: number },
-  piles: unknown[],
-  locale: Locale = 'en',
-): Promise<void> {
-  const save = {
-    v: 1,
-    seed: 1,
-    cfg: JSON.stringify({ variant: config.variant }),
-    state: JSON.stringify({ seed: 1, config, piles, score: config.variant === 'spider' ? 500 : 0 }),
-    moves: 0,
-    elapsedMs: 0,
-    status: 'idle',
-  };
-  await page.addInitScript(
-    ([key, value]) => {
-      if (!sessionStorage.getItem('table')) localStorage.setItem(key!, value!);
-      sessionStorage.setItem('table', 'set');
-    },
-    [`mindorio:game:${entry.id}`, JSON.stringify(save)],
-  );
-  await page.goto(pathOf(entry, locale));
-  await expect(page.locator('[data-place]').first()).toBeVisible();
-}
-
-/** Klondike with these columns. All other cards are in the stock, or already on the foundations. */
-async function openKlondike(
-  page: Page,
-  columns: string[],
-  foundationsUpTo = 0,
-  locale: Locale = 'en',
-): Promise<void> {
-  const shown = Array.from({ length: 7 }, (_, i) => cards(columns[i] ?? ''));
-  const foundations = suitNames.map((suit) =>
-    deckOf([suit])
-      .slice(0, foundationsUpTo)
-      .map((card) => ({ ...card, faceUp: true })),
-  );
-  await openTable(
-    page,
-    klondike,
-    { variant: 'klondike', drawCount: 1, suits: 4 },
-    [
-      { kind: 'stock', cards: restOf(deckOf(suitNames), [...shown.flat(), ...foundations.flat()]) },
-      { kind: 'waste', cards: [] },
-      ...foundations.map((pile, i) => ({ kind: 'foundation', suit: suitNames[i], cards: pile })),
-      ...shown.map((column) => ({ kind: 'column', cards: column })),
-    ],
-    locale,
-  );
-}
-
-async function openSpider(page: Page, columns: string[], suits: Suits = 4): Promise<void> {
-  const shown = Array.from({ length: 10 }, (_, i) => cards(columns[i] ?? ''));
-  const deck = deckOf(Array.from({ length: 8 }, (_, i) => suitNames[i % suits]!));
-  await openTable(page, spider, { variant: 'spider', drawCount: 1, suits }, [
-    { kind: 'stock', cards: restOf(deck, shown.flat()) },
-    ...Array.from({ length: 8 }, () => ({ kind: 'foundation', cards: [] })),
-    ...shown.map((column) => ({ kind: 'column', cards: column })),
-  ]);
-}
-
-const card = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-const pile = (page: Page, name: string | RegExp) => page.getByRole('group', { name });
-const stat = (page: Page, name: string) => page.locator(`[data-stat="${name}"]`);
-
-async function dragTo(page: Page, name: string, target: string | RegExp): Promise<void> {
-  const from = (await card(page, name).boundingBox())!;
-  const to = (await pile(page, target).boundingBox())!;
-  await page.mouse.move(from.x + 12, from.y + 8);
-  await page.mouse.down();
-  await page.mouse.move(from.x + 30, from.y + 30, { steps: 4 });
-  await page.mouse.move(to.x + 14, to.y + 20, { steps: 8 });
-  await page.mouse.up();
-}
+const solitairePages = registry.filter((entry) => entry.engine?.id === 'solitaire');
 
 test.describe('pages', () => {
-  for (const entry of [klondike, spider]) {
-    for (const locale of LOCALES) {
+  for (const entry of solitairePages) {
+    for (const locale of LOCALES.filter((l) => entry.locales[l])) {
       test(`${entry.id} ${locale}: no errors, and the whole board is on a phone's first screen`, async ({
         page,
       }) => {
@@ -129,7 +26,7 @@ test.describe('pages', () => {
         page.on('pageerror', (e) => errors.push(e.message));
         page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
         await page.setViewportSize(PHONE);
-        await page.goto(pathOf(entry, locale as Locale));
+        await page.goto(pathOf(entry, locale));
         const board = (await page.locator('[data-game-board]').boundingBox())!;
         expect(board.y + board.height).toBeLessThanOrEqual(667);
         for (const one of await page.locator('[data-pile]').all()) {
@@ -147,11 +44,11 @@ test.describe('pages', () => {
   }
 
   for (const size of [PHONE, { width: 390, height: 844 }]) {
-    test(`${size.width}x${size.height}: the buttons are on the first screen, under the board`, async ({
+    test(`${size.width}x${size.height}: the buttons are on the first screen, on every solitaire page`, async ({
       page,
     }) => {
       await page.setViewportSize(size);
-      for (const entry of [klondike, spider]) {
+      for (const entry of solitairePages) {
         await page.goto(pathOf(entry, 'en'));
         const board = (await page.locator('[data-game-board]').boundingBox())!;
         for (const name of ['Undo', 'Hint', 'New game']) {
@@ -165,18 +62,23 @@ test.describe('pages', () => {
 
   test('1280x800: the board is on the first screen', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    for (const entry of [klondike, spider]) {
+    for (const entry of solitairePages) {
       await page.goto(pathOf(entry, 'en'));
       const board = (await page.locator('[data-game-board]').boundingBox())!;
       expect(board.y + board.height).toBeLessThanOrEqual(800);
     }
   });
 
-  test('all solitaire pages of a language link to each other', async ({ page }) => {
-    const pages = registry.filter((e) => /^game-(klondike|spider)/.test(e.id));
+  test('all solitaire pages of a language link to each other, and the Games page to all', async ({
+    page,
+  }) => {
+    const gamesPage = registry.find((e) => e.id === 'hub-games')!;
     for (const locale of LOCALES) {
-      const here = pages.filter((e) => e.locales[locale]);
-      expect(here.length).toBe(locale === 'en' ? 4 : 2);
+      const here = solitairePages.filter((e) => e.locales[locale]);
+      expect(here.length).toBe(locale === 'en' ? 9 : 2);
+      await page.goto(pathOf(gamesPage, locale));
+      for (const to of here)
+        await expect(page.locator(`main a[href="${pathOf(to, locale)}"]`)).toBeVisible();
       for (const from of here) {
         await page.goto(pathOf(from, locale));
         for (const to of here)
@@ -423,24 +325,7 @@ test.describe('readable and calm', () => {
         const whole = (await page.locator('[data-game-board]').boundingBox())!;
         expect(whole.y + whole.height).toBeLessThanOrEqual(PHONE.height);
       }
-      const board = (await page.locator('[data-felt]').boundingBox())!;
-      const boxes = await pile(page, /^Column 1,/)
-        .locator('[data-card-corner]')
-        .evaluateAll((corners) =>
-          corners.map((el) => {
-            const { top, bottom, width } = el.getBoundingClientRect();
-            const card = el.closest('[data-place]')!.getBoundingClientRect();
-            return { top, bottom, width, cardWidth: card.width, cardBottom: card.bottom };
-          }),
-        );
-      expect(boxes).toHaveLength(17);
-      for (const [i, box] of boxes.entries()) {
-        expect(box.width).toBeLessThanOrEqual(box.cardWidth);
-        expect(box.cardBottom).toBeLessThanOrEqual(board.y + board.height);
-        // The next card may only cover the empty edge under the letters (a fifth of the line).
-        const next = boxes[i + 1];
-        if (next) expect(next.top - box.top).toBeGreaterThanOrEqual((box.bottom - box.top) * 0.8);
-      }
+      await expectReadable(page, /^Column 1,/, 17);
     });
   }
 
@@ -450,6 +335,8 @@ test.describe('readable and calm', () => {
     }) => {
       await page.setViewportSize(size);
       await openSpider(page, ['S10', 'H10', 'S13']);
+      // The saved table replaces the first deal, so wait for it before measuring.
+      await expect(pile(page, 'Column 1, cards: 1')).toBeVisible();
       const corner = page.locator('[data-card-corner]').first();
       const fontSize = () => corner.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       const normal = await fontSize();

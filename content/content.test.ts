@@ -12,7 +12,17 @@ import {
   textBundles,
   validateRegistry,
 } from './index';
-import type { RouteEntry } from './index';
+import type { PageText, RouteEntry } from './index';
+
+/** All words of a page body: lead, sections and questions. */
+function wordCount(text: PageText): number {
+  const parts = [
+    text.lead,
+    ...text.sections.flatMap((section) => [section.h2, ...section.paragraphs]),
+    ...(text.faq ?? []).flatMap((item) => [item.q, item.a]),
+  ];
+  return parts.join(' ').split(/\s+/).length;
+}
 
 const clone = (): RouteEntry[] => structuredClone(registry);
 
@@ -143,6 +153,18 @@ describe('page bodies', () => {
         expect(words, locale).toBeGreaterThanOrEqual(300);
         expect(words, locale).toBeLessThanOrEqual(500);
       }
+    },
+  );
+
+  it.each(['game-golf', 'game-scorpion', 'game-forty-thieves', 'game-eight-off', 'game-russian'])(
+    '%s is English only, has 350 to 500 words and falls back to Klondike',
+    (id) => {
+      const entry = getEntryById(id)!;
+      expect(LOCALES.filter((locale) => hasLocale(entry, locale))).toEqual(['en']);
+      expect(entry.fallback).toBe('game-klondike');
+      const words = wordCount(textBundles.en[id]!);
+      expect(words).toBeGreaterThanOrEqual(350);
+      expect(words).toBeLessThanOrEqual(500);
     },
   );
 

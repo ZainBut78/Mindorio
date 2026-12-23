@@ -350,6 +350,121 @@
     }
   },
   {
+    "id": "game-golf",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-klondike",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "golf"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/golf-solitaire",
+        "title": "Golf Solitaire – Play Free Online, Quick Card Game | Mindorio",
+        "description": "Play Golf Solitaire free online. Clear seven columns with long chains, one card up or down. Rules, chain strategy, unlimited undo and hints.",
+        "h1": "Golf Solitaire"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/golf-solitaire/"
+    }
+  },
+  {
+    "id": "game-scorpion",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-klondike",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "scorpion"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/scorpion-solitaire",
+        "title": "Scorpion Solitaire – Play Free Online | Mindorio",
+        "description": "Play Scorpion Solitaire free online: move any open card with its whole tail and build four runs from King to Ace. Rules, tips, undo and hints.",
+        "h1": "Scorpion Solitaire"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/scorpion-solitaire/"
+    }
+  },
+  {
+    "id": "game-forty-thieves",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-klondike",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "forty-thieves"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/forty-thieves-solitaire",
+        "title": "Forty Thieves Solitaire – Play Free Online | Mindorio",
+        "description": "Play Forty Thieves Solitaire free online with two decks and one pass through the stock. Clear rules, strategy for empty columns, undo and hints.",
+        "h1": "Forty Thieves Solitaire"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/forty-thieves-solitaire/"
+    }
+  },
+  {
+    "id": "game-eight-off",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-klondike",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "eight-off"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/eight-off-solitaire",
+        "title": "Eight Off Solitaire – Play Free Online | Mindorio",
+        "description": "Play Eight Off Solitaire free online: all cards open, eight free cells and building in one suit. Learn the rules and how to plan your cells.",
+        "h1": "Eight Off Solitaire"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/eight-off-solitaire/"
+    }
+  },
+  {
+    "id": "game-russian",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-klondike",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "russian"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/russian-solitaire",
+        "title": "Russian Solitaire – Play Free Online | Mindorio",
+        "description": "Play Russian Solitaire free online, the strict sister of Yukon. No stock, one suit, any open card may move. Rules, strategy, undo and hints.",
+        "h1": "Russian Solitaire"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/russian-solitaire/"
+    }
+  },
+  {
     "id": "game-lines",
     "type": "game",
     "parent": "hub-games",

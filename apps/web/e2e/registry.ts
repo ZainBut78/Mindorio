@@ -17,6 +17,7 @@ export interface Entry {
   id: string;
   type: 'home' | 'hub' | 'game' | 'quiz' | 'brain' | 'legal';
   parent?: string;
+  engine?: { id: string };
   locales: Partial<
     Record<Locale, { slug: string; title: string; description: string; h1: string }>
   >;

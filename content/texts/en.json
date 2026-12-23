@@ -559,5 +559,252 @@
         "a": "No. It shows a move that brings the game forward, such as turning over a card. It does not look at hidden cards and cannot see the whole way to a win."
       }
     ]
+  },
+  "game-golf": {
+    "lead": "Golf Solitaire is quick, open and surprisingly hard to finish. You see all 35 cards of the table from the start and clear them one by one onto a single pile. A game takes two or three minutes, so there is always time for one more round.",
+    "sections": [
+      {
+        "h2": "Golf Solitaire rules",
+        "paragraphs": [
+          "Seven columns of five cards lie face up. One card starts the waste, and the other 16 cards form the stock.",
+          "Take the top card of any column and put it on the waste when it is exactly one rank higher or lower. Suits and colours do not matter: on a 7 you may play any 6 or any 8. Then the new card counts, and you look for its neighbours.",
+          "The order has two ends. Nothing but a Queen goes on a King, and nothing but a 2 goes on an Ace. King and Ace do not connect. You never build on the columns, and an empty column stays empty.",
+          "When no card fits, turn the next card of the stock. There is only one pass, so you get 16 fresh starts and no more. The game is won when all seven columns are gone."
+        ]
+      },
+      {
+        "h2": "Think in chains",
+        "paragraphs": [
+          "The whole game is about long chains. Before you touch a card, follow the path with your eyes: 7, 8, 9, 8, 7, 6 clears six cards with one card from the stock. A chain may turn around as often as you like.",
+          "When two cards fit, compare what lies under them. A move that opens a useful neighbour is worth more than one that opens a King.",
+          "Try to keep the columns about equally long. Seven open cards give you far more choices than two tall columns, and in the last phase every choice counts."
+        ]
+      },
+      {
+        "h2": "Kings, Aces and the stock",
+        "paragraphs": [
+          "Kings and Aces are the brakes of the game. A King can only follow a Queen, and after it you need another Queen. So play a King at the end of a chain, just before you would turn a card anyway.",
+          "Count the Queens as they go. When all four are buried in the waste, a King on the table can never leave."
+        ]
+      },
+      {
+        "h2": "Score",
+        "paragraphs": [
+          "Each card you clear is worth 10 points, so an empty table makes 350. Leaving five cards or fewer is already a good round."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can every game of Golf Solitaire be won?",
+        "a": "No. The cards are dealt at random, the stock is short and King and Ace do not connect. Most games end with a few cards left. That is normal."
+      },
+      {
+        "q": "What happens when I am stuck?",
+        "a": "If the stock is empty and nothing fits, we tell you at once. You can undo as many moves as you want and try another chain, or deal a new game."
+      },
+      {
+        "q": "How does the hint choose a card?",
+        "a": "It looks for the longest chain you can play right now. It does not look into the stock, so it is good advice and not a promise."
+      }
+    ]
+  },
+  "game-scorpion": {
+    "lead": "Scorpion looks like Spider but plays in its own way. You may pick up any open card, no matter what lies on it, and drag the whole tail along. That freedom is the fun of the game and also its sting: a careless move can lock a column for good.",
+    "sections": [
+      {
+        "h2": "How Scorpion Solitaire works",
+        "paragraphs": [
+          "One deck is dealt to seven columns of seven cards. In the first four columns the three lowest cards are face down. Three more cards wait in the stock.",
+          "You build down in the same suit. The 9 of hearts goes only on the 10 of hearts, and that 10 must be the last card of its column. You may take the 9 from anywhere, and every card lying on it comes along, in any order.",
+          "A face-down card turns over when it is free. An empty column takes only a King, again with everything on it.",
+          "The stock is used once: its three cards go face up on the first three columns. You win when the table shows four complete runs from King to Ace, one in each suit. Finished runs stay where they are."
+        ]
+      },
+      {
+        "h2": "Each card has only one place",
+        "paragraphs": [
+          "There is one deck, so every card fits on exactly one other card. This makes Scorpion a game of looking ahead. Pick a card you need and ask what must move before its partner is free.",
+          "Watch out for knots. If the 5 of clubs lies under the 6 of clubs in the same column, with the 6 above it, the 5 can never reach its place until the 6 leaves. If the 6 waits for the 7 and the 7 is under the 5, the game is over without a warning."
+        ]
+      },
+      {
+        "h2": "Good habits",
+        "paragraphs": [
+          "Turn over the face-down cards first. There are twelve of them, and a hidden card often blocks a whole suit.",
+          "Be patient with the stock. The three cards may help, but they also cover the first three columns. Deal them when you have no better move, and check first which cards you are about to bury.",
+          "Empty a column only when a King is ready to go there. Choose the King that frees the most, not the one that is nearest.",
+          "Undo is part of learning this game. Go back five moves, try the other card, and compare."
+        ]
+      },
+      {
+        "h2": "Points",
+        "paragraphs": [
+          "Turning over a card brings 5 points and each complete run 100, so a finished game is worth 460."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is every Scorpion deal winnable?",
+        "a": "No. Many random deals contain a knot that no move can open. With good play and Undo you will win some games, but nobody wins them all."
+      },
+      {
+        "q": "What is the difference from Spider?",
+        "a": "Spider moves only ordered runs and uses two decks. Scorpion has one deck, builds in one suit, and lets you move messy groups of cards."
+      },
+      {
+        "q": "Why does my King not move?",
+        "a": "A King goes only to an empty column. If there is none, clear one first."
+      }
+    ]
+  },
+  "game-forty-thieves": {
+    "lead": "Forty Thieves is one of the great tests of patience. Forty open cards lie on the table, two full decks are in play, and you may move only one card at a time. Every decision is small, and nearly all matter.",
+    "sections": [
+      {
+        "h2": "Rules of Forty Thieves",
+        "paragraphs": [
+          "Two decks make 104 cards. Ten columns get four cards each, all face up: these are the forty thieves. The other 64 cards are the stock.",
+          "Eight foundations wait above the table, two for each suit. They grow from Ace to King. On the columns you build down in the same suit, so the 8 of spades goes only on a 9 of spades. Two such cards do not move together. You carry them over one by one.",
+          "Any card may go to an empty column. The stock gives one card at a time to the waste, and the top card of the waste can always be played. When the stock is finished, the waste is not turned over again.",
+          "You win when all 104 cards have reached the foundations."
+        ]
+      },
+      {
+        "h2": "Empty columns are your hands",
+        "paragraphs": [
+          "Since only single cards move, a run of three needs two free places to change its column. With no empty column you can hardly rearrange anything. So the first goal is to clear one column, and the second is to keep it clear.",
+          "Look for the column with low cards on top and Aces or twos inside. It is usually the quickest to open. Do not fill an empty column with the first card you see: wait until the move frees at least two others."
+        ]
+      },
+      {
+        "h2": "Playing the waste",
+        "paragraphs": [
+          "The waste grows quickly, and what goes in early comes out late. Before you turn a card, look at the table once more. If the top card of the waste fits a column without blocking anything, play it there.",
+          "Leave a possible move alone when it hurts. Covering a 4 with a 3 is no help when you need that 4 for the foundation in two turns.",
+          "Remember that every card exists twice. When one 6 of diamonds is buried deep, the other may still come from the stock. This is often the way out of a position that looks hopeless."
+        ]
+      },
+      {
+        "h2": "Points",
+        "paragraphs": [
+          "A card on a foundation brings 10 points, and taking one back costs 15. A complete game is worth 1,040 points."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often can Forty Thieves be won?",
+        "a": "Not often. The deals are random and some have no solution at all, and even strong players lose most of the others. Treat every win as something special."
+      },
+      {
+        "q": "What if no card fits any more?",
+        "a": "When the stock is empty and nothing can move, a message appears with two buttons: Undo and New game. Going back to the moment before you filled the last empty column often helps."
+      },
+      {
+        "q": "Can I go through the stock twice?",
+        "a": "No, there is one pass. That is what makes this game strict, and it is why the order of your moves is so important."
+      }
+    ]
+  },
+  "game-eight-off": {
+    "lead": "In Eight Off nothing is hidden. All 52 cards are visible from the first second, and eight free cells help you to put them in order. If you like FreeCell, you will feel at home here, but building in one suit asks for a different plan.",
+    "sections": [
+      {
+        "h2": "The rules of Eight Off",
+        "paragraphs": [
+          "Eight columns of six cards lie face up. The last four cards of the deck start in four of the eight free cells, so half of your cells are taken before you begin.",
+          "A cell holds one card of any kind. You may put the last card of a column there and bring it back whenever it fits.",
+          "On the columns you build down in the same suit: the jack of clubs goes on the queen of clubs and nowhere else. An empty column takes only a King. The four foundations grow from Ace to King, and the game is won when they hold every card.",
+          "You may move an ordered run in one go if you have enough empty cells to carry it card by card. With two empty cells, three cards can travel together."
+        ]
+      },
+      {
+        "h2": "Look after your cells",
+        "paragraphs": [
+          "Free cells feel like plenty at the start, and that is the trap. Each card you park makes the next runs shorter and your choices fewer. Before you use a cell, know which move will empty it again.",
+          "The four cards that begin in the cells deserve attention. See which column cards they wait for. A King among them needs an empty column, so it may sit there for a long time."
+        ]
+      },
+      {
+        "h2": "Plan backwards from the Aces",
+        "paragraphs": [
+          "Find the four Aces and the twos. Count how many cards lie on each of them, and begin with the column where the way is shortest.",
+          "Then look for a column you can empty. An empty column is only useful for a King, but a King with its queen and jack in place takes a whole suit off your mind.",
+          "Because you build in one suit, a card on its right place gets in nobody's way. Joining two cards is nearly always a good move, even when it seems to bring nothing."
+        ]
+      },
+      {
+        "h2": "Points",
+        "paragraphs": [
+          "Each card on a foundation brings 10 points and a card taken back costs 15, so a perfect game ends with 520."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is every Eight Off game solvable?",
+        "a": "Most deals can be solved, but not all of them. We deal at random and do not check first, so now and then you will meet a game that nobody could win."
+      },
+      {
+        "q": "How is it different from FreeCell?",
+        "a": "FreeCell has four cells, all empty at the start, and builds in alternating colours. Eight Off has eight cells, half of them full, and builds in one suit."
+      },
+      {
+        "q": "Why can I not move my run?",
+        "a": "You need one empty cell for every card of the run except one. Free a cell, or move a shorter part."
+      }
+    ]
+  },
+  "game-russian": {
+    "lead": "Russian Solitaire is the strict sister of Yukon. There is no stock to save you: all 52 cards are on the table, and every useful move is somewhere in front of you. It is a slow, thoughtful game that rewards a sharp eye.",
+    "sections": [
+      {
+        "h2": "Russian Solitaire rules",
+        "paragraphs": [
+          "The first of the seven columns holds a single card. The others begin with one to six face-down cards, and each of them has five open cards on top.",
+          "You build down in the same suit. The 7 of diamonds goes on the 8 of diamonds and on no other card. You may move any open card, even from the middle of a column. All cards on top of it travel along, whatever their order.",
+          "A face-down card turns over by itself once nothing lies on it. Only a King may start an empty column.",
+          "The four foundations are built from Ace to King, one suit each. When every card is there, you have won."
+        ]
+      },
+      {
+        "h2": "Finding the hidden moves",
+        "paragraphs": [
+          "Beginners look at the last cards of the columns. In this game you should look at all open cards. Take the last card of each column and search the table for the one just below it in the same suit. That is the complete list of your moves, and it is never longer than seven, apart from Kings and foundations.",
+          "With so few choices, order is everything. Before you move a group, look at the card that will be free afterwards. If it turns over a hidden card or opens a new partner, go on. If not, keep the move for later: it will usually still be there."
+        ]
+      },
+      {
+        "h2": "Strategy that helps",
+        "paragraphs": [
+          "Open the short columns first. The second column hides one card and the third hides two, so they give quick results and may soon be ready for a King.",
+          "Free the Aces early, since the foundations are the only place where cards leave the table.",
+          "Avoid putting a long, messy group on a card you need soon. The group must move again before you can reach what is under it, and each of its cards has only one possible place.",
+          "When you must choose between two Kings, take the one whose queen is already open."
+        ]
+      },
+      {
+        "h2": "Points",
+        "paragraphs": [
+          "You get 10 points for a card on a foundation and 5 for turning one over. Taking a card back from a foundation costs 15. A full game brings 625 points."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can Russian Solitaire always be won?",
+        "a": "No, and it is one of the hardest games on this site. Random deals are often blocked from the start. A win every now and then is a very good result."
+      },
+      {
+        "q": "What is the difference from Yukon?",
+        "a": "The deal is the same, but Yukon builds in alternating colours. Russian builds in one suit, which leaves far fewer moves."
+      },
+      {
+        "q": "What does the hint do here?",
+        "a": "It prefers moves that turn over a card, then the foundations, then pairs of the same suit. If no useful move is left, it tells you so."
+      }
+    ]
   }
 }
