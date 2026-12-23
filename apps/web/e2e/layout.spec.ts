@@ -1,4 +1,5 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { type Locator } from '@playwright/test';
+import { expect, test } from './test';
 import { LOCALES, pathOf, registry } from './registry';
 
 const BOARD_GAMES = ['game-lines', 'game-sudoku', 'game-sudoku-killer'];

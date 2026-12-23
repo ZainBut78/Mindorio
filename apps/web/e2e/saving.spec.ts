@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { expect, test } from './test';
 import { pathOf, registry } from './registry';
 
 const sudoku = registry.find((entry) => entry.id === 'game-sudoku')!;

@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { expect, test } from './test';
 import { allRoutes, HREFLANG, INDEXING, LOCALES, pathOf, registry, SITE } from './registry';
 
 const SHOTS = path.resolve(process.cwd(), '../../test-results/screenshots');

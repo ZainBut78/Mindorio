@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { allRoutes, HREFLANG, INDEXING, LOCALES, pathOf, registry, SITE } from './registry';
 
 test('"/" answers 301 → /en/ (no language auto-detection)', async ({ request }) => {

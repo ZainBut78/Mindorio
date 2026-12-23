@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { expect, test } from './test';
 import { checkEndScreen } from './endScreen';
 import { LOCALES, pathOf, registry } from './registry';
 import {
@@ -335,8 +336,6 @@ test.describe('readable and calm', () => {
     }) => {
       await page.setViewportSize(size);
       await openSpider(page, ['S10', 'H10', 'S13']);
-      // The saved table replaces the first deal, so wait for it before measuring.
-      await expect(pile(page, 'Column 1, cards: 1')).toBeVisible();
       const corner = page.locator('[data-card-corner]').first();
       const fontSize = () => corner.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       const normal = await fontSize();

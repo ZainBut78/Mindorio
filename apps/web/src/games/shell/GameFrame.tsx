@@ -199,8 +199,9 @@ export function GameFrame<State, Move>({
   const ended = session.won || session.lost;
   const paused = session.status === 'paused';
 
+  // Busy until the saved or new game has replaced the table that every page starts with.
   return (
-    <div className="flex flex-col gap-3">
+    <div aria-busy={!session.ready} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted sm:text-sm xl:justify-end xl:gap-x-5">
         {options ? <div className="mr-auto hidden xl:block">{options}</div> : null}
         {session.isDaily ? (

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { expect, test } from './test';
 import { LOCALES, pathOf, registry, type Locale } from './registry';
 
 const klondike = registry.find((e) => e.id === 'game-klondike')!;
