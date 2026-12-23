@@ -154,6 +154,7 @@
     "cannotMove": "Tej karty nie można teraz przenieść.",
     "pickedUp": "{card}: karta podniesiona. Przejdź do stosu i naciśnij spację.",
     "howTo": "Dotknij karty, aby trafiła w najlepsze miejsce, albo ją przeciągnij. Klawiatura: strzałki przesuwają, Enter wysyła kartę, spacja podnosi i odkłada, Escape anuluje.",
-    "morePages": "Więcej pasjansów"
+    "morePages": "Więcej pasjansów",
+    "cell": "Wolne pole"
   }
 }

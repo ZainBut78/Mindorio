@@ -1,10 +1,13 @@
-import type { CSSProperties, KeyboardEvent, Ref } from 'react';
+import { Fragment, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
 import {
   canPickUp,
+  solitaireEngine,
   type Card,
   type Pile,
+  type PileKind,
   type SolitaireMove,
   type SolitaireState,
+  type VariantName,
 } from '@mindorio/engine-solitaire';
 import { cn } from '@mindorio/ui';
 import { SUIT_SIGN } from '@/lib/suits';
@@ -16,6 +19,13 @@ import styles from './solitaire.module.css';
 
 /** A face-down card takes less room in a column than a face-up one. */
 const FACE_DOWN_STEP = 0.4;
+
+/** Piles that lie next to the columns instead of above them, so that long columns get more room. */
+const SIDE_PILES: Partial<Record<VariantName, PileKind>> = {
+  scorpion: 'stock',
+  'eight-off': 'foundation',
+  russian: 'foundation',
+};
 
 export interface BoardProps {
   state: SolitaireState;
@@ -99,8 +109,9 @@ function CardButton({
 /** What an empty pile shows: its suit, or a circle when the waste can go back to the stock. */
 function EmptySign({ state, pile }: { state: SolitaireState; pile: Pile | undefined }) {
   if (pile?.suit) return <span aria-hidden="true">{SUIT_SIGN[pile.suit]}</span>;
-  const wasteHasCards = state.piles.some((p) => p.kind === 'waste' && p.cards.length > 0);
-  return pile?.kind === 'stock' && wasteHasCards ? <span aria-hidden="true">↻</span> : null;
+  const canTurnBack =
+    pile?.kind === 'stock' && solitaireEngine.isValidMove(state, { kind: 'stock' });
+  return canTurnBack ? <span aria-hidden="true">↻</span> : null;
 }
 
 /** A card that is only there to look at, because another card lies on it. */
@@ -164,7 +175,7 @@ function Column({ board, index, pile }: { board: BoardProps; index: number; pile
   );
 }
 
-/** Stock, waste or a Klondike foundation. Only the top card can be used. */
+/** Stock, waste, a cell or a foundation. Only the top card can be used. */
 function TopPile({ board, index, pile }: { board: BoardProps; index: number; pile: Pile }) {
   const { state, labels } = board;
   const top = pile.cards.length - 1;
@@ -231,40 +242,62 @@ function FinishedRuns({ state, labels }: { state: SolitaireState; labels: Solita
   );
 }
 
-/** The whole table: stock, waste and foundations above, the columns below. */
+/** The piles above the columns. */
+function TopRow({ board, columnCount }: { board: BoardProps; columnCount: number }) {
+  const { state, labels } = board;
+  const shown = state.piles
+    .map((pile, index) => ({ pile, index }))
+    .filter(({ pile }) => pile.kind !== 'column')
+    .filter(({ pile }) => pile.kind !== SIDE_PILES[state.config.variant])
+    // Spider's foundations have no suit: FinishedRuns draws them.
+    .filter(({ pile }) => pile.kind !== 'foundation' || pile.suit);
+  if (shown.length === 0) return null;
+  const firstFoundation = shown.find(({ pile }) => pile.kind === 'foundation');
+  return (
+    <div className={styles.row}>
+      {shown.map(({ pile, index }) => (
+        <Fragment key={index}>
+          {/* Free places go between the waste and the foundations. */}
+          {index === firstFoundation?.index && shown.length < columnCount ? (
+            <div aria-hidden="true" />
+          ) : null}
+          <TopPile board={board} index={index} pile={pile} />
+        </Fragment>
+      ))}
+      {state.config.variant === 'spider' ? <FinishedRuns state={state} labels={labels} /> : null}
+    </div>
+  );
+}
+
+/** The whole table: the columns, with the other piles above them or next to them. */
 export function SolitaireBoard(props: BoardProps) {
-  const { state, labels, onKeyDown, ref } = props;
+  const { state, onKeyDown, ref } = props;
   const piles = state.piles.map((pile, index) => ({ pile, index }));
   const columns = piles.filter(({ pile }) => pile.kind === 'column');
-  const topRow = piles.filter(({ pile }) => pile.kind === 'stock' || pile.kind === 'waste');
-  const foundations = piles.filter(({ pile }) => pile.kind === 'foundation');
+  const side = piles.filter(({ pile }) => pile.kind === SIDE_PILES[state.config.variant]);
   const longest = Math.max(...columns.map(({ pile }) => stepsDown(pile.cards).at(-1) ?? 0));
-  const buildsFoundations = foundations.some(({ pile }) => pile.suit !== undefined);
   return (
     <div
       ref={ref}
       onKeyDown={onKeyDown}
-      className={styles.table}
+      className={cn(styles.table, side.length > 0 && styles.withSide)}
       style={{ '--columns': columns.length, '--longest': longest } as CSSProperties}
     >
-      <div className={styles.row}>
-        {topRow.map(({ pile, index }) => (
-          <TopPile key={index} board={props} index={index} pile={pile} />
-        ))}
-        {buildsFoundations ? <div aria-hidden="true" /> : null}
-        {buildsFoundations ? (
-          foundations.map(({ pile, index }) => (
+      <div className={styles.main}>
+        <TopRow board={props} columnCount={columns.length} />
+        <div className={cn(styles.row, styles.columns)}>
+          {columns.map(({ pile, index }) => (
+            <Column key={index} board={props} index={index} pile={pile} />
+          ))}
+        </div>
+      </div>
+      {side.length > 0 ? (
+        <div className={styles.side}>
+          {side.map(({ pile, index }) => (
             <TopPile key={index} board={props} index={index} pile={pile} />
-          ))
-        ) : (
-          <FinishedRuns state={state} labels={labels} />
-        )}
-      </div>
-      <div className={cn(styles.row, styles.columns)}>
-        {columns.map(({ pile, index }) => (
-          <Column key={index} board={props} index={index} pile={pile} />
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

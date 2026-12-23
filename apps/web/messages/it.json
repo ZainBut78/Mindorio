@@ -154,6 +154,7 @@
     "cannotMove": "Questa carta ora non si può spostare.",
     "pickedUp": "{card}: carta presa. Vai su una pila e premi Spazio.",
     "howTo": "Tocca una carta per mandarla nel posto migliore, oppure trascinala. Tastiera: le frecce spostano, Invio manda la carta, Spazio la prende e la posa, Esc annulla.",
-    "morePages": "Altri solitari"
+    "morePages": "Altri solitari",
+    "cell": "Cella libera"
   }
 }

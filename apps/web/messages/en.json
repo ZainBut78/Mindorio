@@ -150,6 +150,7 @@
     "cannotMove": "That card cannot move now.",
     "pickedUp": "{card} picked up. Go to a pile and press Space.",
     "howTo": "Tap a card to send it to its best place, or drag it. Keyboard: arrow keys move, Enter sends a card, Space picks it up and puts it down, Escape cancels.",
-    "morePages": "More solitaire"
+    "morePages": "More solitaire",
+    "cell": "Free cell"
   }
 }

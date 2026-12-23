@@ -12,7 +12,7 @@ export function cardName(card: Card, labels: SolitaireLabels): string {
 export function pileName(state: SolitaireState, index: number, labels: SolitaireLabels): string {
   const pile = state.piles[index];
   if (!pile) return '';
-  const place = placeName(state, index, pile, labels);
+  const place = placeName(state, pile, labels);
   if (pile.cards.length === 0) return `${place}, ${labels.empty}`;
   const parts = [place, labels.cards.replace('{count}', String(pile.cards.length))];
   const faceDown = pile.cards.filter((card) => !card.faceUp).length;
@@ -21,16 +21,15 @@ export function pileName(state: SolitaireState, index: number, labels: Solitaire
   return parts.join(', ');
 }
 
-function placeName(
-  state: SolitaireState,
-  index: number,
-  pile: Pile,
-  labels: SolitaireLabels,
-): string {
+function placeName(state: SolitaireState, pile: Pile, labels: SolitaireLabels): string {
   if (pile.kind === 'stock') return labels.stock;
   if (pile.kind === 'waste') return labels.waste;
-  if (pile.kind === 'foundation')
-    return pile.suit ? `${labels.foundation} ${labels.suits[pile.suit]}` : labels.finishedRuns;
-  const firstColumn = state.piles.findIndex((other) => other.kind === 'column');
-  return `${labels.column} ${index - firstColumn + 1}`;
+  const alike = state.piles.filter((other) => other.kind === pile.kind && other.suit === pile.suit);
+  const number = alike.indexOf(pile) + 1;
+  if (pile.kind === 'cell') return `${labels.cell} ${number}`;
+  if (pile.kind === 'column') return `${labels.column} ${number}`;
+  if (!pile.suit) return labels.finishedRuns;
+  const name = `${labels.foundation} ${labels.suits[pile.suit]}`;
+  // Forty Thieves has two foundations for each suit.
+  return alike.length > 1 ? `${name} ${number}` : name;
 }

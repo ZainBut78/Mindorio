@@ -13,6 +13,7 @@ export interface SolitaireLabels {
   waste: string;
   foundation: string;
   column: string;
+  cell: string;
   /** Template with {count}. */
   cards: string;
   /** Template with {count}. */
@@ -43,6 +44,7 @@ export async function getSolitaireLabels(locale: Locale): Promise<SolitaireLabel
     waste: t('waste'),
     foundation: t('foundation'),
     column: t('column'),
+    cell: t('cell'),
     cards: t('cards'),
     faceDown: t('faceDown'),
     empty: t('empty'),

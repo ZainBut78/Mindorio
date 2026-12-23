@@ -154,6 +154,7 @@
     "cannotMove": "Essa carta não pode ser movida agora.",
     "pickedUp": "{card}: carta na mão. Vá até uma pilha e aperte Espaço.",
     "howTo": "Toque em uma carta para mandá-la ao melhor lugar, ou arraste-a. Teclado: as setas movem, Enter envia a carta, Espaço pega e solta, Esc cancela.",
-    "morePages": "Mais jogos de paciência"
+    "morePages": "Mais jogos de paciência",
+    "cell": "Célula livre"
   }
 }

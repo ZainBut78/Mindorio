@@ -1,6 +1,6 @@
 /*
- * All sizes come from the width of the board, so seven or ten columns always fit.
- * --columns (7 or 10) is set by SolitaireBoard.
+ * All sizes come from the width of the board, so all columns always fit.
+ * --columns (7 to 10) is set by SolitaireBoard. --side counts the piles next to the columns.
  */
 .board {
   container-type: inline-size;
@@ -27,7 +27,9 @@
 
 .table {
   --gap: 0.6cqw;
-  --fit-width: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  --side: 0;
+  --across: calc(var(--columns) + var(--side));
+  --fit-width: calc((100cqw - (var(--across) - 1) * var(--gap)) / var(--across));
   --card-width: min(5.25rem, 9svh, var(--fit-width));
   --card-height: calc(var(--card-width) * 1.4);
   /* Size of rank and suit. On narrow cards it follows the card, and large text mode raises it. */
@@ -35,9 +37,9 @@
   /* How far a face-up card shows above the next one, when there is room. */
   --step: calc(var(--corner) * 1.65);
   display: flex;
-  flex-direction: column;
   flex: 1;
-  gap: calc(var(--gap) + 0.25rem);
+  justify-content: center;
+  gap: var(--gap);
   /* The height at which even the longest column still shows every rank and suit. */
   --readable-height: calc(var(--card-height) + var(--longest) * var(--corner));
 }
@@ -63,6 +65,33 @@
 
 :global(html[data-large-text='true']) .table {
   --corner: min(1.1rem, calc(var(--card-width) * 0.5));
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--gap) + 0.25rem);
+}
+
+/* Foundations or stock next to the columns: one pile wide on phones, two on larger screens. */
+.withSide {
+  --side: 1;
+}
+.withSide .main {
+  flex: none;
+}
+.side {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--card-width));
+  align-content: start;
+  gap: var(--gap);
+  width: calc(var(--side) * (var(--card-width) + var(--gap)) - var(--gap));
+}
+@media (width >= 40rem) {
+  .withSide {
+    --side: 2;
+  }
 }
 
 .columns {

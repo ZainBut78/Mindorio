@@ -154,6 +154,7 @@
     "cannotMove": "Bu kart şu anda taşınamaz.",
     "pickedUp": "{card} alındı. Bir desteye git ve boşluk tuşuna bas.",
     "howTo": "Bir karta dokun, en iyi yerine gitsin; ya da kartı sürükle. Klavye: ok tuşları gezdirir, Enter kartı gönderir, boşluk tuşu alır ve bırakır, Escape iptal eder.",
-    "morePages": "Diğer solitaire oyunları"
+    "morePages": "Diğer solitaire oyunları",
+    "cell": "Boş hücre"
   }
 }

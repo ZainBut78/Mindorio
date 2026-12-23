@@ -1,11 +1,13 @@
 import type { RouteEntry } from '@mindorio/content';
-import { DEFAULT_CONFIG, type SolitaireConfig } from '@mindorio/engine-solitaire';
+import { VARIANT_NAMES, type SolitaireConfig } from '@mindorio/engine-solitaire';
 
 /** The settings a solitaire page starts with, from the registry. The player can change them. */
 export function solitaireConfigFor(entry: RouteEntry): SolitaireConfig {
   const raw = entry.engine?.config ?? {};
-  if (raw['variant'] !== 'spider')
-    return { ...DEFAULT_CONFIG, drawCount: raw['drawCount'] === 3 ? 3 : 1 };
   const suits = raw['suits'];
-  return { variant: 'spider', drawCount: 1, suits: suits === 2 || suits === 4 ? suits : 1 };
+  return {
+    variant: VARIANT_NAMES.find((name) => name === raw['variant']) ?? 'klondike',
+    drawCount: raw['drawCount'] === 3 ? 3 : 1,
+    suits: suits === 1 || suits === 2 ? suits : 4,
+  };
 }

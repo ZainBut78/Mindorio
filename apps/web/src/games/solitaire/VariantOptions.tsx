@@ -4,6 +4,10 @@ import type { SolitaireLabels } from './labels';
 
 type Option = Partial<Pick<SolitaireConfig, 'drawCount' | 'suits'>>;
 
+/** Only these games have something to choose. */
+export const hasOptions = ({ variant }: SolitaireConfig): boolean =>
+  variant === 'klondike' || variant === 'spider';
+
 /** The choices of each game: how many cards to draw, or how many suits. */
 function choicesFor(config: SolitaireConfig, labels: SolitaireLabels) {
   if (config.variant === 'klondike') {

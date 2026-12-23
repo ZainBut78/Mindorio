@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEven
 import {
   bestMoveFor,
   finishMoves,
+  isStuck,
   solitaireEngine,
   type SolitaireConfig,
   type SolitaireMove,
@@ -19,7 +20,7 @@ import { SolitaireBoard } from './SolitaireBoard';
 import styles from './solitaire.module.css';
 import { useCardAnimation } from './useCardAnimation';
 import { useCardDrag } from './useCardDrag';
-import { VariantOptions } from './VariantOptions';
+import { hasOptions, VariantOptions } from './VariantOptions';
 
 /** Time between two cards when the game finishes by itself. */
 const FINISH_DELAY_MS = 110;
@@ -55,6 +56,7 @@ export function SolitaireIsland({
   const [message, setMessage] = useState('');
   const [finishing, setFinishing] = useState(false);
   const canFinish = useMemo(() => finishMoves(state).length > 0, [state]);
+  const stuck = useMemo(() => isStuck(state), [state]);
   const place = nearestPlace(state, cursor);
 
   function playMove(move: SolitaireMove | null): boolean {
@@ -66,14 +68,18 @@ export function SolitaireIsland({
     return played;
   }
 
-  /** Cards dropped on any foundation go to the one of their own suit. */
+  /** Cards dropped on any foundation go to the one that takes them. */
   function moveCards(from: number, count: number, to: number): void {
-    const card = state.piles[from]?.cards.at(-count);
-    const isFoundation = state.piles[to]?.kind === 'foundation';
-    const own = state.piles.findIndex(
-      (pile) => pile.suit !== undefined && pile.suit === card?.suit,
+    const move: SolitaireMove = { kind: 'cards', from, count, to };
+    if (state.piles[to]?.kind !== 'foundation') {
+      playMove(move);
+      return;
+    }
+    const target = state.piles.findIndex(
+      (pile, index) =>
+        pile.kind === 'foundation' && solitaireEngine.isValidMove(state, { ...move, to: index }),
     );
-    playMove({ kind: 'cards', from, count, to: isFoundation && own !== -1 ? own : to });
+    playMove(target === -1 ? move : { ...move, to: target });
   }
   useCardDrag(boardRef, moveCards);
 
@@ -162,6 +168,11 @@ export function SolitaireIsland({
     session.newGame(config);
   }
 
+  function undo(): void {
+    clearTable();
+    session.undo();
+  }
+
   function changeOption(option: Partial<SolitaireConfig>): void {
     const inProgress = session.moves > 0 && !session.won;
     if (inProgress && !window.confirm(text.confirmNew)) return;
@@ -179,16 +190,13 @@ export function SolitaireIsland({
         session={{
           ...session,
           newGame: () => newGame(),
-          undo: () => {
-            clearTable();
-            session.undo();
-          },
+          undo,
         }}
         labels={labels}
         onHint={showHint}
         // Everyone gets the same daily game, so its settings cannot be changed.
         options={
-          session.isDaily ? null : (
+          session.isDaily || !hasOptions(state.config) ? null : (
             <VariantOptions config={state.config} labels={text} onChoose={changeOption} />
           )
         }
@@ -213,6 +221,23 @@ export function SolitaireIsland({
             </div>
           ) : null}
         </div>
+        {stuck ? (
+          <div
+            role="status"
+            data-stuck
+            className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit flex-col items-center gap-2 rounded-lg border border-gold bg-black/85 px-4 py-3 text-card"
+          >
+            <p className="font-serif text-xl font-bold text-gold-light">{labels.noMoves}</p>
+            <div className="flex gap-2">
+              <Button onClick={undo} disabled={!session.canUndo}>
+                {labels.undo}
+              </Button>
+              <Button variant="gold" onClick={() => newGame()}>
+                {labels.newGame}
+              </Button>
+            </div>
+          </div>
+        ) : null}
         <p
           role="status"
           className="pointer-events-none absolute inset-x-0 bottom-1 z-40 text-center text-sm text-card"
