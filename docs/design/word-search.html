@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mindorio – Word Search</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #e6c77a;
+          }
+          a:hover {
+            color: #f5e2a8;
+          }
+          .tb {
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 6px;
+            border: 1px solid #6b5523;
+            background: #15110d;
+            color: #f3ead6;
+            font:
+              600 14px Inter,
+              sans-serif;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+          }
+          .gold {
+            background: #c9a24a;
+            color: #15110d;
+            border-color: #c9a24a;
+          }
+          .lbl {
+            font:
+              700 12px Inter,
+              sans-serif;
+            letter-spacing: 0.16em;
+            color: #c9a24a;
+            text-transform: uppercase;
+          }
+          .panel {
+            background: #15110d;
+            border: 1px solid #4d3d1a;
+            border-radius: 12px;
+          }
+          .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+          }
+          .wc {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font:
+              700 20px Inter,
+              sans-serif;
+            color: #1b1712;
+          }
+          .fd {
+            background: #ead7a4;
+            color: #5c3f06;
+          }
+          .sl {
+            background: #c9a24a;
+            color: #15110d;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 1280px;
+          height: 820px;
+          background: #0d0b0a;
+          color: #f3ead6;
+          font-family: Inter, sans-serif;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <header
+          style="
+            height: 72px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            border-bottom: 1px solid #4d3d1a;
+          "
+        >
+          <div class="serif" style="font-size: 26px; letter-spacing: 0.12em; color: #e6c77a">
+            MINDORIO
+          </div>
+          <nav style="display: flex; gap: 28px; font-size: 15px; font-weight: 600">
+            <a
+              href="#"
+              style="
+                color: #f3ead6;
+                text-decoration: none;
+                border-bottom: 2px solid #c9a24a;
+                padding-bottom: 4px;
+              "
+              >Games</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Quiz &amp; Riddles</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Brain Test</a>
+          </nav>
+          <div style="margin-left: auto; display: flex; gap: 12px; align-items: center">
+            <button class="tb" type="button">Large text</button>
+            <button class="tb" type="button" aria-label="Language">
+              EN
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <div style="flex: 1; display: flex; gap: 24px; padding: 24px 32px; min-height: 0">
+          <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 16px">
+              <h1 class="serif" style="margin: 0; font-size: 34px">Word Search</h1>
+              <span style="font-size: 15px; color: #bfb39a">Theme: Nature · Medium</span>
+              <div
+                style="margin-left: auto; display: flex; gap: 20px; font-size: 15px; color: #bfb39a"
+              >
+                <span>Time <b style="color: #f3ead6">03:21</b></span
+                ><span>Found <b style="color: #e6c77a">5/10</b></span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 28px; align-items: flex-start">
+              <div
+                style="
+                  padding: 14px;
+                  background: #2a160c;
+                  border-radius: 14px;
+                  box-shadow:
+                    0 0 0 2px #c9a24a,
+                    0 20px 40px rgba(0, 0, 0, 0.6);
+                "
+              >
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(12, 44px);
+                    background: #fffaf0;
+                    border-radius: 4px;
+                  "
+                >
+                  <div class="wc fd">R</div>
+                  <div class="wc fd">I</div>
+                  <div class="wc fd">V</div>
+                  <div class="wc fd">E</div>
+                  <div class="wc fd">R</div>
+                  <div class="wc">P</div>
+                  <div class="wc">A</div>
+                  <div class="wc">L</div>
+                  <div class="wc">M</div>
+                  <div class="wc">S</div>
+                  <div class="wc">U</div>
+                  <div class="wc">N</div>
+                  <div class="wc fd">O</div>
+                  <div class="wc fd">C</div>
+                  <div class="wc fd">E</div>
+                  <div class="wc fd">A</div>
+                  <div class="wc fd">N</div>
+                  <div class="wc">X</div>
+                  <div class="wc">M</div>
+                  <div class="wc">W</div>
+                  <div class="wc">A</div>
+                  <div class="wc">V</div>
+                  <div class="wc">E</div>
+                  <div class="wc">S</div>
+                  <div class="wc">S</div>
+                  <div class="wc">H</div>
+                  <div class="wc">E</div>
+                  <div class="wc">L</div>
+                  <div class="wc">L</div>
+                  <div class="wc">Q</div>
+                  <div class="wc">I</div>
+                  <div class="wc">S</div>
+                  <div class="wc">A</div>
+                  <div class="wc">N</div>
+                  <div class="wc">D</div>
+                  <div class="wc">B</div>
+                  <div class="wc fd">M</div>
+                  <div class="wc fd">O</div>
+                  <div class="wc fd">U</div>
+                  <div class="wc fd">N</div>
+                  <div class="wc fd">T</div>
+                  <div class="wc fd">A</div>
+                  <div class="wc fd">I</div>
+                  <div class="wc fd">N</div>
+                  <div class="wc">T</div>
+                  <div class="wc">R</div>
+                  <div class="wc">E</div>
+                  <div class="wc">K</div>
+                  <div class="wc">Z</div>
+                  <div class="wc fd">F</div>
+                  <div class="wc fd">O</div>
+                  <div class="wc fd">R</div>
+                  <div class="wc fd">E</div>
+                  <div class="wc fd">S</div>
+                  <div class="wc fd">T</div>
+                  <div class="wc">L</div>
+                  <div class="wc">K</div>
+                  <div class="wc">C</div>
+                  <div class="wc">A</div>
+                  <div class="wc">V</div>
+                  <div class="wc sl">D</div>
+                  <div class="wc sl">E</div>
+                  <div class="wc sl">S</div>
+                  <div class="wc sl">E</div>
+                  <div class="wc sl">R</div>
+                  <div class="wc sl">T</div>
+                  <div class="wc">G</div>
+                  <div class="wc">L</div>
+                  <div class="wc">O</div>
+                  <div class="wc">B</div>
+                  <div class="wc">E</div>
+                  <div class="wc">Y</div>
+                  <div class="wc">C</div>
+                  <div class="wc">L</div>
+                  <div class="wc">O</div>
+                  <div class="wc">U</div>
+                  <div class="wc">D</div>
+                  <div class="wc">S</div>
+                  <div class="wc">N</div>
+                  <div class="wc">O</div>
+                  <div class="wc">W</div>
+                  <div class="wc">L</div>
+                  <div class="wc">A</div>
+                  <div class="wc">K</div>
+                  <div class="wc fd">I</div>
+                  <div class="wc fd">S</div>
+                  <div class="wc fd">L</div>
+                  <div class="wc fd">A</div>
+                  <div class="wc fd">N</div>
+                  <div class="wc fd">D</div>
+                  <div class="wc">H</div>
+                  <div class="wc">J</div>
+                  <div class="wc">B</div>
+                  <div class="wc">A</div>
+                  <div class="wc">Y</div>
+                  <div class="wc">E</div>
+                  <div class="wc">V</div>
+                  <div class="wc">A</div>
+                  <div class="wc">L</div>
+                  <div class="wc">L</div>
+                  <div class="wc">E</div>
+                  <div class="wc">Y</div>
+                  <div class="wc">P</div>
+                  <div class="wc">Q</div>
+                  <div class="wc">T</div>
+                  <div class="wc">I</div>
+                  <div class="wc">D</div>
+                  <div class="wc">E</div>
+                  <div class="wc">W</div>
+                  <div class="wc">I</div>
+                  <div class="wc">N</div>
+                  <div class="wc">D</div>
+                  <div class="wc">Y</div>
+                  <div class="wc">C</div>
+                  <div class="wc">O</div>
+                  <div class="wc">R</div>
+                  <div class="wc">A</div>
+                  <div class="wc">L</div>
+                  <div class="wc">R</div>
+                  <div class="wc">O</div>
+                  <div class="wc">S</div>
+                  <div class="wc">T</div>
+                  <div class="wc">O</div>
+                  <div class="wc">N</div>
+                  <div class="wc">E</div>
+                  <div class="wc">M</div>
+                  <div class="wc">E</div>
+                  <div class="wc">A</div>
+                  <div class="wc">D</div>
+                  <div class="wc">O</div>
+                  <div class="wc">W</div>
+                  <div class="wc">K</div>
+                  <div class="wc">B</div>
+                  <div class="wc">R</div>
+                  <div class="wc">E</div>
+                  <div class="wc">E</div>
+                  <div class="wc">Z</div>
+                  <div class="wc">E</div>
+                  <div class="wc">F</div>
+                  <div class="wc">I</div>
+                  <div class="wc">E</div>
+                  <div class="wc">L</div>
+                  <div class="wc">D</div>
+                  <div class="wc">S</div>
+                </div>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+                <div class="panel" style="padding: 18px 20px">
+                  <div class="lbl" style="margin-bottom: 10px">Find these words</div>
+                  <ul
+                    style="
+                      margin: 0;
+                      padding: 0;
+                      list-style: none;
+                      display: grid;
+                      grid-template-columns: repeat(2, minmax(0, 1fr));
+                      gap: 10px;
+                    "
+                  >
+                    <li style="font-size: 17px; text-decoration: line-through; color: #7d7259">
+                      River
+                    </li>
+                    <li style="font-size: 17px; text-decoration: line-through; color: #7d7259">
+                      Ocean
+                    </li>
+                    <li style="font-size: 17px; text-decoration: line-through; color: #7d7259">
+                      Mountain
+                    </li>
+                    <li style="font-size: 17px; text-decoration: line-through; color: #7d7259">
+                      Forest
+                    </li>
+                    <li style="font-size: 17px; text-decoration: line-through; color: #7d7259">
+                      Island
+                    </li>
+                    <li style="font-size: 17px; color: #f3ead6">Desert</li>
+                    <li style="font-size: 17px; color: #f3ead6">Valley</li>
+                    <li style="font-size: 17px; color: #f3ead6">Meadow</li>
+                    <li style="font-size: 17px; color: #f3ead6">Coral</li>
+                    <li style="font-size: 17px; color: #f3ead6">Breeze</li>
+                  </ul>
+                </div>
+                <button class="tb" type="button">Hint</button>
+                <button class="tb" type="button">Print this puzzle</button>
+                <button class="tb gold" type="button">New puzzle</button>
+              </div>
+            </div>
+          </main>
+          <aside
+            style="width: 300px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0"
+          >
+            <div
+              style="
+                height: 250px;
+                border: 1px dashed #4d3d1a;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #a3967b;
+                font-size: 13px;
+              "
+            >
+              Advertisement · 300×250
+            </div>
+            <div
+              class="panel"
+              style="
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font-size: 15px;
+              "
+            >
+              <div class="lbl">Themes</div>
+              <span>Nature</span><span>Animals</span><span>Food</span><span>Countries</span
+              ><span>Sports</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return {};
+        }
+      }
+    </script>
+  </body>
+</html>

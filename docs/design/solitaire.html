@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Luxury Card Room – Klondike Solitaire</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #e6c77a;
+          }
+          a:hover {
+            color: #f5e2a8;
+          }
+          .card {
+            width: 84px;
+            height: 118px;
+            border-radius: 8px;
+            background: #fffaf0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+            position: relative;
+            box-sizing: border-box;
+            padding: 6px 7px;
+            font-weight: 700;
+            font-family: Inter, sans-serif;
+          }
+          .col > .card + .card {
+            margin-top: -90px;
+          }
+          .down {
+            background: #0f3d2e;
+            border: 3px solid #fffdf6;
+            box-shadow:
+              inset 0 0 0 4px #0f3d2e,
+              inset 0 0 0 5px #c9a24a,
+              inset 0 0 0 9px #0f3d2e,
+              inset 0 0 0 10px #c9a24a,
+              0 3px 6px rgba(0, 0, 0, 0.45);
+          }
+          .col > .down + .card {
+            margin-top: -104px;
+          }
+          .red {
+            color: #b8262a;
+          }
+          .blk {
+            color: #1b1b1b;
+          }
+          .r {
+            font-size: 17px;
+            line-height: 1;
+          }
+          .s {
+            position: absolute;
+            right: 8px;
+            bottom: 6px;
+            font-size: 34px;
+            line-height: 1;
+          }
+          .slot {
+            width: 84px;
+            height: 118px;
+            border-radius: 8px;
+            border: 1px solid rgba(230, 199, 122, 0.55);
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: rgba(230, 199, 122, 0.55);
+          }
+          .tb {
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 6px;
+            border: 1px solid #6b5523;
+            background: #15110d;
+            color: #f3ead6;
+            font:
+              600 14px Inter,
+              sans-serif;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 1280px;
+          height: 820px;
+          background: #0d0b0a;
+          color: #f3ead6;
+          font-family: Inter, sans-serif;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <header
+          style="
+            height: 72px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            border-bottom: 1px solid #4d3d1a;
+          "
+        >
+          <div
+            style="
+              font-family: 'Playfair Display', serif;
+              font-weight: 700;
+              font-size: 26px;
+              letter-spacing: 0.12em;
+              color: #e6c77a;
+            "
+          >
+            MINDORIO
+          </div>
+          <nav style="display: flex; gap: 28px; font-size: 15px; font-weight: 600">
+            <a
+              href="#"
+              style="
+                color: #f3ead6;
+                text-decoration: none;
+                border-bottom: 2px solid #c9a24a;
+                padding-bottom: 4px;
+              "
+              >Games</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Quiz &amp; Riddles</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Brain Test</a>
+          </nav>
+          <div style="margin-left: auto; display: flex; gap: 12px; align-items: center">
+            <button class="tb" type="button">Large cards</button>
+            <button class="tb" type="button" aria-label="Language">
+              EN
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <div style="flex: 1; display: flex; gap: 24px; padding: 24px 32px; min-height: 0">
+          <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 16px">
+              <h1
+                style="
+                  margin: 0;
+                  font-family: 'Playfair Display', serif;
+                  font-weight: 700;
+                  font-size: 34px;
+                "
+              >
+                Klondike Solitaire
+              </h1>
+              <div
+                style="margin-left: auto; display: flex; gap: 20px; font-size: 15px; color: #bfb39a"
+              >
+                <span>Time <b style="color: #f3ead6">04:12</b></span
+                ><span>Moves <b style="color: #f3ead6">37</b></span
+                ><span>Score <b style="color: #e6c77a">1,240</b></span>
+              </div>
+            </div>
+            <div
+              style="flex: 1; background: {{felt}}; border-radius: 90px; border: 14px solid #2a160c; box-shadow: 0 0 0 2px #c9a24a, inset 0 0 0 2px rgba(201,162,74,.5), inset 0 0 90px rgba(0,0,0,.55), 0 20px 40px rgba(0,0,0,.6); padding: 30px 60px; display: flex; flex-direction: column; gap: 24px"
+            >
+              <div style="display: flex; gap: 16px">
+                <div class="card down"></div>
+                <div class="card red">
+                  <span class="r">7&#9829;&#65038;</span><span class="s">&#9829;&#65038;</span>
+                </div>
+                <div style="flex: 1"></div>
+                <div class="card red">
+                  <span class="r">A&#9829;&#65038;</span><span class="s">&#9829;&#65038;</span>
+                </div>
+                <div class="slot">&#9824;&#65038;</div>
+                <div class="slot">&#9830;&#65038;</div>
+                <div class="slot">&#9827;&#65038;</div>
+              </div>
+              <div style="display: flex; gap: 16px; align-items: flex-start">
+                <sc-for list="{{cols}}" as="col" hint-placeholder-count="7">
+                  <div class="col" style="display: flex; flex-direction: column">
+                    <sc-for list="{{col.cards}}" as="c" hint-placeholder-count="3">
+                      <div class="card {{c.cls}}">
+                        <sc-if value="{{c.up}}" hint-placeholder-val="{{ true }}"
+                          ><span class="r">{{c.rank}}{{c.suit}}</span
+                          ><span class="s">{{c.suit}}</span></sc-if
+                        >
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <button class="tb" type="button">Undo</button
+              ><button class="tb" type="button">Hint</button
+              ><button class="tb" type="button">New game</button>
+              <button
+                class="tb"
+                type="button"
+                style="
+                  margin-left: auto;
+                  background: #c9a24a;
+                  color: #15110d;
+                  border-color: #c9a24a;
+                "
+              >
+                Play with a friend
+              </button>
+            </div>
+          </main>
+          <aside style="width: 300px; display: flex; flex-direction: column; gap: 16px">
+            <div
+              style="
+                height: 250px;
+                border: 1px dashed #4d3d1a;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #a3967b;
+                font-size: 13px;
+              "
+            >
+              Advertisement · 300×250
+            </div>
+            <div
+              style="
+                background: #15110d;
+                border: 1px solid #4d3d1a;
+                border-radius: 12px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <div
+                style="font-size: 13px; color: #c9a24a; font-weight: 700; letter-spacing: 0.14em"
+              >
+                DAILY CHALLENGE
+              </div>
+              <div
+                style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px"
+              >
+                Spider · 2 suits
+              </div>
+              <div style="font-size: 14px; color: #bfb39a">Streak: 6 days</div>
+            </div>
+            <div
+              style="
+                background: #15110d;
+                border: 1px solid #4d3d1a;
+                border-radius: 12px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                font-size: 15px;
+              "
+            >
+              <div
+                style="font-size: 13px; color: #c9a24a; font-weight: 700; letter-spacing: 0.14em"
+              >
+                MORE GAMES
+              </div>
+              <a href="#" style="color: #f3ead6; text-decoration: none">Spider Solitaire</a>
+              <a href="#" style="color: #f3ead6; text-decoration: none">Golf Solitaire</a>
+              <a href="#" style="color: #f3ead6; text-decoration: none">Killer Sudoku</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"felt":{"editor":"color","default":"#7a1420","options":["#7a1420","#1d5a3e","#14284f"]},"$preview":{"width":1280,"height":820}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          const S = [['\u2660\uFE0E', 0], ['\u2665\uFE0E', 1], ['\u2666\uFE0E', 1], ['\u2663\uFE0E', 0]];
+          const R = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+          let n = 3; const cols = [];
+          for (let i = 0; i < 7; i++) {
+            const cards = [];
+            for (let j = 0; j <= i; j++) {
+              const up = j === i || (i > 3 && j === i - 1);
+              const s = S[(n + j) % 4]; const r = R[(n * 5 + j * 3) % 13]; n++;
+              cards.push({ up, rank: r, suit: s[0], cls: up ? (s[1] ? 'red' : 'blk') : 'down' });
+            }
+            cols.push({ cards });
+          }
+          return { cols, felt: this.props.felt ?? '#7a1420' };
+        }
+      }
+    </script>
+  </body>
+</html>

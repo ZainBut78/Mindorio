@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mindorio – Home</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #e6c77a;
+          }
+          a:hover {
+            color: #f5e2a8;
+          }
+          .tb {
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 6px;
+            border: 1px solid #6b5523;
+            background: #15110d;
+            color: #f3ead6;
+            font:
+              600 14px Inter,
+              sans-serif;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+          }
+          .gold {
+            background: #c9a24a;
+            color: #15110d;
+            border-color: #c9a24a;
+          }
+          .lbl {
+            font:
+              700 12px Inter,
+              sans-serif;
+            letter-spacing: 0.16em;
+            color: #c9a24a;
+            text-transform: uppercase;
+          }
+          .panel {
+            background: #15110d;
+            border: 1px solid #4d3d1a;
+            border-radius: 12px;
+          }
+          .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          width: 1280px;
+          height: 700px;
+          background: #0d0b0a;
+          color: #f3ead6;
+          font-family: Inter, sans-serif;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <header
+          style="
+            height: 72px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            border-bottom: 1px solid #4d3d1a;
+          "
+        >
+          <div class="serif" style="font-size: 26px; letter-spacing: 0.12em; color: #e6c77a">
+            MINDORIO
+          </div>
+          <nav style="display: flex; gap: 28px; font-size: 15px; font-weight: 600">
+            <a
+              href="#"
+              style="
+                color: #f3ead6;
+                text-decoration: none;
+                border-bottom: 2px solid #c9a24a;
+                padding-bottom: 4px;
+              "
+              >Games</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Quiz &amp; Riddles</a
+            ><a href="#" style="color: #bfb39a; text-decoration: none">Brain Test</a>
+          </nav>
+          <div style="margin-left: auto; display: flex; gap: 12px; align-items: center">
+            <button class="tb" type="button">Large text</button>
+            <button class="tb" type="button" aria-label="Language">
+              EN
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <div style="flex: 1; display: flex; gap: 24px; padding: 24px 32px; min-height: 0">
+          <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+            <section style="display: flex; gap: 28px; align-items: center; padding: 8px 0 4px">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 14px">
+                <div class="lbl">Free · No sign-up · No download</div>
+                <h1 class="serif" style="margin: 0; font-size: 44px; line-height: 1.1">
+                  Classic mind games,<br />beautifully made.
+                </h1>
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 16px;
+                    line-height: 1.6;
+                    color: #bfb39a;
+                    max-width: 520px;
+                  "
+                >
+                  Solitaire, sudoku, word search, riddles and a free brain test. Play instantly in
+                  your browser, in your own language.
+                </p>
+                <div style="display: flex; gap: 12px">
+                  <a href="#" class="tb gold">Play today&#39;s challenge</a
+                  ><a href="#" class="tb">Take the free brain test</a>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; transform: rotate(-4deg)">
+                <div
+                  style="
+                    width: 46px;
+                    height: 64px;
+                    background: #fffaf0;
+                    border-radius: 5px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                    color: #1b1b1b;
+                    font: 700 13px Inter;
+                    padding: 4px 5px;
+                    box-sizing: border-box;
+                    position: relative;
+                  "
+                >
+                  A&#9824;&#65038;<span
+                    style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                    >&#9824;&#65038;</span
+                  >
+                </div>
+                <div
+                  style="
+                    width: 46px;
+                    height: 64px;
+                    background: #fffaf0;
+                    border-radius: 5px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                    color: #b8262a;
+                    font: 700 13px Inter;
+                    padding: 4px 5px;
+                    box-sizing: border-box;
+                    position: relative;
+                  "
+                >
+                  K&#9829;&#65038;<span
+                    style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                    >&#9829;&#65038;</span
+                  >
+                </div>
+                <div
+                  style="
+                    width: 46px;
+                    height: 64px;
+                    background: #fffaf0;
+                    border-radius: 5px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                    color: #b8262a;
+                    font: 700 13px Inter;
+                    padding: 4px 5px;
+                    box-sizing: border-box;
+                    position: relative;
+                  "
+                >
+                  Q&#9830;&#65038;<span
+                    style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                    >&#9830;&#65038;</span
+                  >
+                </div>
+                <div
+                  style="
+                    width: 46px;
+                    height: 64px;
+                    background: #fffaf0;
+                    border-radius: 5px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                    color: #1b1b1b;
+                    font: 700 13px Inter;
+                    padding: 4px 5px;
+                    box-sizing: border-box;
+                    position: relative;
+                  "
+                >
+                  J&#9827;&#65038;<span
+                    style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                    >&#9827;&#65038;</span
+                  >
+                </div>
+              </div>
+            </section>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+              <a
+                href="#"
+                class="panel"
+                style="
+                  padding: 16px 18px;
+                  text-decoration: none;
+                  color: #f3ead6;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 4px;
+                "
+                ><span class="lbl">Games</span
+                ><span class="serif" style="font-size: 20px">Cards, sudoku &amp; more</span
+                ><span style="font-size: 13px; color: #bfb39a">15 games · play vs computer</span></a
+              >
+              <a
+                href="#"
+                class="panel"
+                style="
+                  padding: 16px 18px;
+                  text-decoration: none;
+                  color: #f3ead6;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 4px;
+                "
+                ><span class="lbl">Quiz &amp; Riddles</span
+                ><span class="serif" style="font-size: 20px">200 levels of riddles</span
+                ><span style="font-size: 13px; color: #bfb39a"
+                  >General knowledge · flags · logic</span
+                ></a
+              >
+              <a
+                href="#"
+                class="panel"
+                style="
+                  padding: 16px 18px;
+                  text-decoration: none;
+                  color: #f3ead6;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 4px;
+                  border-color: #c9a24a;
+                "
+                ><span class="lbl">Brain Test · Beta</span
+                ><span class="serif" style="font-size: 20px">Free IQ-style test</span
+                ><span style="font-size: 13px; color: #bfb39a"
+                  >Free results · no email · no payment</span
+                ></a
+              >
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 12px">
+              <h2 class="serif" style="margin: 0; font-size: 22px">Popular games</h2>
+              <a href="#" style="font-size: 14px; text-decoration: none">See all games</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+              <a
+                href="#"
+                style="
+                  text-decoration: none;
+                  color: #f3ead6;
+                  background: #15110d;
+                  border: 1px solid #4d3d1a;
+                  border-radius: 12px;
+                  overflow: hidden;
+                  display: flex;
+                  flex-direction: column;
+                "
+              >
+                <div
+                  style="
+                    height: 120px;
+                    background: #7a1420;
+                    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #1b1b1b;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    K&#9824;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9824;&#65038;</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #b8262a;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    Q&#9829;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9829;&#65038;</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #1b1b1b;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    J&#9827;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9827;&#65038;</span
+                    >
+                  </div>
+                </div>
+                <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+                  <span class="serif" style="font-size: 18px">Klondike Solitaire</span
+                  ><span style="font-size: 13px; color: #bfb39a">Classic · draw 1 or 3</span>
+                </div> </a
+              ><a
+                href="#"
+                style="
+                  text-decoration: none;
+                  color: #f3ead6;
+                  background: #15110d;
+                  border: 1px solid #4d3d1a;
+                  border-radius: 12px;
+                  overflow: hidden;
+                  display: flex;
+                  flex-direction: column;
+                "
+              >
+                <div
+                  style="
+                    height: 120px;
+                    background: #7a1420;
+                    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #1b1b1b;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    A&#9824;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9824;&#65038;</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #1b1b1b;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    2&#9824;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9824;&#65038;</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      width: 46px;
+                      height: 64px;
+                      background: #fffaf0;
+                      border-radius: 5px;
+                      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                      color: #1b1b1b;
+                      font: 700 13px Inter;
+                      padding: 4px 5px;
+                      box-sizing: border-box;
+                      position: relative;
+                    "
+                  >
+                    3&#9824;&#65038;<span
+                      style="position: absolute; right: 5px; bottom: 3px; font-size: 20px"
+                      >&#9824;&#65038;</span
+                    >
+                  </div>
+                </div>
+                <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+                  <span class="serif" style="font-size: 18px">Spider Solitaire</span
+                  ><span style="font-size: 13px; color: #bfb39a">1, 2 or 4 suits</span>
+                </div> </a
+              ><a
+                href="#"
+                style="
+                  text-decoration: none;
+                  color: #f3ead6;
+                  background: #15110d;
+                  border: 1px solid #4d3d1a;
+                  border-radius: 12px;
+                  overflow: hidden;
+                  display: flex;
+                  flex-direction: column;
+                "
+              >
+                <div
+                  style="
+                    height: 120px;
+                    background: #7a1420;
+                    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                  "
+                >
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(3, 26px);
+                      gap: 2px;
+                      background: #2a160c;
+                      padding: 4px;
+                      border-radius: 4px;
+                    "
+                  >
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      5
+                    </div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      3
+                    </div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      7
+                    </div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      9
+                    </div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        height: 26px;
+                        background: #fffaf0;
+                        color: #1b1712;
+                        font: 700 14px Inter;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      1
+                    </div>
+                  </div>
+                </div>
+                <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+                  <span class="serif" style="font-size: 18px">Killer Sudoku</span
+                  ><span style="font-size: 13px; color: #bfb39a">Easy to evil</span>
+                </div> </a
+              ><a
+                href="#"
+                style="
+                  text-decoration: none;
+                  color: #f3ead6;
+                  background: #15110d;
+                  border: 1px solid #4d3d1a;
+                  border-radius: 12px;
+                  overflow: hidden;
+                  display: flex;
+                  flex-direction: column;
+                "
+              >
+                <div
+                  style="
+                    height: 120px;
+                    background: #7a1420;
+                    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                  "
+                >
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(5, 18px);
+                      gap: 2px;
+                      background: #fffaf0;
+                      padding: 6px;
+                      border-radius: 4px;
+                    "
+                  >
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      Q
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      W
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      E
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      R
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      M
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #8a5d0b;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #ead7a4;
+                      "
+                    >
+                      I
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #8a5d0b;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #ead7a4;
+                      "
+                    >
+                      N
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #8a5d0b;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #ead7a4;
+                      "
+                    >
+                      D
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #8a5d0b;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #ead7a4;
+                      "
+                    >
+                      O
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      Z
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      X
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      C
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      V
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      B
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      R
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      T
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      Y
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      U
+                    </div>
+                    <div
+                      style="
+                        height: 18px;
+                        font: 700 12px Inter;
+                        color: #15110d;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: transparent;
+                      "
+                    >
+                      P
+                    </div>
+                  </div>
+                </div>
+                <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+                  <span class="serif" style="font-size: 18px">Word Search</span
+                  ><span style="font-size: 13px; color: #bfb39a">Themes · print</span>
+                </div>
+              </a>
+            </div>
+          </main>
+          <aside
+            style="width: 300px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0"
+          >
+            <div
+              style="
+                height: 250px;
+                border: 1px dashed #4d3d1a;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #a3967b;
+                font-size: 13px;
+              "
+            >
+              Advertisement · 300×250
+            </div>
+            <div
+              class="panel"
+              style="padding: 20px; display: flex; flex-direction: column; gap: 10px"
+            >
+              <div class="lbl">Today&#39;s challenges</div>
+              <div style="display: flex; justify-content: space-between; font-size: 15px">
+                <span>Spider · 2 suits</span><span style="color: #e6c77a">Play</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 15px">
+                <span>Killer Sudoku · Hard</span><span style="color: #e6c77a">Play</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 15px">
+                <span>Riddle of the day</span><span style="color: #e6c77a">Play</span>
+              </div>
+            </div>
+            <div
+              class="panel"
+              style="padding: 20px; display: flex; flex-direction: column; gap: 8px"
+            >
+              <div class="lbl">Your streak</div>
+              <div class="serif" style="font-size: 34px; color: #e6c77a">6 days</div>
+              <div style="font-size: 13px; color: #bfb39a">
+                Saved on this device. No account needed.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return {};
+        }
+      }
+    </script>
+  </body>
+</html>
