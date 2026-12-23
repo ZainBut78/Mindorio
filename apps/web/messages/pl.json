@@ -87,7 +87,8 @@
     "wonTitle": "Wygrana!",
     "playAgain": "Zagraj ponownie",
     "noMoves": "Brak ruchów.",
-    "daily": "Dzienne"
+    "daily": "Dzienne",
+    "tryNext": "Zagraj też"
   },
   "lines": {
     "colour0": "Kość słoniowa",
@@ -99,7 +100,6 @@
     "colour6": "Turkusowy",
     "empty": "puste",
     "nextColours": "Następne",
-    "finalScore": "Wynik",
     "bestScore": "Najlepszy wynik",
     "gameOver": "Plansza pełna. Koniec gry.",
     "howTo": "Kliknij kulkę, potem puste pole, do którego może dojść. Klawiatura: strzałki przesuwają, Enter lub Spacja wybiera albo przesuwa, Esc anuluje.",

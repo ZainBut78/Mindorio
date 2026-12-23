@@ -87,7 +87,8 @@
     "wonTitle": "Você venceu!",
     "playAgain": "Jogar de novo",
     "noMoves": "Sem jogadas.",
-    "daily": "Diário"
+    "daily": "Diário",
+    "tryNext": "Jogue também"
   },
   "lines": {
     "colour0": "Marfim",
@@ -99,7 +100,6 @@
     "colour6": "Turquesa",
     "empty": "vazia",
     "nextColours": "Próximas",
-    "finalScore": "Pontuação",
     "bestScore": "Melhor pontuação",
     "gameOver": "Tabuleiro cheio. Fim de jogo.",
     "howTo": "Clique numa bola e depois numa casa vazia que ela alcance. Teclado: as setas movem, Enter ou Espaço escolhem ou movem, Esc cancela.",

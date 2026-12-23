@@ -1,3 +1,9 @@
+/** A link to another game, shown on the end screen. */
+export interface GameLink {
+  name: string;
+  href: string;
+}
+
 /** Localised strings every game island needs. Built on the server (games/labels.ts), passed as props. */
 export interface GameLabels {
   board: string;
@@ -17,6 +23,9 @@ export interface GameLabels {
   felt: { red: string; green: string; navy: string };
   won: string;
   playAgain: string;
+  /** Heading above `otherGames`. */
+  tryNext: string;
+  otherGames: GameLink[];
   noMoves: string;
 }
 

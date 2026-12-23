@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { checkEndScreen } from './endScreen';
 import { LOCALES, pathOf, registry, type Locale } from './registry';
 
 const lines = registry.find((e) => e.id === 'game-lines')!;
@@ -82,7 +83,7 @@ test.describe('Color Lines screen', () => {
     const end = page.locator('[data-game-result="lost"]');
     await expect(end).toBeVisible();
     await expect(end).toContainText('Board full. Game over.');
-    await expect(end).toContainText('Score');
+    await checkEndScreen(page, 'en', ['game-klondike', 'game-sudoku']);
     const saved = await page.evaluate(() => localStorage.getItem('mindorio:game:game-lines'));
     expect(saved).toBeNull();
   });

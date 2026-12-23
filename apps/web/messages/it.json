@@ -87,7 +87,8 @@
     "wonTitle": "Hai vinto!",
     "playAgain": "Gioca ancora",
     "noMoves": "Nessuna mossa rimasta.",
-    "daily": "Del giorno"
+    "daily": "Del giorno",
+    "tryNext": "Prova anche"
   },
   "lines": {
     "colour0": "Avorio",
@@ -99,7 +100,6 @@
     "colour6": "Turchese",
     "empty": "vuota",
     "nextColours": "Prossimi",
-    "finalScore": "Punteggio",
     "bestScore": "Miglior punteggio",
     "gameOver": "Tabellone pieno. Partita finita.",
     "howTo": "Clicca una pallina, poi una casella vuota che può raggiungere. Tastiera: le frecce spostano, Invio o Spazio selezionano o spostano, Esc annulla.",

@@ -86,15 +86,9 @@ export function LinesIsland({
   const hintCells = session.hint ? [session.hint.from, session.hint.to] : [];
 
   const endInfo = session.lost ? (
-    <div className="flex flex-col items-center gap-1 text-card">
-      <p>
-        {text.finalScore}:{' '}
-        <span className="font-serif text-2xl text-gold-light">{session.score}</span>
-      </p>
-      <p>
-        {text.bestScore}: <span className="font-serif text-xl text-gold-light">{best}</span>
-      </p>
-    </div>
+    <p className="text-card">
+      {text.bestScore}: <span className="font-serif text-xl text-gold-light">{best}</span>
+    </p>
   ) : null;
 
   const stats = (

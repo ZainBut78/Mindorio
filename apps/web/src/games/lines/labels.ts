@@ -7,7 +7,6 @@ export interface LinesLabels {
   colours: readonly string[];
   empty: string;
   nextColours: string;
-  finalScore: string;
   bestScore: string;
   gameOver: string;
   howTo: string;
@@ -31,7 +30,6 @@ export async function getLinesLabels(locale: Locale): Promise<LinesLabels> {
     ],
     empty: t('empty'),
     nextColours: t('nextColours'),
-    finalScore: t('finalScore'),
     bestScore: t('bestScore'),
     gameOver: t('gameOver'),
     howTo: t('howTo'),

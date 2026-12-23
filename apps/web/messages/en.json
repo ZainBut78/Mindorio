@@ -83,7 +83,8 @@
     "wonTitle": "You won!",
     "playAgain": "Play again",
     "noMoves": "No moves left.",
-    "daily": "Daily"
+    "daily": "Daily",
+    "tryNext": "Try next"
   },
   "lines": {
     "colour0": "Ivory",
@@ -95,7 +96,6 @@
     "colour6": "Teal",
     "empty": "empty",
     "nextColours": "Next",
-    "finalScore": "Score",
     "bestScore": "Best score",
     "gameOver": "Board full. Game over.",
     "howTo": "Click a ball, then an empty cell it can reach. Keyboard: arrow keys move, Enter or Space picks or moves, Escape cancels.",

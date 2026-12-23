@@ -21,7 +21,7 @@ import { getGameLabels } from './labels';
 export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promise<ReactNode> {
   const engine = entry.engine;
   if (!engine) return null;
-  const labels = await getGameLabels(locale);
+  const labels = await getGameLabels(entry, locale);
 
   switch (engine.id) {
     case 'solitaire':

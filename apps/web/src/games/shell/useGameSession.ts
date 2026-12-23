@@ -9,6 +9,8 @@ import {
   storageGetJSON,
   storageRemove,
   storageSetJSON,
+  STORAGE_PREFIX,
+  STREAK_KEY,
   type DailyChallenge,
   type Difficulty,
   type EngineId,
@@ -238,6 +240,8 @@ export function useGameSession<Config, State, Move>({
       storageSetJSON(resultKey(gameId, daily !== null), result);
       // Any finished game counts toward the daily streak, won or lost.
       recordActivity();
+      // Browsers send this event only to other tabs. The streak panel on this page needs it too.
+      window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_PREFIX + STREAK_KEY }));
       clearSave();
     },
     [engine, shell, gameId, difficulty, daily, clearSave],

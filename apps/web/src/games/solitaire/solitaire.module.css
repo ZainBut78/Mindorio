@@ -7,8 +7,8 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  /* The rem value is the height of everything around the board on the first screen. */
-  height: max(15rem, calc(100svh - 18rem));
+  /* The rem value is the height of everything around the board on the first screen, buttons included. */
+  height: max(15rem, calc(100svh - 22.75rem));
   /* Lets the board grow when .columns asks for more room. */
   min-height: max-content;
 }

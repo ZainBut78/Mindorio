@@ -113,12 +113,66 @@ function Controls<State, Move>({
   );
 }
 
+/** What the player sees over the board when the game is over. */
+function EndScreen<State, Move>({
+  session,
+  labels,
+  info,
+}: {
+  session: GameSession<State, Move>;
+  labels: GameLabels;
+  info: ReactNode;
+}) {
+  const numbers = [
+    [labels.time, formatTime(session.elapsedMs)],
+    [labels.moves, session.moves],
+    [labels.score, session.score],
+  ];
+  return (
+    <div
+      role="status"
+      data-game-result={session.won ? 'won' : 'lost'}
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/75 p-4 text-center text-card"
+    >
+      <p className="font-serif text-3xl font-bold text-gold-light">
+        {session.won ? labels.won : labels.noMoves}
+      </p>
+      <p className="flex flex-wrap justify-center gap-x-5">
+        {numbers.map(([label, value]) => (
+          <span key={label}>
+            {label} <span className="font-serif text-xl text-gold-light">{value}</span>
+          </span>
+        ))}
+      </p>
+      {info}
+      <Button variant="gold" onClick={() => session.newGame()}>
+        {labels.playAgain}
+      </Button>
+      <nav
+        aria-label={labels.tryNext}
+        className="flex flex-wrap items-center justify-center gap-x-4"
+      >
+        <span aria-hidden="true">{labels.tryNext}:</span>
+        {labels.otherGames.map(({ name, href }) => (
+          <a
+            key={href}
+            href={href}
+            className="inline-flex min-h-[2.75rem] items-center font-semibold text-gold-light underline"
+          >
+            {name}
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
 /**
  * Standard chrome around every game: stats line, buttons, board and end screen.
  * Desktop shows the buttons above the board. Small screens show them below it, so that the
  * board gets the space. They are in the page twice and CSS hides one, so that the Tab order
  * always matches what you see.
- * `endInfo` adds game-specific text (for example the score) to the end screen.
+ * `endInfo` adds game-specific text (for example the best score) to the end screen.
  */
 export function GameFrame<State, Move>({
   session,
@@ -142,8 +196,7 @@ export function GameFrame<State, Move>({
   boardClassName?: string;
   children: ReactNode;
 }) {
-  const { won, lost } = session;
-  const ended = won || lost;
+  const ended = session.won || session.lost;
   const paused = session.status === 'paused';
 
   return (
@@ -186,21 +239,7 @@ export function GameFrame<State, Move>({
               </Button>
             </div>
           ) : null}
-          {ended ? (
-            <div
-              role="status"
-              data-game-result={won ? 'won' : 'lost'}
-              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/60 p-4 text-center"
-            >
-              <p className="font-serif text-3xl font-bold text-gold-light">
-                {won ? labels.won : labels.noMoves}
-              </p>
-              {endInfo}
-              <Button variant="gold" onClick={() => session.newGame()}>
-                {labels.playAgain}
-              </Button>
-            </div>
-          ) : null}
+          {ended ? <EndScreen session={session} labels={labels} info={endInfo} /> : null}
         </GameBoard>
       </div>
       <div className="xl:hidden">

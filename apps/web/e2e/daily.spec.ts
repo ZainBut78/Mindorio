@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { checkEndScreen } from './endScreen';
 import { LOCALES, pathOf, registry, SITE } from './registry';
 
 const sudoku = registry.find((entry) => entry.id === 'game-sudoku')!;
@@ -63,6 +64,7 @@ test('the result of a daily game holds the date', async ({ page }) => {
   while (!(await won.isVisible())) await hint(page);
   const result = JSON.parse((await stored(page, 'result:game-sudoku:daily')) ?? '{}');
   expect(result.daily).toBe('2027-03-01');
+  await checkEndScreen(page, 'en', ['game-klondike', 'game-lines']);
   expect(await stored(page, 'result:game-sudoku')).toBeNull();
 });
 

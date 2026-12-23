@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { checkEndScreen } from './endScreen';
 import { LOCALES, pathOf, registry, type Locale } from './registry';
 
 const klondike = registry.find((entry) => entry.id === 'game-klondike')!;
@@ -45,6 +46,7 @@ async function openTable(
   entry: typeof klondike,
   config: { variant: string; drawCount: number; suits: number },
   piles: unknown[],
+  locale: Locale = 'en',
 ): Promise<void> {
   const save = {
     v: 1,
@@ -62,24 +64,35 @@ async function openTable(
     },
     [`mindorio:game:${entry.id}`, JSON.stringify(save)],
   );
-  await page.goto(pathOf(entry, 'en'));
+  await page.goto(pathOf(entry, locale));
   await expect(page.locator('[data-place]').first()).toBeVisible();
 }
 
 /** Klondike with these columns. All other cards are in the stock, or already on the foundations. */
-async function openKlondike(page: Page, columns: string[], foundationsUpTo = 0): Promise<void> {
+async function openKlondike(
+  page: Page,
+  columns: string[],
+  foundationsUpTo = 0,
+  locale: Locale = 'en',
+): Promise<void> {
   const shown = Array.from({ length: 7 }, (_, i) => cards(columns[i] ?? ''));
   const foundations = suitNames.map((suit) =>
     deckOf([suit])
       .slice(0, foundationsUpTo)
       .map((card) => ({ ...card, faceUp: true })),
   );
-  await openTable(page, klondike, { variant: 'klondike', drawCount: 1, suits: 4 }, [
-    { kind: 'stock', cards: restOf(deckOf(suitNames), [...shown.flat(), ...foundations.flat()]) },
-    { kind: 'waste', cards: [] },
-    ...foundations.map((pile, i) => ({ kind: 'foundation', suit: suitNames[i], cards: pile })),
-    ...shown.map((column) => ({ kind: 'column', cards: column })),
-  ]);
+  await openTable(
+    page,
+    klondike,
+    { variant: 'klondike', drawCount: 1, suits: 4 },
+    [
+      { kind: 'stock', cards: restOf(deckOf(suitNames), [...shown.flat(), ...foundations.flat()]) },
+      { kind: 'waste', cards: [] },
+      ...foundations.map((pile, i) => ({ kind: 'foundation', suit: suitNames[i], cards: pile })),
+      ...shown.map((column) => ({ kind: 'column', cards: column })),
+    ],
+    locale,
+  );
 }
 
 async function openSpider(page: Page, columns: string[], suits: Suits = 4): Promise<void> {
@@ -131,6 +144,23 @@ test.describe('pages', () => {
         expect(errors).toEqual([]);
       });
     }
+  }
+
+  for (const size of [PHONE, { width: 390, height: 844 }]) {
+    test(`${size.width}x${size.height}: the buttons are on the first screen, under the board`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(size);
+      for (const entry of [klondike, spider]) {
+        await page.goto(pathOf(entry, 'en'));
+        const board = (await page.locator('[data-game-board]').boundingBox())!;
+        for (const name of ['Undo', 'Hint', 'New game']) {
+          const button = (await page.getByRole('button', { name, exact: true }).boundingBox())!;
+          expect(button.y).toBeGreaterThanOrEqual(board.y + board.height);
+          expect(button.y + button.height).toBeLessThanOrEqual(size.height);
+        }
+      }
+    });
   }
 
   test('1280x800: the board is on the first screen', async ({ page }) => {
@@ -230,6 +260,18 @@ test.describe('playing', () => {
     await expect(pile(page, 'Foundation spades, cards: 1')).toBeVisible();
   });
 
+  test('a tap on a foundation does nothing, a drag takes the card back', async ({ page }) => {
+    await openKlondike(page, ['H4', 'D4'], 3);
+    await card(page, '3 of spades').click();
+    await expect(stat(page, 'moves')).toHaveText('0');
+    await expect(stat(page, 'score')).toHaveText('0');
+    await expect(pile(page, 'Foundation spades, cards: 3')).toBeVisible();
+
+    await dragTo(page, '3 of spades', /^Column 1/);
+    await expect(pile(page, 'Column 1, cards: 2')).toBeVisible();
+    await expect(stat(page, 'score')).toHaveText('-15');
+  });
+
   test('the keyboard alone can play: arrows, Space, Enter and Escape', async ({ page }) => {
     await openKlondike(page, ['S7 H6', 'C7', 'S1']);
     await page.locator('[data-place][tabindex="0"]').focus();
@@ -285,12 +327,28 @@ test.describe('playing', () => {
     await expect(stat(page, 'score')).toHaveText('599');
   });
 
+  for (const locale of LOCALES) {
+    test(`${locale}, 375x667: the end screen shows the numbers and two other games`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(PHONE);
+      await openKlondike(page, ['S13', 'H13', 'D13', 'C13'], 12, locale);
+      // A tap on each King, by place, because the card names differ per language.
+      for (const column of [6, 7, 8, 9]) await page.locator(`[data-place="${column}-0"]`).click();
+      await checkEndScreen(page, locale, ['game-lines', 'game-sudoku']);
+    });
+  }
+
   test('Klondike finishes by itself when every card is face up, and counts for the streak', async ({
     page,
   }) => {
     await openKlondike(page, ['S13 H12', 'H13 S12', 'D13 C12', 'C13 D12'], 11);
+    const streak = page.locator('[data-streak]');
+    await expect(streak).toHaveText('Start your streak today');
     await page.getByRole('button', { name: 'Finish the game' }).click();
     await expect(page.locator('[data-game-result="won"]')).toBeVisible();
+    // The panel changes on this page, without a reload.
+    await expect(streak).toHaveText('1 day');
     await expect(stat(page, 'score')).toHaveText('80');
     await page.getByRole('button', { name: 'Play again' }).click();
     await expect(stat(page, 'moves')).toHaveText('0');

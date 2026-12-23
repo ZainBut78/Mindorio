@@ -98,6 +98,8 @@ export function SolitaireIsland({
       if (!playMove({ kind: 'stock' }) && pile.cards.length > 0) setMessage(text.fillColumns);
       return;
     }
+    // Taking a card back costs points, so it needs a drag or the space bar, never a single tap.
+    if (pile?.kind === 'foundation') return;
     if (pile && pile.cards.length > 0) playMove(bestMoveFor(state, target.pile, countFrom(target)));
   }
 
