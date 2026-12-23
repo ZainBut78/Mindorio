@@ -378,5 +378,53 @@
         "a": "Pode fechar a página. As palavras que você achou ficam guardadas neste aparelho."
       }
     ]
+  },
+  "game-typing": {
+    "lead": "Quantas palavras por minuto você digita? Escolha um, três ou cinco minutos, aperte a primeira tecla e descubra. Os textos são pequenas histórias do dia a dia, escritas só para esta página.",
+    "sections": [
+      {
+        "h2": "Como funciona o teste de digitação",
+        "paragraphs": [
+          "Clique no texto e comece a digitar. O tempo não começa quando a página abre, e sim com a primeira tecla. A letra que você precisa digitar aparece em uma caixa escura. As letras certas ficam em marrom claro; as erradas ganham fundo vermelho e um traço embaixo.",
+          "O texto nunca acaba antes do tempo: quando uma história termina, começa outra. No final você vê sua velocidade, sua precisão, o número de erros e as teclas que mais atrapalharam.",
+          "Se quiser algo mais simples, escolha as palavras comuns. São palavras curtas e muito usadas, em ordem aleatória, sem maiúsculas e sem pontuação."
+        ]
+      },
+      {
+        "h2": "Como a velocidade é calculada",
+        "paragraphs": [
+          "Existem palavras curtas e longas. Por isso, aqui uma palavra vale sempre cinco caracteres corretos, e o espaço também conta. Com 200 caracteres corretos em um minuto, sua velocidade é de 40 palavras por minuto.",
+          "A precisão mostra quantas teclas em cada cem estavam certas. Você pode corrigir um erro com a tecla de apagar, e a letra corrigida entra na velocidade. O erro continua na conta da precisão."
+        ]
+      },
+      {
+        "h2": "Acentos e teclado brasileiro",
+        "paragraphs": [
+          "No computador, embaixo do texto aparece o desenho do teclado brasileiro, com a próxima tecla e o dedo certo para ela. Para escrever “ã”, primeiro vem a tecla do til e depois a letra A: o desenho mostra as duas. O Ç tem uma tecla só dele, ao lado do L.",
+          "Letras com e sem acento são diferentes para o teste. Digitar “nao” no lugar de “não” conta como um erro."
+        ]
+      },
+      {
+        "h2": "Dicas para digitar mais rápido",
+        "paragraphs": [
+          "Comece devagar. Cada erro custa três teclas: a errada, a de apagar e a certa. Digite em um ritmo em que quase tudo sai certo, e a velocidade vem com o tempo.",
+          "Olhe para a tela, não para as mãos. Cinco minutos por dia ajudam mais do que uma hora de vez em quando. Observe suas teclas fracas e treine devagar palavras com elas."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Funciona no celular?",
+        "a": "Sim. Toque no texto e o teclado do celular abre. A correção automática fica desligada."
+      },
+      {
+        "q": "Por que o teste parou?",
+        "a": "Abrir outra aba encerra o teste, e esse resultado não conta. É só começar de novo."
+      },
+      {
+        "q": "Meu recorde fica salvo?",
+        "a": "Sim, neste dispositivo, um para cada duração. Não precisa de conta."
+      }
+    ]
   }
 }

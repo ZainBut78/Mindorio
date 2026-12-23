@@ -63,3 +63,28 @@ export function WordSearchThumb() {
     </div>
   );
 }
+
+const KEYS = ['QWERT', 'ASDFG', 'ZXCVB'];
+
+export function TypingThumb() {
+  return (
+    <div className={frame} aria-hidden="true">
+      <div className="flex flex-col gap-1 rounded bg-wood p-1.5">
+        {KEYS.map((row) => (
+          <div key={row} className="flex gap-1">
+            {row.split('').map((key) => (
+              <span
+                key={key}
+                className={`flex h-5 w-5 items-center justify-center rounded-sm text-xs font-bold text-[#1b1712] ${
+                  key === 'F' ? 'bg-gold' : 'bg-card'
+                }`}
+              >
+                {key}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -175,6 +175,8 @@ describe('page bodies', () => {
     ['game-wordsearch-adults', ['en']],
     ['game-wordsearch-facil', ['pt-br']],
     ['game-wordsearch-dificil', ['pt-br']],
+    ['game-typing', [...LOCALES]],
+    ['game-typing-lessons', ['tr']],
   ] as const)('%s exists in %s, with 300 to 500 words of its own text', (id, locales) => {
     const entry = getEntryById(id)!;
     expect(LOCALES.filter((locale) => hasLocale(entry, locale))).toEqual(locales);

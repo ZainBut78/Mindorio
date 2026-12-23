@@ -3,7 +3,13 @@ import { getSiteStats, getText, routeFor } from '@mindorio/content';
 import { organizationJsonLd, websiteJsonLd } from '@mindorio/seo';
 import { Button, Label, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
-import { KlondikeThumb, SpiderThumb, SudokuThumb, WordSearchThumb } from '@/components/GameThumbs';
+import {
+  KlondikeThumb,
+  SpiderThumb,
+  SudokuThumb,
+  TypingThumb,
+  WordSearchThumb,
+} from '@/components/GameThumbs';
 import { PlayingCard } from '@/components/PlayingCard';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
@@ -24,6 +30,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
     { key: 'spider', href: pageHref('game-spider', locale), thumb: <SpiderThumb /> },
     { key: 'killer', href: pageHref('game-sudoku-killer', locale), thumb: <SudokuThumb /> },
     { key: 'wordsearch', href: pageHref('game-wordsearch', locale), thumb: <WordSearchThumb /> },
+    { key: 'typing', href: pageHref('game-typing', locale), thumb: <TypingThumb /> },
   ] as const;
 
   return (
@@ -106,12 +113,12 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
             {t('seeAll')}
           </a>
         </div>
-        <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
           {popular.map((g) => (
             <a
               key={g.key}
               href={g.href}
-              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface text-text no-underline transition-colors hover:border-gold"
+              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface text-text no-underline transition-colors last:col-span-2 hover:border-gold md:last:col-span-1"
             >
               {g.thumb}
               <span className="flex flex-col gap-1 px-4 py-3.5">

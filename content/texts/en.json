@@ -996,5 +996,51 @@
         "a": "Yes. Tap the first letter of a word and then the last one. A keyboard works as well: arrow keys and Enter."
       }
     ]
+  },
+  "game-typing": {
+    "lead": "How fast do you really type? Choose one, three or five minutes, press the first key and find out. The texts are short stories about everyday things, written for this page, so you can simply read and type.",
+    "sections": [
+      {
+        "h2": "How the typing test works",
+        "paragraphs": [
+          "Click the text and start. The clock waits for you: it begins with your first key, not when the page opens. The letter you need next is shown in a dark box. Right letters turn soft brown, wrong ones get a red background and a line under them.",
+          "You never run out of text. When one story ends, the next one follows, until the time is over. Then you see your speed, your accuracy, your mistakes and the keys that gave you the most trouble.",
+          "If you would rather not read sentences, switch to common words. You get the most used short words in a random order, without capitals or punctuation."
+        ]
+      },
+      {
+        "h2": "What WPM means",
+        "paragraphs": [
+          "WPM is short for words per minute. Because some words are long and some are short, a “word” here always means five correct characters, and a space counts as one. If you type 200 correct characters in one minute, that is 40 WPM.",
+          "Accuracy is the share of keys that were right. You can fix a mistake with Backspace, and the fixed letter counts for your speed. The mistake itself still counts in the accuracy, because it cost you time."
+        ]
+      },
+      {
+        "h2": "Three habits that make you faster",
+        "paragraphs": [
+          "Slow down first. It sounds wrong, but a mistake costs three keys: the wrong one, Backspace and the right one. Type at a speed where almost every key is right, and let the speed come by itself.",
+          "Look at the screen, not at your hands. On a computer, the picture under the text shows the next key and the finger for it. When you no longer need it, hide it.",
+          "Practise a little and often. Five minutes a day do more than one long hour on Sunday. Watch your weak keys: if the same two letters come back every time, type words with them slowly for a while."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does it work on a phone?",
+        "a": "Yes. Tap the text and your phone keyboard opens. Automatic corrections are switched off, so only your own typing counts."
+      },
+      {
+        "q": "Which keyboard does the picture show?",
+        "a": "On this page it is the US layout. The test itself works with every keyboard."
+      },
+      {
+        "q": "Why did my test stop?",
+        "a": "Opening another tab ends the test, because the clock cannot be fair then. That test is not saved. Just start again."
+      },
+      {
+        "q": "Is my best result saved?",
+        "a": "Yes, on this device, with one best result for each length. There is no account."
+      }
+    ]
   }
 }

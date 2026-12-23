@@ -930,6 +930,84 @@
     }
   },
   {
+    "id": "game-typing",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "typing",
+      "config": {
+        "mode": "test"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/typing-test",
+        "title": "Typing Test – Check Your WPM Free in 1, 3 or 5 Minutes | Mindorio",
+        "description": "Free typing test with 1, 3 and 5 minutes. See your WPM, accuracy and weak keys. Everyday texts or common words, on a computer or phone.",
+        "h1": "Typing Test"
+      },
+      "tr": {
+        "slug": "oyunlar/klavye-hiz-testi",
+        "title": "Klavye Hız Testi – Dakikada Kaç Kelime Yazıyorsun? | Mindorio",
+        "description": "Ücretsiz klavye hız testi: 1, 3 veya 5 dakika. Dakikadaki kelime sayını, doğruluğunu ve zayıf tuşlarını gör. Q ve F klavye desteklenir.",
+        "h1": "Klavye Hız Testi",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/test-dattilografia",
+        "title": "Test di Dattilografia – Misura la Velocità Gratis | Mindorio",
+        "description": "Test di dattilografia gratis da 1, 3 o 5 minuti. Scopri parole al minuto, precisione e tasti deboli. Con tastiera italiana, su computer e telefono.",
+        "h1": "Test di Dattilografia",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/test-szybkosci-pisania",
+        "title": "Test Szybkości Pisania na Klawiaturze za Darmo | Mindorio",
+        "description": "Darmowy test szybkości pisania: 1, 3 lub 5 minut. Sprawdź liczbę słów na minutę, dokładność i słabe klawisze. Z polskimi znakami.",
+        "h1": "Test Szybkości Pisania",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/teste-de-digitacao",
+        "title": "Teste de Digitação Online Grátis – 1, 3 ou 5 Minutos | Mindorio",
+        "description": "Teste de digitação grátis de 1, 3 ou 5 minutos. Veja palavras por minuto, precisão e teclas fracas. Com acentos, no computador e no celular.",
+        "h1": "Teste de Digitação",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/typing-test/",
+      "tr": "/tr/oyunlar/klavye-hiz-testi/",
+      "it": "/it/giochi/test-dattilografia/",
+      "pl": "/pl/gry/test-szybkosci-pisania/",
+      "pt-br": "/pt-br/jogos/teste-de-digitacao/"
+    }
+  },
+  {
+    "id": "game-typing-lessons",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-typing",
+    "engine": {
+      "id": "typing",
+      "config": {
+        "mode": "lessons"
+      }
+    },
+    "locales": {
+      "tr": {
+        "slug": "oyunlar/10-parmak-klavye",
+        "title": "10 Parmak Klavye Dersleri – Q ve F Klavye, Ücretsiz | Mindorio",
+        "description": "10 parmak klavye öğren: Q ve F klavye için 4 ders, 20 kısa alıştırma. Temel sıra, üst sıra, alt sıra ve bütün harfler. İlerlemen saklanır.",
+        "h1": "10 Parmak Klavye",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "tr": "/tr/oyunlar/10-parmak-klavye/"
+    }
+  },
+  {
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",

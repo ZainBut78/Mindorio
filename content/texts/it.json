@@ -304,5 +304,53 @@
         "a": "No. In molte riviste le lettere rimaste formano una frase; qui sono lettere casuali."
       }
     ]
+  },
+  "game-typing": {
+    "lead": "Quanto sei veloce sulla tastiera? Scegli uno, tre o cinque minuti e premi il primo tasto. I testi sono brevi racconti di vita quotidiana, scritti apposta per questa pagina: leggi e scrivi, senza registrazione.",
+    "sections": [
+      {
+        "h2": "Come funziona il test di dattilografia",
+        "paragraphs": [
+          "Clicca sul testo e comincia. Il tempo non parte quando si apre la pagina, ma con il primo tasto che premi. La lettera da scrivere è in un riquadro scuro. Quelle giuste diventano marrone chiaro, quelle sbagliate hanno lo sfondo rosso e una linea sotto.",
+          "Il testo non finisce mai prima del tempo: dopo un racconto arriva il successivo. Alla fine vedi la velocità, la precisione, il numero di errori e i tasti che ti hanno messo più in difficoltà.",
+          "Se preferisci qualcosa di più semplice, scegli le parole comuni: parole brevi e frequenti in ordine casuale, senza maiuscole né punteggiatura."
+        ]
+      },
+      {
+        "h2": "Come si calcola la velocità",
+        "paragraphs": [
+          "Le parole non sono tutte lunghe uguali. Per questo qui una parola vale sempre cinque caratteri corretti, spazi compresi. Con 200 caratteri corretti in un minuto scrivi 40 parole al minuto.",
+          "La precisione dice quanti tasti su cento erano giusti. Puoi correggere un errore con il tasto per cancellare, e la lettera corretta conta per la velocità. L’errore però resta nel calcolo della precisione."
+        ]
+      },
+      {
+        "h2": "La tastiera italiana e gli accenti",
+        "paragraphs": [
+          "Sul computer, sotto il testo c’è il disegno della tastiera italiana. Mostra il prossimo tasto e il dito da usare. Le lettere à, è, ì, ò e ù hanno un tasto proprio, tutte sul lato destro: toccano al mignolo. Per scrivere é serve anche il tasto delle maiuscole.",
+          "Quando conosci le posizioni, nascondi il disegno e guarda solo il testo."
+        ]
+      },
+      {
+        "h2": "Qualche consiglio per migliorare",
+        "paragraphs": [
+          "Comincia piano. Un errore costa tre tasti: quello sbagliato, quello per cancellare e quello giusto. Se scrivi senza errori, la velocità arriva da sola.",
+          "Tieni gli indici sulla F e sulla J, dove quasi tutte le tastiere hanno un piccolo rilievo. Allenati cinque minuti al giorno invece di un’ora ogni tanto, e fai attenzione ai tasti deboli che tornano sempre."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Funziona anche sul telefono?",
+        "a": "Sì. Tocca il testo e si apre la tastiera del telefono. La correzione automatica è disattivata."
+      },
+      {
+        "q": "Perché la prova si è fermata?",
+        "a": "Se apri un’altra scheda, la prova finisce e non conta. Puoi ricominciare subito."
+      },
+      {
+        "q": "Il mio record viene salvato?",
+        "a": "Sì, su questo dispositivo, uno per ogni durata. Non serve un account."
+      }
+    ]
   }
 }

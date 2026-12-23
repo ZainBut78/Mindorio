@@ -254,5 +254,53 @@
         "a": "Tak. Strzałki przesuwają, Enter wybiera pierwszą i ostatnią literę, a Escape anuluje."
       }
     ]
+  },
+  "game-typing": {
+    "lead": "Ile słów na minutę potrafisz napisać? Wybierz jedną, trzy albo pięć minut, naciśnij pierwszy klawisz i sprawdź. Teksty to krótkie historie z codziennego życia, napisane specjalnie dla tej strony.",
+    "sections": [
+      {
+        "h2": "Jak działa test szybkości pisania",
+        "paragraphs": [
+          "Kliknij tekst i zacznij pisać. Czas nie rusza po otwarciu strony, tylko razem z pierwszym klawiszem. Litera, którą masz teraz napisać, jest w ciemnej ramce. Dobre litery robią się jasnobrązowe, a błędne mają czerwone tło i podkreślenie.",
+          "Tekst nigdy nie skończy się przed czasem, bo po jednej historii pojawia się następna. Na końcu widzisz swoją szybkość, dokładność, liczbę błędów i klawisze, które sprawiły ci najwięcej kłopotu.",
+          "Jeśli wolisz coś prostszego, wybierz częste słowa. Dostaniesz krótkie, dobrze znane słowa w losowej kolejności, bez wielkich liter i bez przecinków."
+        ]
+      },
+      {
+        "h2": "Jak liczymy wynik",
+        "paragraphs": [
+          "Słowa mają różną długość, dlatego jedno słowo oznacza tu zawsze pięć poprawnych znaków. Spacja też jest znakiem. Jeśli w ciągu minuty napiszesz 200 poprawnych znaków, twój wynik to 40 słów na minutę.",
+          "Dokładność pokazuje, ile procent naciśniętych klawiszy było dobrych. Błąd możesz poprawić klawiszem Backspace i poprawiona litera liczy się do szybkości. Sam błąd zostaje jednak w dokładności."
+        ]
+      },
+      {
+        "h2": "Polskie litery i klawiatura",
+        "paragraphs": [
+          "Na komputerze pod tekstem widać rysunek klawiatury. Pokazuje następny klawisz i palec, którym najlepiej go nacisnąć. Litery ą, ć, ę, ł, ń, ó, ś i ż piszesz z prawym klawiszem Alt, a ź znajdziesz pod literą X. Rysunek podświetla oba klawisze naraz.",
+          "Litery z ogonkiem i bez ogonka to różne litery. Jeśli napiszesz „zolty” zamiast „żółty”, test policzy trzy błędy."
+        ]
+      },
+      {
+        "h2": "Jak pisać szybciej",
+        "paragraphs": [
+          "Najpierw zwolnij. Jeden błąd to trzy klawisze: zły, Backspace i dobry. Pisz tak, żeby prawie każda litera była poprawna, a szybkość przyjdzie sama.",
+          "Patrz na ekran, nie na dłonie. Lepiej ćwiczyć pięć minut dziennie niż godzinę raz w tygodniu. Zwracaj uwagę na słabe klawisze, które wracają w każdym wyniku."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy test działa na telefonie?",
+        "a": "Tak. Dotknij tekstu, a otworzy się klawiatura telefonu. Automatyczne poprawki są wyłączone."
+      },
+      {
+        "q": "Dlaczego test nagle się skończył?",
+        "a": "Otwarcie innej karty kończy próbę i taki wynik się nie liczy. Możesz od razu zacząć nową."
+      },
+      {
+        "q": "Czy mój rekord jest zapisany?",
+        "a": "Tak, na tym urządzeniu, osobno dla każdego czasu. Konto nie jest potrzebne."
+      }
+    ]
   }
 }

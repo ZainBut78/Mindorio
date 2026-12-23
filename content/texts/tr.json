@@ -309,5 +309,102 @@
         "a": "Şimdilik hayır. On hazır temadan birini seçebilirsin."
       }
     ]
+  },
+  "game-typing": {
+    "lead": "Bir dakikada kaç kelime yazabiliyorsun? Süreyi seç, ilk tuşa bas ve öğren. Klavye hız testi ücretsizdir, üyelik istemez ve hem Q hem F klavyeyle çalışır. Metinlerin hepsi bu sayfa için yazılmış kısa, günlük hikayelerdir.",
+    "sections": [
+      {
+        "h2": "Test nasıl çalışır?",
+        "paragraphs": [
+          "Metne tıkla ya da dokun ve yazmaya başla. Süre, sayfa açılınca değil, bastığın ilk tuşla başlar. Yani önce ellerini rahatça yerleştirebilirsin. Bir, üç ya da beş dakikalık test seçebilirsin.",
+          "Sıradaki harf koyu bir kutu içinde görünür. Doğru harfler açık kahverengi olur. Yanlış harflerin arkası kırmızı olur ve altları çizilir. Bir metin bitince arkasından yenisi gelir, bu yüzden süre dolmadan metin hiç bitmez.",
+          "Cümle okumak istemezsen sık kelimeler modunu seç. Bu modda en çok kullanılan kısa kelimeler karışık sırayla gelir; büyük harf ve noktalama yoktur."
+        ]
+      },
+      {
+        "h2": "Sonuç nasıl hesaplanır?",
+        "paragraphs": [
+          "Kelimelerin uzunluğu farklı olduğu için burada bir kelime her zaman beş doğru karakter demektir. Boşluk da bir karakterdir. Bir dakikada 200 doğru karakter yazarsan hızın dakikada 40 kelimedir.",
+          "Doğruluk, bastığın tuşların yüzde kaçının doğru olduğunu gösterir. Hatanı silme tuşuyla düzeltebilirsin; düzelttiğin harf hızına eklenir, ama hata doğruluk hesabında kalır.",
+          "Türkçede i, ı, İ ve I dört ayrı harftir. Test de onları ayrı sayar: “ışık” yerine “isik” yazarsan bu üç hata eder. Sonuç ekranında seni en çok zorlayan tuşları da görürsün."
+        ]
+      },
+      {
+        "h2": "Q klavye mi, F klavye mi?",
+        "paragraphs": [
+          "İkisiyle de yazabilirsin. Metnin altındaki klavye resmi sıradaki tuşu ve onu hangi parmakla basacağını gösterir. Seçeneklerden Q ya da F düzenini seç; seçimin bu cihazda hatırlanır. Resme ihtiyacın kalmayınca onu gizle.",
+          "Resim yalnızca bilgisayarda görünür. Telefonda kendi ekran klavyen açılır, otomatik düzeltme de kapalıdır."
+        ]
+      },
+      {
+        "h2": "Daha hızlı yazmak için",
+        "paragraphs": [
+          "Önce yavaşla. Her hata üç tuş demektir: yanlış harf, silme tuşu ve doğru harf. Neredeyse hiç hata yapmadığın bir hızda yaz; hız zamanla kendisi gelir.",
+          "Ellerine değil ekrana bak. Her gün beş dakika yazmak, haftada bir kez bir saat yazmaktan daha çok işe yarar. Parmaklarının yerini bilmiyorsan önce 10 parmak derslerini dene."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Test telefonda çalışır mı?",
+        "a": "Evet. Metne dokun, klavyen açılsın. Yazdığın satır ve kalan süre ekranda kalır."
+      },
+      {
+        "q": "Test neden birden bitti?",
+        "a": "Test sırasında başka bir sekmeye geçersen test biter ve sonucu sayılmaz. Hazır olunca yenisini başlatabilirsin."
+      },
+      {
+        "q": "En iyi sonucum saklanıyor mu?",
+        "a": "Evet, bu cihazda ve her süre için ayrı ayrı. Hesap açman gerekmez."
+      }
+    ]
+  },
+  "game-typing-lessons": {
+    "lead": "On parmak yazmak, klavyeye bakmadan ve her tuşa hep aynı parmakla basarak yazmaktır. Bu sayfada dört kısa derste, adım adım öğrenirsin. Hem Q hem F klavye için ayrı alıştırmalar var.",
+    "sections": [
+      {
+        "h2": "Dört ders, yirmi alıştırma",
+        "paragraphs": [
+          "İlk ders temel sırayı öğretir: parmakların dinlendiği orta sıra. İkinci derste üst sıra, üçüncü derste alt sıra eklenir. Son derste bütün harfler, büyük harfler ve noktalama bir araya gelir.",
+          "Her derste beş kısa alıştırma vardır. Baştakiler iki harfi tekrar ettirir, sondakiler gerçek kelimelerden oluşur. Süre sınırı yoktur; metnin son harfini yazınca alıştırma biter. Biten alıştırmanın yanında bir işaret görürsün ve ilerlemen bu cihazda saklanır."
+        ]
+      },
+      {
+        "h2": "Parmaklar nereye konur?",
+        "paragraphs": [
+          "Q klavyede sol elin parmakları A, S, D ve F tuşlarında durur. Sağ elin parmakları J, K, L ve Ş tuşlarındadır. F klavyede sol el U, İ, E ve A tuşlarında, sağ el K, M, L ve Y tuşlarında dinlenir. İki başparmak da boşluk tuşunun üstündedir.",
+          "Klavyende işaret parmaklarının tuşlarında küçük birer çıkıntı vardır. Onları parmak ucunla bulabilirsin, bakmana gerek kalmaz. Bir tuşa bastıktan sonra parmağını hep kendi yerine geri getir.",
+          "Bilgisayarda metnin altındaki resim sıradaki tuşu ve doğru parmağı gösterir. Büyük harf için Shift tuşuna öteki elinle basarsın; resim bunu da gösterir."
+        ]
+      },
+      {
+        "h2": "Q mu, F mi öğrenmeliyim?",
+        "paragraphs": [
+          "Q klavye bilgisayarların çoğunda bulunur. F klavye ise Türkçe için tasarlanmıştır: en sık kullanılan harfler orta sırada, güçlü parmakların altındadır. Önündeki klavye hangisiyse onunla başla. İkisini aynı anda öğrenmeye çalışma, parmakların karıştırır."
+        ]
+      },
+      {
+        "h2": "Alışmak için küçük öneriler",
+        "paragraphs": [
+          "İlk günlerde eski hızından yavaş olacaksın. Bu normaldir. Hızı düşünme, yalnızca doğru parmağı kullan.",
+          "Günde on dakika yeterlidir. Bir alıştırmada çok hata yaptıysan bir sonrakine geçmeden onu bir kez daha yaz. Omuzlarını gevşek, bileklerini düz tut.",
+          "Dördüncü dersten sonra klavye hız testini dene ve bir hafta sonra aynı süreyle tekrarla. Farkı kendin görürsün."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dersler ücretsiz mi?",
+        "a": "Evet, hepsi ücretsizdir ve üyelik gerekmez."
+      },
+      {
+        "q": "Dersleri sırayla yapmak zorunda mıyım?",
+        "a": "Hayır. İstediğin alıştırmayı seçebilirsin, ama her ders öncekinin harflerini de kullanır."
+      },
+      {
+        "q": "Telefonda yapabilir miyim?",
+        "a": "Açılır, ama on parmak için gerçek bir klavye gerekir. Dersleri bilgisayarda yapmanı öneririz."
+      }
+    ]
   }
 }

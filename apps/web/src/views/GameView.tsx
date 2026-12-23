@@ -36,7 +36,10 @@ export async function GameView(props: ViewProps) {
           locale,
         })}
       />
-      {engineId === 'sudoku' || engineId === 'solitaire' || engineId === 'wordsearch' ? (
+      {engineId === 'sudoku' ||
+      engineId === 'solitaire' ||
+      engineId === 'wordsearch' ||
+      engineId === 'typing' ? (
         <SisterPages current={entry} engineId={engineId} locale={locale} />
       ) : null}
       <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{text.lead}</p>
