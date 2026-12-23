@@ -4,6 +4,7 @@ import type { Card, Pile, SolitaireMove, SolitaireState } from './types';
 import { rulesOf } from './variants';
 
 type CardsMove = Extract<SolitaireMove, { kind: 'cards' }>;
+const STOCK: SolitaireMove = { kind: 'stock' };
 
 /** Every allowed way to move the top `count` cards of one pile. */
 function movesOf(state: SolitaireState, from: number, count: number): CardsMove[] {
@@ -20,13 +21,26 @@ function movesFromPile(state: SolitaireState, from: number): CardsMove[] {
 }
 
 export function legalMoves(state: SolitaireState): SolitaireMove[] {
-  const stock: SolitaireMove = { kind: 'stock' };
   const cardMoves = state.piles.flatMap((_, from) => movesFromPile(state, from));
-  return isValidMove(state, stock) ? [...cardMoves, stock] : cardMoves;
+  return isValidMove(state, STOCK) ? [...cardMoves, STOCK] : cardMoves;
 }
 
 const isSameSuitNext = (card: Card, below: Card | undefined): boolean =>
   below !== undefined && below.suit === card.suit && below.rank === card.rank + 1;
+
+/** Golf: how many cards can go to the waste one after another from here? */
+function longestChain(state: SolitaireState): number {
+  const next = state.piles.flatMap((_, from) => movesFromPile(state, from));
+  return Math.max(0, ...next.map((move) => 1 + longestChain(applyMove(state, move))));
+}
+
+/** Eight Off: a card in a cell only helps when the card below it can then go somewhere. */
+function helpOfCell(state: SolitaireState, below: Card | undefined, card: Card): number {
+  if (!below || rulesOf(state.config).fitsOn(card, below)) return 0;
+  const places = state.piles.filter((pile) => canPutDown(state, [below], pile));
+  if (places.some((pile) => pile.kind === 'foundation')) return 20;
+  return places.some((pile) => pile.kind === 'column') ? 12 : 5;
+}
 
 /**
  * How much a move helps. 0 means it only goes back and forth, so it is never suggested.
@@ -38,6 +52,8 @@ function helpOf(state: SolitaireState, move: CardsMove): number {
   const card = from?.cards.at(-move.count);
   if (!from || !to || !card || from.kind === 'foundation') return 0;
   const below = from.cards.at(-move.count - 1);
+  if (to.kind === 'waste') return 50 + longestChain(applyMove(state, move));
+  if (to.kind === 'cell') return helpOfCell(state, below, card);
   const target = topCard(to);
   const joinsSuit = isSameSuitNext(card, target) && !isSameSuitNext(card, below);
 
@@ -53,26 +69,28 @@ function helpOf(state: SolitaireState, move: CardsMove): number {
     return 20;
   // The card lies on one it does not belong on, or it leaves an empty column behind.
   if (below && !rulesOf(state.config).fitsOn(card, below)) return target ? 15 : 5;
-  return !below && target ? 10 : 0;
+  // A whole column that joins another one, or a King that leaves its cell.
+  return !below && (target || from.kind === 'cell') ? 10 : 0;
 }
 
-/** Klondike: will turning the stock, at most once around, bring up a card that helps? */
-function stockBringsHelp(state: SolitaireState, waste: number): boolean {
+/** Games with a waste: will turning the stock, at most once around, make a move possible that helps? */
+function stockBringsHelp(state: SolitaireState): boolean {
   let next = state;
   const cardCount = state.piles
     .filter((pile) => pile.kind === 'stock' || pile.kind === 'waste')
     .reduce((sum, pile) => sum + pile.cards.length, 0);
   // Two rounds and a bit: enough to finish this round and to see the next one completely.
   for (let turn = 0; turn < 2 * cardCount + 2; turn += 1) {
-    next = applyMove(next, { kind: 'stock' });
-    if (movesFromPile(next, waste).some((move) => helpOf(next, move) > 0)) return true;
+    if (!isValidMove(next, STOCK)) return false;
+    next = applyMove(next, STOCK);
+    if (bestCardsMove(next)) return true;
   }
   return false;
 }
 
-/** The most helpful move, or null when no move brings the game forward. */
-export function hintMove(state: SolitaireState): SolitaireMove | null {
-  let best: SolitaireMove | null = null;
+/** The card move that helps most, or null when none of them helps. */
+function bestCardsMove(state: SolitaireState): CardsMove | null {
+  let best: CardsMove | null = null;
   let mostHelp = 0;
   for (const move of state.piles.flatMap((_, from) => movesFromPile(state, from))) {
     const help = helpOf(state, move);
@@ -81,15 +99,39 @@ export function hintMove(state: SolitaireState): SolitaireMove | null {
       mostHelp = help;
     }
   }
-  if (best) return best;
-  const stock: SolitaireMove = { kind: 'stock' };
-  if (!isValidMove(state, stock)) return null;
-  const waste = state.piles.findIndex((pile) => pile.kind === 'waste');
-  // Spider has no waste: its stock only gets smaller, so dealing never goes in a circle.
-  return waste === -1 || stockBringsHelp(state, waste) ? stock : null;
+  return best;
 }
 
-/** Where a tapped card goes: a foundation first, then its own suit, any column, an empty column. */
+/** The most helpful move, or null when no move brings the game forward. */
+export function hintMove(state: SolitaireState): SolitaireMove | null {
+  const best = bestCardsMove(state);
+  if (best) return best;
+  if (!isValidMove(state, STOCK)) return null;
+  const hasWaste = state.piles.some((pile) => pile.kind === 'waste');
+  // Spider and Scorpion have no waste: dealing always changes the columns, and never forever.
+  return !hasWaste || stockBringsHelp(state) ? STOCK : null;
+}
+
+/** Taking a card back from a foundation, or a whole column to an empty one, solves nothing. */
+function isPointless(state: SolitaireState, move: SolitaireMove): boolean {
+  if (move.kind === 'stock') return false;
+  const from = state.piles[move.from];
+  const to = state.piles[move.to];
+  if (from?.kind === 'foundation') return true;
+  const toEmptyColumn = to?.kind === 'column' && to.cards.length === 0;
+  return from?.kind === 'column' && toEmptyColumn && move.count === from.cards.length;
+}
+
+/** True when the player can only undo or start again. */
+export function isStuck(state: SolitaireState): boolean {
+  if (!rulesOf(state.config).canGetStuck || isWon(state)) return false;
+  return legalMoves(state).every((move) => isPointless(state, move));
+}
+
+/**
+ * Where a tapped card goes. The best place is a foundation (in Golf the waste), then its own suit,
+ * any other column, an empty column, and last a cell.
+ */
 export function bestMoveFor(
   state: SolitaireState,
   from: number,
@@ -98,7 +140,8 @@ export function bestMoveFor(
   const card = state.piles[from]?.cards.at(-count);
   if (!card || !canPickUp(state, from, count)) return null;
   const wish = (pile: Pile | undefined): number => {
-    if (pile?.kind === 'foundation') return 3;
+    if (pile?.kind === 'foundation' || pile?.kind === 'waste') return 3;
+    if (pile?.kind === 'cell') return -1;
     const top = pile && topCard(pile);
     if (!top) return 0;
     return isSameSuitNext(card, top) ? 2 : 1;
@@ -111,11 +154,11 @@ export function bestMoveFor(
 
 /**
  * Klondike's "finish" button: all moves that bring the last cards to the foundations.
- * Empty while a card is still face down, or in a game where the player does not build foundations.
+ * Empty while a card is still face down, and in every other game.
  */
 export function finishMoves(state: SolitaireState): SolitaireMove[] {
   const allFaceUp = state.piles.every((pile) => pile.cards.every((card) => card.faceUp));
-  if (!allFaceUp || !rulesOf(state.config).buildsFoundations) return [];
+  if (!allFaceUp || !rulesOf(state.config).canFinishByItself) return [];
   const moves: SolitaireMove[] = [];
   let next = state;
   while (!isWon(next)) {

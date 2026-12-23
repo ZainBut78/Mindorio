@@ -4,31 +4,19 @@ import {
   cards,
   KLONDIKE,
   KLONDIKE_3,
+  move,
   pileNumber,
-  pileText,
   pilesOf,
+  run,
   SPIDER_1,
   SPIDER_4,
+  STOCK,
   table,
+  textOf,
+  upTo,
 } from './fixtures';
 import { applyMove, isValidMove, isWon } from './moves';
-import type { SolitaireMove, SolitaireState } from './types';
-
-const STOCK: SolitaireMove = { kind: 'stock' };
-
-/** A move between piles by name, for example move(state, 'column1', 'foundation1'). */
-const move = (state: SolitaireState, from: string, to: string, count = 1): SolitaireMove => ({
-  kind: 'cards',
-  from: pileNumber(state, from),
-  to: pileNumber(state, to),
-  count,
-});
-const textOf = (state: SolitaireState, name: string): string =>
-  pileText(state.piles[pileNumber(state, name)]);
-
-/** King to `last` of one suit, as text. */
-const run = (suit: string, last: number): string =>
-  Array.from({ length: 14 - last }, (_, i) => `${suit}${13 - i}`).join(' ');
+import type { SolitaireMove } from './types';
 
 describe('Klondike columns', () => {
   it.each([
@@ -100,8 +88,6 @@ describe('Klondike foundations', () => {
   });
 
   it('the game is won when every card is there', () => {
-    const upTo = (suit: string, last: number) =>
-      Array.from({ length: last }, (_, i) => suit + String(i + 1)).join(' ');
     const state = table(KLONDIKE, {
       foundation1: upTo('S', 13),
       foundation2: upTo('H', 13),

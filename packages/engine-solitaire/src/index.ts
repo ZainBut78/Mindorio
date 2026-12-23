@@ -1,5 +1,5 @@
 export * from './types';
 export * from './engine';
 export { topCard } from './cards';
-export { bestMoveFor, finishMoves } from './hint';
+export { bestMoveFor, finishMoves, isStuck } from './hint';
 export { canPickUp } from './moves';

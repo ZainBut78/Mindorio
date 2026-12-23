@@ -30,7 +30,8 @@ describe('the deal', () => {
     },
   );
 
-  it.each(ALL_CONFIGS)('%s: only the top card of each column is face up', (_, config) => {
+  const klondikeAndSpider = ALL_CONFIGS.filter(([, c]) => /klondike|spider/.test(c.variant));
+  it.each(klondikeAndSpider)('%s: only the top card of each column is face up', (_, config) => {
     for (const pile of startingState(config, 7).piles) {
       const faceUp = pile.cards.map((card) => card.faceUp);
       const topIsUp = pile.kind === 'column';

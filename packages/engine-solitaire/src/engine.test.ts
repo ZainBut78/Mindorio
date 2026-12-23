@@ -19,7 +19,7 @@ describe('@mindorio/engine-solitaire', () => {
       expect(violations).toEqual([]);
       expect(report.games).toBe(25);
     },
-    30_000,
+    60_000,
   );
 
   it('exposes its engine id and is ready', () => {

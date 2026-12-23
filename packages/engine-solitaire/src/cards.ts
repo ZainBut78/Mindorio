@@ -28,13 +28,20 @@ export function turnUncoveredCards(piles: readonly Pile[]): Pile[] {
   });
 }
 
-/** Piles of cards from the deck for the columns: `sizes` says how many cards each column gets. */
-export function dealColumns(deck: readonly Card[], sizes: readonly number[]): Pile[] {
+/**
+ * Takes cards from the deck for the columns. `sizes` says how many cards each column gets, and
+ * `faceDown` how many of them, counted from the bottom, are face down.
+ */
+export function dealColumns(
+  deck: readonly Card[],
+  sizes: readonly number[],
+  faceDown: readonly number[],
+): Pile[] {
   let next = 0;
-  const columns = sizes.map((size): Pile => {
+  return sizes.map((size, column): Pile => {
     const cards = deck.slice(next, next + size);
     next += size;
-    return { kind: 'column', cards };
+    const hidden = faceDown[column] ?? 0;
+    return { kind: 'column', cards: cards.map((card, i) => (i < hidden ? card : turnUp(card))) };
   });
-  return turnUncoveredCards(columns);
 }

@@ -8,7 +8,8 @@ import type { GameEngine, Seed } from '@mindorio/core';
  */
 export const ENGINE_ID = 'solitaire' as const;
 
-export type VariantName = 'klondike' | 'spider';
+export type VariantName =
+  'klondike' | 'spider' | 'golf' | 'scorpion' | 'forty-thieves' | 'eight-off' | 'russian';
 
 /** Spades, hearts, diamonds, clubs. */
 export type Suit = 'S' | 'H' | 'D' | 'C';
@@ -23,14 +24,15 @@ export interface Card {
 /**
  * stock: face-down cards to deal from. waste: cards turned from the stock.
  * foundation: finished cards. column: the piles the player builds on.
+ * cell: a free place for one card (Eight Off).
  */
-export type PileKind = 'stock' | 'waste' | 'foundation' | 'column';
+export type PileKind = 'stock' | 'waste' | 'foundation' | 'cell' | 'column';
 
 export interface Pile {
   readonly kind: PileKind;
   /** The last card lies on top. */
   readonly cards: readonly Card[];
-  /** Only on Klondike foundations: the one suit this pile collects. */
+  /** Only on foundations that the player builds: the one suit this pile collects. */
   readonly suit?: Suit;
 }
 
@@ -53,7 +55,7 @@ export interface SolitaireState {
 
 /**
  * cards: take the top `count` cards of pile `from` and put them on pile `to`.
- * stock: turn cards from the stock (Klondike) or deal a row (Spider).
+ * stock: turn cards onto the waste (Klondike, Golf) or deal cards on the columns (Spider).
  */
 export type SolitaireMove =
   | { readonly kind: 'cards'; readonly from: number; readonly to: number; readonly count: number }

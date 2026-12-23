@@ -22,7 +22,7 @@ describe('saved games', () => {
   it.each([
     ['no object', null],
     ['no seed', { ...good, seed: null }],
-    ['an unknown variant', { ...good, config: { ...KLONDIKE, variant: 'golf' } }],
+    ['an unknown variant', { ...good, config: { ...KLONDIKE, variant: 'poker' } }],
     ['a wrong draw count', { ...good, config: { ...KLONDIKE, drawCount: 2 } }],
     ['no score', { ...good, score: 'x' }],
     ['no piles', { ...good, piles: null }],
