@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import type { Locale } from '@mindorio/core';
-import { getEntryById, getSiteStats, getText, pathOf, routeFor } from '@mindorio/content';
+import { getSiteStats, getText, routeFor } from '@mindorio/content';
 import { organizationJsonLd, websiteJsonLd } from '@mindorio/seo';
 import { Button, Label, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
@@ -8,14 +7,9 @@ import { KlondikeThumb, SpiderThumb, SudokuThumb, WordSearchThumb } from '@/comp
 import { PlayingCard } from '@/components/PlayingCard';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
+import { dailyHref, pageHref } from '@/lib/links';
 import { SITE_URL } from '@/lib/site';
 import type { ViewProps } from './shared';
-
-const to = (id: string, locale: Locale): string => {
-  const e = getEntryById(id);
-  if (!e) throw new Error(`Unknown route id ${id}`);
-  return pathOf(e, locale);
-};
 
 export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
@@ -26,10 +20,10 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   const stats = getSiteStats();
 
   const popular = [
-    { key: 'klondike', href: to('game-klondike', locale), thumb: <KlondikeThumb /> },
-    { key: 'spider', href: to('hub-games', locale), thumb: <SpiderThumb /> },
-    { key: 'killer', href: to('hub-games', locale), thumb: <SudokuThumb /> },
-    { key: 'wordsearch', href: to('hub-games', locale), thumb: <WordSearchThumb /> },
+    { key: 'klondike', href: pageHref('game-klondike', locale), thumb: <KlondikeThumb /> },
+    { key: 'spider', href: pageHref('hub-games', locale), thumb: <SpiderThumb /> },
+    { key: 'killer', href: pageHref('game-sudoku-killer', locale), thumb: <SudokuThumb /> },
+    { key: 'wordsearch', href: pageHref('hub-games', locale), thumb: <WordSearchThumb /> },
   ] as const;
 
   return (
@@ -49,10 +43,10 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
           </h1>
           <p className="max-w-[32.5rem] text-base leading-relaxed text-muted">{t('lead')}</p>
           <div className="flex flex-wrap gap-3">
-            <Button variant="gold" href={to('hub-games', locale)}>
+            <Button variant="gold" href={dailyHref('game-sudoku-killer', locale)}>
               {t('ctaDaily')}
             </Button>
-            <Button href={to('hub-brain', locale)}>{t('ctaBrain')}</Button>
+            <Button href={pageHref('hub-brain', locale)}>{t('ctaBrain')}</Button>
           </div>
         </div>
         <div aria-hidden="true" className="hidden shrink-0 -rotate-4 gap-2 md:flex">
@@ -66,7 +60,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
       <section className="grid gap-3.5 sm:grid-cols-3">
         <Panel
           as="a"
-          href={to('hub-games', locale)}
+          href={pageHref('hub-games', locale)}
           className="flex flex-col gap-1 px-[1.125rem] py-4"
         >
           <Label>{c('nav.games')}</Label>
@@ -77,7 +71,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
         </Panel>
         <Panel
           as="a"
-          href={to('hub-quiz', locale)}
+          href={pageHref('hub-quiz', locale)}
           className="flex flex-col gap-1 px-[1.125rem] py-4"
         >
           <Label>{c('nav.quiz')}</Label>
@@ -90,7 +84,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
         </Panel>
         <Panel
           as="a"
-          href={to('hub-brain', locale)}
+          href={pageHref('hub-brain', locale)}
           highlight
           className="flex flex-col gap-1 px-[1.125rem] py-4"
         >
@@ -106,7 +100,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
         <div className="flex items-baseline gap-3">
           <h2 className="font-serif text-[1.375rem] text-text">{t('popular')}</h2>
           <a
-            href={to('hub-games', locale)}
+            href={pageHref('hub-games', locale)}
             className="inline-flex min-h-[2.75rem] items-center text-sm no-underline hover:underline"
           >
             {t('seeAll')}

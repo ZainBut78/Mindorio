@@ -47,7 +47,7 @@
     "spider": "Paciência Spider",
     "spiderSub": "1, 2 ou 4 naipes",
     "killer": "Killer Sudoku",
-    "killerSub": "Do fácil ao diabólico",
+    "killerSub": "Médio · gaiolas com somas",
     "wordsearch": "Caça-palavras",
     "wordsearchSub": "Temas · imprimir",
     "todayTitle": "Desafios de hoje",
@@ -89,7 +89,8 @@
     "noMoves": "Sem jogadas.",
     "demoNote": "Mesa de demonstração enquanto o motor real é feito.",
     "demoAdd": "Distribuir a próxima carta",
-    "demoProgress": "{done} de {total} cartas distribuídas"
+    "demoProgress": "{done} de {total} cartas distribuídas",
+    "daily": "Diário"
   },
   "lines": {
     "colour0": "Marfim",

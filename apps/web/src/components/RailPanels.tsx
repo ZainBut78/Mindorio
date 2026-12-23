@@ -1,15 +1,9 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
-import { getEntryById, pathOf } from '@mindorio/content';
 import { Label, Panel, RightRail } from '@mindorio/ui';
+import { dailyHref, pageHref } from '@/lib/links';
 import { StreakCounter } from './StreakCounter';
-
-const href = (id: string, locale: Locale): string => {
-  const e = getEntryById(id);
-  if (!e) throw new Error(`Unknown route id ${id}`);
-  return pathOf(e, locale);
-};
 
 /** Shared right rail: ad 300×250, today's challenges, streak. */
 export async function SiteRail({ locale }: { locale: Locale }) {
@@ -17,9 +11,9 @@ export async function SiteRail({ locale }: { locale: Locale }) {
   const c = await getTranslations({ locale, namespace: 'common' });
 
   const challenges = [
-    { label: t('todaySpider'), to: href('hub-games', locale) },
-    { label: t('todayKiller'), to: href('game-sudoku-killer', locale) },
-    { label: t('todayRiddle'), to: href('quiz-riddles', locale) },
+    { label: t('todaySpider'), to: pageHref('hub-games', locale) },
+    { label: t('todayKiller'), to: dailyHref('game-sudoku-killer', locale) },
+    { label: t('todayRiddle'), to: pageHref('quiz-riddles', locale) },
   ];
 
   return (

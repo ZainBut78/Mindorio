@@ -4,10 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import {
   createGameShell,
+  dailyChallenge,
   recordActivity,
   storageGetJSON,
   storageRemove,
   storageSetJSON,
+  type DailyChallenge,
   type Difficulty,
   type EngineId,
   type GameEngine,
@@ -38,8 +40,14 @@ export interface GameSessionOptions<Config, State, Move> {
   difficulty?: Difficulty;
 }
 
-const saveKey = (gameId: string): string => `game:${gameId}`;
-const resultKey = (gameId: string): string => `result:${gameId}`;
+/** The daily game has its own keys, so it never replaces the normal game. */
+const saveKey = (gameId: string, daily: boolean): string =>
+  daily ? `game:${gameId}:daily` : `game:${gameId}`;
+const resultKey = (gameId: string, daily: boolean): string =>
+  daily ? `result:${gameId}:daily` : `result:${gameId}`;
+
+/** True when the page was opened with "?daily=1". */
+const isDailyPage = (): boolean => new URLSearchParams(window.location.search).get('daily') === '1';
 
 /** A fresh non-deterministic seed (browser only; engines themselves never touch randomness sources). */
 function freshSeed(): number {
@@ -70,6 +78,7 @@ function isSavedGame(x: unknown): x is SavedGame {
  *
  * The first render (server and client) is a fixed-seed idle game so static HTML and hydration agree.
  * After mount, a saved game is restored, or a new random game starts when there is no usable save.
+ * On a page opened with "?daily=1" the game is today's daily challenge: the same deal for everyone.
  */
 export function useGameSession<Config, State, Move>({
   engine,
@@ -82,6 +91,8 @@ export function useGameSession<Config, State, Move>({
   const [shell] = useState(() => createGameShell<State>(engine.create(config, 0)));
   const seedRef = useRef<Seed>(0);
   const [ready, setReady] = useState(false);
+  /** Today's challenge on a "?daily=1" page, otherwise null. Known only after mount. */
+  const [daily, setDaily] = useState<DailyChallenge | null>(null);
   const [hint, setHint] = useState<Move | null>(null);
 
   const present = useStore(shell, (s) => s.present);
@@ -90,15 +101,25 @@ export function useGameSession<Config, State, Move>({
   const elapsedMs = useStore(shell, (s) => s.elapsedMs);
   const canUndo = useStore(shell, (s) => s.past.length > 0);
 
-  const clearSave = useCallback(() => storageRemove(saveKey(gameId)), [gameId]);
+  const startGame = useCallback(
+    (seed: Seed) => {
+      seedRef.current = seed;
+      setHint(null);
+      shell.getState().reset(engine.create(config, seed));
+    },
+    [engine, config, shell],
+  );
 
+  const clearSave = useCallback(
+    () => storageRemove(saveKey(gameId, daily !== null)),
+    [gameId, daily],
+  );
+
+  /** A new random game. On a daily page it deals today's game again from the start. */
   const newGame = useCallback(() => {
-    const seed = freshSeed();
-    seedRef.current = seed;
     clearSave();
-    setHint(null);
-    shell.getState().reset(engine.create(config, seed));
-  }, [engine, config, shell, clearSave]);
+    startGame(daily?.seed ?? freshSeed());
+  }, [clearSave, startGame, daily]);
 
   /** Puts a saved game back into the shell. Returns false when the save cannot be used. */
   const restoreSaved = useCallback(
@@ -127,11 +148,18 @@ export function useGameSession<Config, State, Move>({
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
-    const saved = storageGetJSON<unknown>(saveKey(gameId), null);
-    const usable = isSavedGame(saved) && saved.cfg === cfgKey && restoreSaved(saved);
-    if (!usable) newGame();
+    const today = isDailyPage() ? dailyChallenge(gameId) : null;
+    const saved = storageGetJSON<unknown>(saveKey(gameId, today !== null), null);
+    const usable =
+      isSavedGame(saved) &&
+      saved.cfg === cfgKey &&
+      // Yesterday's daily game has another seed, so it is not continued today.
+      (today === null || saved.seed === today.seed) &&
+      restoreSaved(saved);
+    if (!usable) startGame(today?.seed ?? freshSeed());
+    setDaily(today);
     setReady(true);
-  }, [gameId, cfgKey, restoreSaved, newGame]);
+  }, [gameId, cfgKey, restoreSaved, startGame]);
 
   /** Writes the game to storage. An untouched or finished game is never saved. */
   const saveGame = useCallback(() => {
@@ -147,8 +175,8 @@ export function useGameSession<Config, State, Move>({
       elapsedMs: s.elapsedMs,
       status: s.status,
     };
-    storageSetJSON(saveKey(gameId), save);
-  }, [shell, engine, gameId, cfgKey]);
+    storageSetJSON(saveKey(gameId, daily !== null), save);
+  }, [shell, engine, gameId, cfgKey, daily]);
 
   // Save after each move, and when the tab is hidden or closed so the clock is kept too.
   // Clock ticks do not save: they come 4 times a second. Never saves before the restore ran.
@@ -198,14 +226,15 @@ export function useGameSession<Config, State, Move>({
         durationMs: after.elapsedMs,
         seed: seedRef.current,
         ...(difficulty ? { difficulty } : {}),
+        ...(daily ? { daily: daily.date } : {}),
         finishedAt: new Date().toISOString(),
       };
-      storageSetJSON(resultKey(gameId), result);
+      storageSetJSON(resultKey(gameId, daily !== null), result);
       // Any finished game counts toward the daily streak, won or lost.
       recordActivity();
       clearSave();
     },
-    [engine, shell, gameId, difficulty, clearSave],
+    [engine, shell, gameId, difficulty, daily, clearSave],
   );
 
   const play = useCallback(
@@ -251,6 +280,7 @@ export function useGameSession<Config, State, Move>({
     canHint: engine.hint !== undefined,
     hint,
     ready,
+    isDaily: daily !== null,
     newGame,
     play,
     undo,

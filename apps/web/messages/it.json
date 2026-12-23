@@ -47,7 +47,7 @@
     "spider": "Solitario Spider",
     "spiderSub": "1, 2 o 4 semi",
     "killer": "Killer Sudoku",
-    "killerSub": "Da facile a diabolico",
+    "killerSub": "Medio · gabbie con somme",
     "wordsearch": "Cerca parole",
     "wordsearchSub": "Temi · stampa",
     "todayTitle": "Sfide di oggi",
@@ -89,7 +89,8 @@
     "noMoves": "Nessuna mossa rimasta.",
     "demoNote": "Tavolo dimostrativo in attesa del motore vero.",
     "demoAdd": "Distribuisci la carta successiva",
-    "demoProgress": "{done} carte su {total} distribuite"
+    "demoProgress": "{done} carte su {total} distribuite",
+    "daily": "Del giorno"
   },
   "lines": {
     "colour0": "Avorio",

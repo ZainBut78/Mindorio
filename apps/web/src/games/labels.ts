@@ -17,6 +17,7 @@ export async function getGameLabels(locale: Locale): Promise<GameLabels> {
     time: t('time'),
     moves: t('moves'),
     score: t('score'),
+    daily: t('daily'),
     tableColor: t('tableColor'),
     felt: { red: t('feltRed'), green: t('feltGreen'), navy: t('feltNavy') },
     won: t('wonTitle'),

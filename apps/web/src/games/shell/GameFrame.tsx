@@ -139,6 +139,14 @@ export function GameFrame<State, Move>({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted sm:text-sm xl:justify-end xl:gap-x-5">
+        {session.isDaily ? (
+          <span
+            data-daily
+            className="rounded-full border border-gold px-2 font-semibold text-gold-light"
+          >
+            {labels.daily}
+          </span>
+        ) : null}
         <Stat name="time" label={labels.time}>
           {formatTime(session.elapsedMs)}
         </Stat>

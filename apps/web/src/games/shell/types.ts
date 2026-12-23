@@ -11,6 +11,8 @@ export interface GameLabels {
   time: string;
   moves: string;
   score: string;
+  /** Shown next to the numbers when the game is today's daily challenge. */
+  daily: string;
   tableColor: string;
   felt: { red: string; green: string; navy: string };
   won: string;

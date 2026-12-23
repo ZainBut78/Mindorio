@@ -47,7 +47,7 @@
     "spider": "Pasjans Pająk",
     "spiderSub": "1, 2 lub 4 kolory",
     "killer": "Killer Sudoku",
-    "killerSub": "Od łatwego do diabelskiego",
+    "killerSub": "Średnie · klatki z sumami",
     "wordsearch": "Wykreślanka",
     "wordsearchSub": "Motywy · drukuj",
     "todayTitle": "Dzisiejsze wyzwania",
@@ -89,7 +89,8 @@
     "noMoves": "Brak ruchów.",
     "demoNote": "Plansza demonstracyjna, dopóki powstaje prawdziwy silnik.",
     "demoAdd": "Rozdaj kolejną kartę",
-    "demoProgress": "Rozdano {done} z {total} kart"
+    "demoProgress": "Rozdano {done} z {total} kart",
+    "daily": "Dzienne"
   },
   "lines": {
     "colour0": "Kość słoniowa",

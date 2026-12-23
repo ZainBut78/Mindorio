@@ -47,7 +47,7 @@
     "spider": "Örümcek Solitaire",
     "spiderSub": "1, 2 veya 4 takım",
     "killer": "Killer Sudoku",
-    "killerSub": "Kolaydan çok zora",
+    "killerSub": "Orta · toplamlı kafesler",
     "wordsearch": "Kelime Avı",
     "wordsearchSub": "Temalar · yazdır",
     "todayTitle": "Bugünün meydan okumaları",
@@ -89,7 +89,8 @@
     "noMoves": "Hamle kalmadı.",
     "demoNote": "Gerçek oyun motoru hazırlanırken gösterilen deneme tahtası.",
     "demoAdd": "Sıradaki kartı dağıt",
-    "demoProgress": "{total} kartın {done} tanesi dağıtıldı"
+    "demoProgress": "{total} kartın {done} tanesi dağıtıldı",
+    "daily": "Günlük"
   },
   "lines": {
     "colour0": "Fildişi",

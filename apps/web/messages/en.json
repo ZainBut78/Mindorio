@@ -43,7 +43,7 @@
     "spider": "Spider Solitaire",
     "spiderSub": "1, 2 or 4 suits",
     "killer": "Killer Sudoku",
-    "killerSub": "Easy to evil",
+    "killerSub": "Medium · cages with sums",
     "wordsearch": "Word Search",
     "wordsearchSub": "Themes · print",
     "todayTitle": "Today’s challenges",
@@ -85,7 +85,8 @@
     "noMoves": "No moves left.",
     "demoNote": "Demo board while the real engine is being built.",
     "demoAdd": "Deal next card",
-    "demoProgress": "{done} of {total} cards dealt"
+    "demoProgress": "{done} of {total} cards dealt",
+    "daily": "Daily"
   },
   "lines": {
     "colour0": "Ivory",

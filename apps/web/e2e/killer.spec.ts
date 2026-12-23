@@ -88,11 +88,18 @@ test('classic and killer pages link to each other in every language', async ({ p
   }
 });
 
-test("Today's challenges links Killer Sudoku to its page", async ({ page }) => {
+test("Today's challenges opens today's Killer Sudoku", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en/');
   await expect(page.getByRole('link', { name: /Killer Sudoku · Medium/ })).toHaveAttribute(
     'href',
-    pathOf(killer, 'en'),
+    `${pathOf(killer, 'en')}?daily=1`,
   );
+});
+
+test('the Killer card on the home page opens the killer page', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(
+    page.getByRole('link', { name: 'Killer Sudoku Medium · cages with sums' }),
+  ).toHaveAttribute('href', pathOf(killer, 'en'));
 });
