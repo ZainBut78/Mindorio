@@ -10,7 +10,9 @@ import {
   GameBoard,
   BoardThemePicker,
   LargeTextToggle,
+  PageLayout,
   Panel,
+  RightRail,
 } from './index';
 
 describe('ui components (server markup)', () => {
@@ -41,6 +43,17 @@ describe('ui components (server markup)', () => {
     const mobile = renderToStaticMarkup(<AdSlot variant="mobile" label="Ad" />);
     expect(mobile).toContain('width:320px');
     expect(mobile).toContain('height:50px');
+  });
+
+  it('PageLayout and RightRail have ads only with an ad label', () => {
+    const page = (adLabel?: string) =>
+      renderToStaticMarkup(
+        <PageLayout adLabel={adLabel} rail={<RightRail adLabel={adLabel} />}>
+          x
+        </PageLayout>,
+      );
+    expect(page('Ad').match(/data-ad-slot/g)).toHaveLength(2);
+    expect(page()).not.toContain('data-ad-slot');
   });
 
   it('Breadcrumbs marks the last item as the current page', () => {

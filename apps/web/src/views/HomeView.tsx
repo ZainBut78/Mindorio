@@ -14,6 +14,7 @@ import { PlayingCard } from '@/components/PlayingCard';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
 import { dailyHref, pageHref } from '@/lib/links';
+import { adLabelFor } from '@/lib/ads';
 import { SITE_URL } from '@/lib/site';
 import type { ViewProps } from './shared';
 
@@ -73,7 +74,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
   ] as const;
 
   return (
-    <PageLayout rail={<SiteRail locale={locale} />} adLabel={c('advertisement')}>
+    <PageLayout rail={<SiteRail locale={locale} />} adLabel={await adLabelFor(locale)}>
       <JsonLd
         data={[
           organizationJsonLd(SITE_URL, `${SITE_URL}/icon.svg`),

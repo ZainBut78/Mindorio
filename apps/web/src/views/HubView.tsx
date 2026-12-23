@@ -3,17 +3,17 @@ import { childrenOf, getText, hasLocale, pathOf, routeFor } from '@mindorio/cont
 import { Label, PageLayout, Panel } from '@mindorio/ui';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
+import { adLabelFor } from '@/lib/ads';
 import { PageIntro, type ViewProps } from './shared';
 
 export async function HubView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
-  const c = await getTranslations({ locale, namespace: 'common' });
   const { text } = getText(locale, entry.id);
   const kids = childrenOf(entry.id);
 
   return (
-    <PageLayout rail={<SiteRail locale={locale} />} adLabel={c('advertisement')}>
+    <PageLayout rail={<SiteRail locale={locale} />} adLabel={await adLabelFor(locale)}>
       <PageIntro {...props} lead={text.lead} />
       <section aria-labelledby="hub-list" className="flex flex-col gap-3.5">
         <h2 id="hub-list" className="font-serif text-[1.375rem] text-text">

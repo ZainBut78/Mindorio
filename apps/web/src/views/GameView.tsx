@@ -8,6 +8,7 @@ import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
 import { SisterPages } from '@/components/SisterPages';
 import { PageIntro, type ViewProps } from './shared';
+import { adLabelFor } from '@/lib/ads';
 import { SITE_URL } from '@/lib/site';
 import { pathOf, routeFor } from '@mindorio/content';
 
@@ -15,7 +16,6 @@ import { pathOf, routeFor } from '@mindorio/content';
 export async function GameView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
-  const c = await getTranslations({ locale, namespace: 'common' });
   const island = await renderGameIsland(entry, locale);
   const { text } = getText(locale, entry.id);
   const route = routeFor(entry, locale);
@@ -23,7 +23,7 @@ export async function GameView(props: ViewProps) {
 
   return (
     <GameLayout
-      adLabel={c('advertisement')}
+      adLabel={await adLabelFor(locale)}
       rail={<SiteRail locale={locale} />}
       intro={<PageIntro {...props} />}
       game={island}

@@ -36,11 +36,20 @@ export function sameFamilyGames(current: RouteEntry, locale: Locale): GameLink[]
     .map((entry) => gameLink(entry, locale));
 }
 
-/** One game of every other family: the first page of each engine. */
-export function otherFamilyGames(current: RouteEntry, locale: Locale): GameLink[] {
+/** The first page of each engine: one solitaire, one sudoku and so on. */
+function firstOfEachFamily(locale: Locale): RouteEntry[] {
   const games = gamesIn(locale);
-  return games
+  return games.filter(
+    (entry) => games.find((game) => game.engine?.id === entry.engine?.id) === entry,
+  );
+}
+
+export const oneGamePerFamily = (locale: Locale): GameLink[] =>
+  firstOfEachFamily(locale).map((entry) => gameLink(entry, locale));
+
+/** One game of every other family. */
+export function otherFamilyGames(current: RouteEntry, locale: Locale): GameLink[] {
+  return firstOfEachFamily(locale)
     .filter((entry) => entry.engine?.id !== current.engine?.id)
-    .filter((entry) => games.find((game) => game.engine?.id === entry.engine?.id) === entry)
     .map((entry) => gameLink(entry, locale));
 }

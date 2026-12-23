@@ -16,7 +16,7 @@ export function GameLayout({
   /** The game island: renders <GameToolbar> + <GameBoard>. */
   game: ReactNode;
   rail: ReactNode;
-  adLabel: string;
+  adLabel?: string | undefined;
   /** Static page content that follows the game (how to play, FAQ …). */
   children?: ReactNode;
 }) {

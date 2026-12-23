@@ -103,20 +103,13 @@ test('active nav item is underlined on category pages', async ({ page }) => {
   );
 });
 
-test('ad slots reserve fixed sizes: 300×250 rail on desktop, 320×50 on mobile', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/en/');
-  const rail = await page.locator('[data-ad-slot="rail"]').boundingBox();
-  expect([Math.round(rail?.width ?? 0), Math.round(rail?.height ?? 0)]).toEqual([300, 250]);
-  await expect(page.locator('[data-ad-slot="mobile"]')).toBeHidden();
-
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.reload();
-  await expect(page.locator('[data-ad-slot="rail"]')).toBeHidden();
-  const mobile = await page.locator('[data-ad-slot="mobile"]').boundingBox();
-  expect([Math.round(mobile?.width ?? 0), Math.round(mobile?.height ?? 0)]).toEqual([320, 50]);
+test('ads are off: no page has an ad box or the word "Advertisement"', async ({ request }) => {
+  const words = ['Advertisement', 'Reklam · ', 'Pubblicità · ', 'Reklama · ', 'Publicidade · '];
+  for (const { entry, locale } of allRoutes) {
+    const html = await (await request.get(pathOf(entry, locale))).text();
+    expect(html).not.toContain('data-ad-slot');
+    for (const word of words) expect(html, pathOf(entry, locale)).not.toContain(word);
+  }
 });
 
 test('Large text toggle scales the UI ×1.25 and is remembered', async ({ page }) => {

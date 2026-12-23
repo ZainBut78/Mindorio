@@ -5,6 +5,7 @@ import { Badge, Button, PageLayout, Panel } from '@mindorio/ui';
 import { JsonLd } from '@/components/JsonLd';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
+import { adLabelFor } from '@/lib/ads';
 import { SITE_URL } from '@/lib/site';
 import { PageIntro, type ViewProps } from './shared';
 
@@ -12,12 +13,11 @@ export async function BrainView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
   const h = await getTranslations({ locale, namespace: 'home' });
-  const c = await getTranslations({ locale, namespace: 'common' });
   const { text } = getText(locale, entry.id);
   const route = routeFor(entry, locale);
 
   return (
-    <PageLayout rail={<SiteRail locale={locale} />} adLabel={c('advertisement')}>
+    <PageLayout rail={<SiteRail locale={locale} />} adLabel={await adLabelFor(locale)}>
       <JsonLd
         data={webApplicationJsonLd({
           name: route.h1,
