@@ -1,0 +1,108 @@
+/*
+ * The rem value is the height of everything around the grid on the first screen, buttons included.
+ * On a low screen the grid stops shrinking, because the letters must stay readable.
+ */
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  max-width: min(40rem, max(18rem, calc(100svh - 21.75rem)));
+  margin: auto;
+}
+@media (width >= 40rem) {
+  .frame {
+    max-width: min(40rem, max(18rem, calc(100svh - 25.5rem)));
+  }
+}
+/* Desktop has the buttons next to the grid. */
+@media (width >= 80rem) {
+  .frame {
+    max-width: min(40rem, max(18rem, calc(100svh - 22.5rem)));
+  }
+}
+
+.grid {
+  /* The letters follow the size of the cells. */
+  --letter: 0.6;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  aspect-ratio: 1;
+  background: var(--color-card);
+  font-size: calc(100cqw / var(--size) * var(--letter));
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  /* A finger on the grid marks letters and never scrolls the page. */
+  touch-action: none;
+}
+.largeLetters .grid,
+:global(html[data-large-text='true']) .grid {
+  --letter: 0.78;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The printed pages. On the screen they are not there. globals.css hides the rest on paper. */
+.sheet {
+  display: none;
+}
+@media print {
+  .sheet {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-family: var(--font-sans);
+    /* Else the browser prints the grey letters of the answers too dark. */
+    print-color-adjust: exact;
+  }
+}
+.page {
+  /* Both A4 and Letter have room for this. */
+  width: 180mm;
+  margin: 0 auto;
+  padding: 15mm 0 0;
+}
+.page + .page {
+  break-before: page;
+}
+.page h2 {
+  margin: 0 0 6mm;
+  font-size: 20pt;
+  text-align: center;
+}
+.printGrid {
+  --letter: 0.6;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  width: 160mm;
+  height: 160mm;
+  margin: 0 auto;
+  border: 0.5mm solid #000;
+  font-size: calc(160mm / var(--size) * var(--letter));
+  font-weight: 600;
+  line-height: 1;
+}
+.largeLetters .printGrid {
+  --letter: 0.78;
+}
+/* On the answer page only the letters of the words are black. */
+.otherLetter {
+  color: #a6a6a6;
+  font-weight: 400;
+}
+.printWords {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+  margin: 8mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13pt;
+}

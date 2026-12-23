@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { createRng } from '@mindorio/core';
-import { BoardThemePicker, Button, GameBoard, GameToolbar } from '@mindorio/ui';
+import { BoardThemePicker, Button, cn, GameBoard, GameToolbar } from '@mindorio/ui';
 import { ToolIcon, type ToolIconName } from './ToolIcon';
 import type { GameLabels, GameLink } from './types';
 import type { GameSession } from './useGameSession';
@@ -78,7 +78,7 @@ function Controls<State, Move>({
   const live = session.status === 'running' || paused;
   return (
     <GameToolbar label={labels.controls}>
-      <div className="flex gap-1 xl:gap-2">
+      <div className="flex flex-wrap gap-0.5 xl:gap-2 xl:[&>button]:grow">
         <ToolButton
           icon="new"
           label={labels.newGame}
@@ -179,8 +179,8 @@ function EndScreen<State, Move>({
 
 /**
  * Standard chrome around every game: stats line, buttons, board and end screen.
- * Desktop shows the buttons above the board. Small screens show them below it, so that the
- * board gets the space. They are in the page twice and CSS hides one, so that the Tab order
+ * Desktop shows the buttons above the board, or above `side` when there is one. Small screens
+ * show them below the board, so that the board gets the space. They are in the page twice and CSS hides one, so that the Tab order
  * always matches what you see.
  * `endInfo` adds game-specific text (for example the best score) to the end screen.
  */
@@ -189,8 +189,10 @@ export function GameFrame<State, Move>({
   labels,
   endInfo,
   stats,
+  hideMoves = false,
   onHint,
   options,
+  side,
   boardClassName,
   children,
 }: {
@@ -199,15 +201,25 @@ export function GameFrame<State, Move>({
   endInfo?: ReactNode;
   /** Game-specific items added to the stats line (for example next balls and best score). */
   stats?: ReactNode;
+  /** For a game where another number of the stats line already says the same. */
+  hideMoves?: boolean;
   /** Replaces the default Hint (which only highlights a move), for games where a hint fills a cell. */
   onHint?: () => void;
   /** Game settings the player can change. Above the board on desktop, below it on small screens. */
   options?: ReactNode;
+  /** Something that belongs to the board: right of it on desktop, below the buttons on small screens. */
+  side?: ReactNode;
   boardClassName?: string;
   children: ReactNode;
 }) {
   const ended = session.won || session.lost;
   const paused = session.status === 'paused';
+
+  const desktopControls = (
+    <div className="hidden xl:block">
+      <Controls session={session} labels={labels} onHint={onHint} compact={false} />
+    </div>
+  );
 
   // Busy until the saved or new game has replaced the table that every page starts with.
   return (
@@ -225,36 +237,49 @@ export function GameFrame<State, Move>({
         <Stat name="time" label={labels.time}>
           {formatTime(session.elapsedMs)}
         </Stat>
-        <Stat name="moves" label={labels.moves}>
-          {session.moves}
-        </Stat>
+        {hideMoves ? null : (
+          <Stat name="moves" label={labels.moves}>
+            {session.moves}
+          </Stat>
+        )}
         <Stat name="score" label={labels.score}>
           {session.score}
         </Stat>
         {stats}
       </div>
-      <div className="hidden xl:block">
-        <Controls session={session} labels={labels} onHint={onHint} compact={false} />
-      </div>
+      {side ? null : desktopControls}
 
-      <div className={boardClassName}>
-        <GameBoard label={labels.board} className="p-1.5 sm:p-4">
-          {children}
-          {paused && !ended ? (
-            <div
-              role="status"
-              className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-            >
-              <Button variant="gold" onClick={session.togglePause}>
-                {labels.paused} · {labels.resume}
-              </Button>
-            </div>
-          ) : null}
-          {ended ? <EndScreen session={session} labels={labels} info={endInfo} /> : null}
-        </GameBoard>
-      </div>
-      <div className="xl:hidden">
-        <Controls session={session} labels={labels} onHint={onHint} compact />
+      <div
+        className={cn(
+          'flex flex-col gap-3',
+          side ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start' : undefined,
+        )}
+      >
+        <div className={boardClassName}>
+          <GameBoard label={labels.board} className="p-1.5 sm:p-4">
+            {children}
+            {paused && !ended ? (
+              <div
+                role="status"
+                className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+              >
+                <Button variant="gold" onClick={session.togglePause}>
+                  {labels.paused} · {labels.resume}
+                </Button>
+              </div>
+            ) : null}
+            {ended ? <EndScreen session={session} labels={labels} info={endInfo} /> : null}
+          </GameBoard>
+        </div>
+        <div className="xl:hidden">
+          <Controls session={session} labels={labels} onHint={onHint} compact />
+        </div>
+        {side ? (
+          <div className="flex flex-col gap-3">
+            {desktopControls}
+            {side}
+          </div>
+        ) : null}
       </div>
       {options ? <div className="flex justify-center xl:hidden">{options}</div> : null}
     </div>

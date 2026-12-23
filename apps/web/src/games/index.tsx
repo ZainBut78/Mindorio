@@ -11,6 +11,10 @@ import { getSudokuLabels } from './sudoku/labels';
 import { sudokuConfigFor } from './sudoku/config';
 import { getLinesLabels } from './lines/labels';
 import { getGameLabels } from './labels';
+import { wordLists } from '@mindorio/engine-wordsearch/words';
+import { wordSearchConfigFor } from './wordsearch/config';
+import { getWordSearchLabels } from './wordsearch/labels';
+import { WordSearchIsland } from './wordsearch/WordSearchIsland';
 
 /**
  * Picks the client island for a registry entry (by `entry.engine.id` + config) and hands it its
@@ -49,6 +53,17 @@ export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promi
           config={sudokuConfigFor(entry)}
           labels={labels}
           text={await getSudokuLabels(locale)}
+        />
+      );
+    case 'wordsearch':
+      return (
+        <WordSearchIsland
+          gameId={entry.id}
+          config={wordSearchConfigFor(entry, locale)}
+          lists={wordLists(locale)}
+          largeLetters={engine.config['largeLetters'] === true}
+          labels={labels}
+          text={await getWordSearchLabels(locale)}
         />
       );
     default:

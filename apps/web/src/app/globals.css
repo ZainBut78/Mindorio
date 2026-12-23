@@ -72,3 +72,24 @@
     }
   }
 }
+
+/*
+ * Printing a page that has a print sheet: only the sheet goes on paper.
+ * The page margin is 0 because browsers print their own header and footer in it.
+ */
+@page sheet {
+  margin: 0;
+}
+@media print {
+  [data-print-sheet] {
+    page: sheet;
+  }
+  html:has([data-print-sheet]),
+  body:has(> [data-print-sheet]) {
+    background: #fff;
+    color-scheme: light;
+  }
+  body:has(> [data-print-sheet]) > :not([data-print-sheet]) {
+    display: none;
+  }
+}
