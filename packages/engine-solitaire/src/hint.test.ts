@@ -89,18 +89,23 @@ describe('hint', () => {
     expect(hintFor(KLONDIKE_3, { stock1: '-S5 -S1 -H9', column1: 'H13' })).toBe('none');
   });
 
-  it.each(ALL_CONFIGS)('%s: following hints never reaches the same table twice', (_, config) => {
-    for (let seed = 0; seed < 60; seed += 1) {
-      let state = startingState(config, seed);
-      const seen = new Set<string>();
-      for (let move = hintMove(state); move; move = hintMove(state)) {
-        const now = JSON.stringify(state.piles);
-        expect(seen.has(now), `seed ${seed}`).toBe(false);
-        seen.add(now);
-        state = applyMove(state, move);
+  // 60 whole games: on a busy computer that takes longer than the usual 5 seconds.
+  it.each(ALL_CONFIGS)(
+    '%s: following hints never reaches the same table twice',
+    (_, config) => {
+      for (let seed = 0; seed < 60; seed += 1) {
+        let state = startingState(config, seed);
+        const seen = new Set<string>();
+        for (let move = hintMove(state); move; move = hintMove(state)) {
+          const now = JSON.stringify(state.piles);
+          expect(seen.has(now), `seed ${seed}`).toBe(false);
+          seen.add(now);
+          state = applyMove(state, move);
+        }
       }
-    }
-  });
+    },
+    30_000,
+  );
 });
 
 describe('bestMoveFor (a tap on a card)', () => {

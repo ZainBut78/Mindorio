@@ -155,6 +155,26 @@ test.describe('pages', () => {
     }
   });
 
+  test("home: the Spider card opens the page, Today's challenges and the big button today's game", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/en/');
+    const spiderPage = pathOf(spider, 'en');
+    await expect(page.getByRole('link', { name: /Spider.*1, 2 or 4 suits/ })).toHaveAttribute(
+      'href',
+      spiderPage,
+    );
+    await expect(page.getByRole('link', { name: /Spider · 1 suit/ })).toHaveAttribute(
+      'href',
+      `${spiderPage}?daily=1`,
+    );
+    await expect(page.getByRole('link', { name: /Play today/ })).toHaveAttribute(
+      'href',
+      `${spiderPage}?daily=1`,
+    );
+  });
+
   test('each Spider page starts with its own number of suits', async ({ page }) => {
     for (const [id, name] of [
       ['game-spider', '1 suit'],
