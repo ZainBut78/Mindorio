@@ -1,32 +1,62 @@
-import type { Difficulty, GameEngine, Seed } from '@mindorio/core';
+import type { GameEngine, Seed } from '@mindorio/core';
 
 /**
- * Solitaire engine — types.
- * Klondike, Spider, FreeCell and other card solitaires.
+ * Solitaire engine: types. One engine plays every variant. What differs between them is in variants.ts.
  *
  * Config, State and Move must be JSON-safe (no functions, Map, Set or Date): they are saved to
  * localStorage and sent through the route registry.
  */
 export const ENGINE_ID = 'solitaire' as const;
 
-/** Chosen per page/route in content/routes.json (`engine.config`). */
-export interface SolitaireConfig {
-  variant: 'klondike' | 'spider' | 'freecell';
-  /** Cards turned from the stock at a time (Klondike). */
-  drawCount?: 1 | 3;
-  /** Suits in play (Spider). */
-  suits?: 1 | 2 | 4;
-  difficulty?: Difficulty;
+export type VariantName = 'klondike' | 'spider';
+
+/** Spades, hearts, diamonds, clubs. */
+export type Suit = 'S' | 'H' | 'D' | 'C';
+
+export interface Card {
+  readonly suit: Suit;
+  /** 1 is the Ace, 11 the Jack, 12 the Queen, 13 the King. */
+  readonly rank: number;
+  readonly faceUp: boolean;
 }
 
-/** Full game state. Replace the placeholder fields when you build the engine. */
+/**
+ * stock: face-down cards to deal from. waste: cards turned from the stock.
+ * foundation: finished cards. column: the piles the player builds on.
+ */
+export type PileKind = 'stock' | 'waste' | 'foundation' | 'column';
+
+export interface Pile {
+  readonly kind: PileKind;
+  /** The last card lies on top. */
+  readonly cards: readonly Card[];
+  /** Only on Klondike foundations: the one suit this pile collects. */
+  readonly suit?: Suit;
+}
+
+/** Chosen per page in content/routes.json (`engine.config`), and changed by the player's options. */
+export interface SolitaireConfig {
+  readonly variant: VariantName;
+  /** Klondike: cards turned from the stock at a time. */
+  readonly drawCount: 1 | 3;
+  /** Spider: how many different suits are in the 104 cards. */
+  readonly suits: 1 | 2 | 4;
+}
+
 export interface SolitaireState {
   readonly seed: Seed;
+  readonly config: SolitaireConfig;
+  /** Every card of the game is in exactly one of these piles. */
+  readonly piles: readonly Pile[];
+  readonly score: number;
 }
 
-/** A single player action. Add your move kinds here (discriminated by `kind`). */
-export interface SolitaireMove {
-  readonly kind: 'noop';
-}
+/**
+ * cards: take the top `count` cards of pile `from` and put them on pile `to`.
+ * stock: turn cards from the stock (Klondike) or deal a row (Spider).
+ */
+export type SolitaireMove =
+  | { readonly kind: 'cards'; readonly from: number; readonly to: number; readonly count: number }
+  | { readonly kind: 'stock' };
 
 export type SolitaireEngine = GameEngine<SolitaireConfig, SolitaireState, SolitaireMove>;
