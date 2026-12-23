@@ -11,7 +11,7 @@ export async function SiteRail({ locale }: { locale: Locale }) {
   const c = await getTranslations({ locale, namespace: 'common' });
 
   const challenges = [
-    { label: t('todaySpider'), to: pageHref('hub-games', locale) },
+    { label: t('todaySpider'), to: dailyHref('game-spider', locale) },
     { label: t('todayKiller'), to: dailyHref('game-sudoku-killer', locale) },
     { label: t('todayRiddle'), to: pageHref('quiz-riddles', locale) },
   ];

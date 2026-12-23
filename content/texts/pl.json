@@ -104,5 +104,98 @@
         "a": "Jest inne. Na początku masz mniej cyfr, ale każda suma to dodatkowa wskazówka. Jeśli umiesz dodawać do 45, możesz grać."
       }
     ]
+  },
+  "game-klondike": {
+    "lead": "Pasjans klasyczny, znany też jako Klondike, to najpopularniejsza gra karciana dla jednej osoby. Układasz talię 52 kart w cztery stosy, od asa do króla. Tutaj zagrasz za darmo, dobierając jedną lub trzy karty, a każdy ruch możesz cofnąć.",
+    "sections": [
+      {
+        "h2": "Jak układać pasjansa",
+        "paragraphs": [
+          "Gra zaczyna się od siedmiu kolumn. W pierwszej leży jedna karta, w ostatniej siedem, a odkryta jest tylko karta na wierzchu. Pozostałe 24 karty tworzą talię w lewym górnym rogu.",
+          "W kolumnach układasz karty malejąco, na przemian czerwone i czarne: czerwona szóstka trafia na czarną siódemkę. Możesz przenieść jedną kartę albo cały odkryty ciąg. Gdy odsłonisz zakrytą kartę, odwróci się sama. Na pustą kolumnę można położyć tylko króla.",
+          "Cztery stosy bazowe rosną od asa w górę, każdy w jednym kolorze. Gdy trafią tam wszystkie 52 karty, wygrywasz. W razie potrzeby możesz też zabrać kartę ze stosu bazowego."
+        ]
+      },
+      {
+        "h2": "Dobieranie jednej lub trzech kart",
+        "paragraphs": [
+          "Przy jednej karcie widzisz po kolei całą talię, więc to najłatwiejszy sposób na naukę. Przy trzech kartach możesz użyć tylko ostatniej z nich i trzeba planować z wyprzedzeniem. W obu wersjach talię możesz przeglądać dowolną liczbę razy."
+        ]
+      },
+      {
+        "h2": "Wskazówki, które pomagają wygrać",
+        "paragraphs": [
+          "Najpierw odkrywaj zakryte karty. Gdy masz kilka ruchów do wyboru, zwykle najlepszy jest ten, który odsłania kolumnę z największą liczbą zakrytych kart.",
+          "Nie opróżniaj kolumny, jeśli nie masz króla, który mógłby ją zająć. Asy i dwójki odkładaj od razu, ale z wyższymi kartami poczekaj: czarna piątka w kolumnie może być jedynym miejscem dla potrzebnej czerwonej czwórki."
+        ]
+      },
+      {
+        "h2": "Punkty i sterowanie",
+        "paragraphs": [
+          "Karta na stosie bazowym daje 10 punktów, odkrycie karty 5, a zabranie karty ze stosu kosztuje 15. Dotknij karty, a trafi w najlepsze miejsce, albo przeciągnij ją samodzielnie. Gdy wszystkie karty są odkryte, jeden przycisk dokończy grę."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy każdego pasjansa da się ułożyć?",
+        "a": "Nie. Karty są rozdawane losowo i niektóre układy nie mają rozwiązania, nawet przy bezbłędnej grze. Gdy utkniesz, cofnij kilka ruchów albo zacznij od nowa."
+      },
+      {
+        "q": "Czym różni się pasjans od Klondike?",
+        "a": "Klondike to dokładna nazwa tej gry. Pasjansami nazywamy wszystkie karciane układanki dla jednej osoby, ale najczęściej chodzi właśnie o tę."
+      },
+      {
+        "q": "Czy moja gra jest zapisywana?",
+        "a": "Tak, na twoim urządzeniu. Możesz zamknąć stronę, a po powrocie karty będą leżały tak samo."
+      }
+    ]
+  },
+  "game-spider": {
+    "lead": "Pasjans Pająk to gra na dwie talie i dziesięć kolumn. Twoim celem są pełne sekwencje od króla do asa. Ta strona zaczyna od jednego koloru, bo tak najłatwiej się nauczyć, ale w każdej chwili możesz wybrać dwa lub cztery kolory.",
+    "sections": [
+      {
+        "h2": "Zasady pasjansa Pająk",
+        "paragraphs": [
+          "Część ze 104 kart trafia do dziesięciu kolumn, a pięćdziesiąt czeka w talii. Odkryte są tylko karty na wierzchu. Każdą kartę możesz położyć na karcie o jeden wyższej: ósemka pasuje na dziewiątkę bez względu na kolor.",
+          "Kilka kart przeniesiesz razem tylko wtedy, gdy leżą po kolei i są w jednym kolorze. W grze na jeden kolor jest tak zawsze, więc nawet długie ciągi łatwo przesunąć.",
+          "Pełna sekwencja od króla do asa sama znika ze stołu. Gdy usuniesz wszystkie osiem, wygrywasz."
+        ]
+      },
+      {
+        "h2": "Kiedy sięgnąć po talię",
+        "paragraphs": [
+          "Jeśli nie widzisz już ruchów, dotknij talii. Na każdą z dziesięciu kolumn trafi jedna nowa karta. Możesz to zrobić pięć razy, ale żadna kolumna nie może być pusta. Najpierw zapełnij puste miejsca, potem rozdaj."
+        ]
+      },
+      {
+        "h2": "Wskazówki na pierwsze wygrane",
+        "paragraphs": [
+          "Pusta kolumna jest w Pająku najcenniejsza. Przyjmie każdą kartę, więc odłożysz tam jedną z nich, gdy łączysz dwa ciągi.",
+          "Zajmij się kolumnami, w których jest najmniej zakrytych kart. Opróżnisz je najszybciej, a każda odkryta karta daje nowe możliwości.",
+          "Zanim rozdasz karty, jeszcze raz przejrzyj stół. Dziesięć nowych kart przykryje wszystko, co udało ci się ułożyć, i trudno je potem uprzątnąć."
+        ]
+      },
+      {
+        "h2": "Jak liczone są punkty",
+        "paragraphs": [
+          "Zaczynasz z 500 punktami. Każdy ruch zabiera jeden punkt, a każda ukończona sekwencja dodaje 100. Najlepszy wynik daje spokojna gra bez zbędnych ruchów."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy każdą grę w Pająka można wygrać?",
+        "a": "Nie każdą. Przy jednym kolorze prawie wszystkie układy da się rozwiązać, jeśli masz cierpliwość, ale karty są losowe i nie możemy tego obiecać za każdym razem."
+      },
+      {
+        "q": "Dlaczego nie mogę rozdać kart?",
+        "a": "Na stole jest pusta kolumna. Połóż na niej dowolną kartę, a talia znów zadziała."
+      },
+      {
+        "q": "Czy zacząć od jednego koloru?",
+        "a": "Tak. Przy dwóch i czterech kolorach zasady są takie same, ale różne kolory blokują ruchy. Zmień poziom, gdy wygrywasz mniej więcej połowę gier."
+      }
+    ]
   }
 }

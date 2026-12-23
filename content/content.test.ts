@@ -7,6 +7,7 @@ import {
   getEntryById,
   getSiteStats,
   getText,
+  hasLocale,
   registry,
   textBundles,
   validateRegistry,
@@ -127,19 +128,23 @@ describe('page bodies', () => {
     }
   });
 
-  it('the killer page has 300 to 500 words of text in every locale', () => {
-    for (const locale of LOCALES) {
-      const text = textBundles[locale]['game-sudoku-killer']!;
-      const parts = [
-        text.lead,
-        ...text.sections.flatMap((section) => [section.h2, ...section.paragraphs]),
-        ...(text.faq ?? []).flatMap((item) => [item.q, item.a]),
-      ];
-      const words = parts.join(' ').split(/\s+/).length;
-      expect(words, locale).toBeGreaterThanOrEqual(300);
-      expect(words, locale).toBeLessThanOrEqual(500);
-    }
-  });
+  it.each(['game-sudoku-killer', 'game-klondike', 'game-spider', 'game-spider-2', 'game-spider-4'])(
+    '%s has 300 to 500 words of its own text in every language it exists in',
+    (id) => {
+      const entry = getEntryById(id)!;
+      for (const locale of LOCALES.filter((l) => hasLocale(entry, l))) {
+        const text = textBundles[locale][id]!;
+        const parts = [
+          text.lead,
+          ...text.sections.flatMap((section) => [section.h2, ...section.paragraphs]),
+          ...(text.faq ?? []).flatMap((item) => [item.q, item.a]),
+        ];
+        const words = parts.join(' ').split(/\s+/).length;
+        expect(words, locale).toBeGreaterThanOrEqual(300);
+        expect(words, locale).toBeLessThanOrEqual(500);
+      }
+    },
+  );
 
   it('no two pages share the same lead text in one locale', () => {
     for (const locale of LOCALES) {

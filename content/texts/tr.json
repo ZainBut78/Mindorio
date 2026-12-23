@@ -158,5 +158,99 @@
         "a": "Farklıdır. Başlangıçta daha az rakam vardır, ama her toplam ek bir ipucudur. 45’e kadar toplama yapabiliyorsan oynayabilirsin."
       }
     ]
+  },
+  "game-klondike": {
+    "lead": "Klondike, çoğu kişinin kısaca Solitaire dediği kart oyunudur. 52 kartlık tek bir desteyi, astan papaza kadar dört gruba ayırırsın. Burada ücretsiz oynayabilir, desteden bir ya da üç kart çekebilir, hamlelerini sınırsızca geri alabilirsin.",
+    "sections": [
+      {
+        "h2": "Klondike Solitaire nasıl oynanır?",
+        "paragraphs": [
+          "Oyun yedi sütunla başlar. İlk sütunda bir, son sütunda yedi kart vardır ve her sütunun yalnızca en üstteki kartı açıktır. Kalan 24 kart sol üstteki desteyi oluşturur.",
+          "Sütunlarda kartlar küçülerek ve renk değiştirerek dizilir: kırmızı 6, siyah 7’nin üzerine gelir. Tek bir kartı ya da açık bir dizinin tamamını taşıyabilirsin. Altta kalan kapalı kart açığa çıkınca kendiliğinden döner. Boş bir sütuna yalnızca papaz konur.",
+          "Dört temel yığın astan başlar ve her biri tek bir takımı toplar. 52 kartın hepsi oraya ulaştığında oyunu kazanırsın. Gerekirse bir kartı temelden geri alabilirsin."
+        ]
+      },
+      {
+        "h2": "1 kart mı, 3 kart mı?",
+        "paragraphs": [
+          "Tek kart çekerken destedeki her kart sırayla önüne gelir; öğrenmek için en rahat yol budur. Üç kart çekerken yalnızca en üstteki kartı kullanabilirsin, bu yüzden ileriyi düşünmen gerekir. İki oyunda da desteyi istediğin kadar baştan dolaşabilirsin."
+        ]
+      },
+      {
+        "h2": "Daha çok kazanmak için ipuçları",
+        "paragraphs": [
+          "Önce kapalı kartları açmaya bak. Birkaç hamle arasında kaldıysan, en çok kapalı kartı olan sütunu açan hamle genellikle daha iyidir.",
+          "Elinde papaz yoksa bir sütunu boşaltmak için acele etme. Asları ve ikilileri hemen temele gönder, ama büyük kartlarda biraz bekle: sütundaki siyah 5, ihtiyacın olan kırmızı 4 için tek yer olabilir."
+        ]
+      },
+      {
+        "h2": "Puan ve kontroller",
+        "paragraphs": [
+          "Temele giden her kart 10, açılan her kart 5 puan getirir; temelden geri alınan kart 15 puan götürür. Bir karta dokunursan en uygun yere gider, istersen kartı sürükleyebilirsin. Bütün kartlar açıldığında tek düğmeyle oyunu bitirebilirsin."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Her Klondike oyunu kazanılabilir mi?",
+        "a": "Hayır. Kartlar rastgele dağıtılır ve bazı dağıtımların hiçbir çözümü yoktur. Takıldığında birkaç hamle geri al ya da yeni bir oyun başlat."
+      },
+      {
+        "q": "Klondike ile Solitaire aynı oyun mu?",
+        "a": "Günlük dilde evet. Solitaire, tek kişilik kart oyunlarının genel adıdır; Klondike ise bunların en bilinenidir."
+      },
+      {
+        "q": "Oyunum kaydediliyor mu?",
+        "a": "Evet, kendi cihazında. Sayfayı kapatıp geri döndüğünde kartların aynı yerde durur."
+      }
+    ]
+  },
+  "game-spider": {
+    "lead": "Örümcek Solitaire iki deste ve on sütunla oynanır. Amacın papazdan asa kadar tam seriler kurmaktır. Bu sayfa, öğrenmek için en uygun seçenek olan tek takımla başlar; istediğin an iki veya dört takıma geçebilirsin.",
+    "sections": [
+      {
+        "h2": "Örümcek Solitaire kuralları",
+        "paragraphs": [
+          "104 kartın bir bölümü on sütuna dağıtılır ve yalnızca en üstteki kartlar açıktır. Elli kart destede bekler. Bir kartı, kendisinden bir büyük olan her kartın üzerine koyabilirsin: takımı ne olursa olsun 8, 9’un üzerine gelir.",
+          "Birden fazla kart ancak sıralı ve aynı takımdan ise birlikte taşınır. Tek takımlı oyunda bu koşul hep sağlanır, bu yüzden uzun serileri kolayca gezdirirsin.",
+          "Papazdan asa tamamlanan seri kendiliğinden masadan kalkar. Sekiz serinin hepsini kaldırdığında oyunu kazanırsın."
+        ]
+      },
+      {
+        "h2": "Desteyi kullanmak",
+        "paragraphs": [
+          "Hamlen kalmadığında desteye dokun. On sütunun her birine bir yeni kart gelir. Bunu beş kez yapabilirsin, ama hiçbir sütun boş olmamalıdır. Önce boş sütunları doldur, sonra dağıt."
+        ]
+      },
+      {
+        "h2": "İlk galibiyetler için ipuçları",
+        "paragraphs": [
+          "Örümcek’te en değerli şey boş sütundur. Oraya her kart konabilir; iki seriyi birleştirirken bir kartı kısa süreliğine orada tutabilirsin.",
+          "En az kapalı kartı olan sütunlarla uğraş. Onlar daha çabuk boşalır ve açtığın her kart sana yeni bir seçenek verir.",
+          "Dağıtmadan önce masaya bir kez daha bak. Gelen on kart, kurduğun her şeyin üzerini örter ve onları temizlemek zaman alır.",
+          "Serileri büyük kartların üzerine kurmaya çalış. Beşliyle başlayan bir seri çabuk biter, ama sonra büyüyecek yeri kalmaz."
+        ]
+      },
+      {
+        "h2": "Puan nasıl hesaplanır?",
+        "paragraphs": [
+          "Oyuna 500 puanla başlarsın. Her hamle bir puan götürür, biten her seri 100 puan getirir. Gereksiz dolaşmadan oynanan düzenli bir oyun en iyi sonucu verir."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Her Örümcek oyunu kazanılabilir mi?",
+        "a": "Hepsi değil. Tek takımda sabırla oynanan dağıtımların neredeyse tamamı çözülür, ama kartlar rastgele olduğu için her oyun için söz veremeyiz."
+      },
+      {
+        "q": "Neden yeni kart dağıtamıyorum?",
+        "a": "Boş bir sütun vardır. Oraya herhangi bir kart koyduğunda deste yeniden çalışır."
+      },
+      {
+        "q": "Tek takımla mı başlamalıyım?",
+        "a": "Evet. Kurallar iki ve dört takımda da aynıdır, fakat orada takımlar yolunu keser. Oyunlarının yaklaşık yarısını kazanınca bir üst seviyeye geç."
+      }
+    ]
   }
 }

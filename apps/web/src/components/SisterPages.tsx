@@ -3,10 +3,18 @@ import type { Locale } from '@mindorio/core';
 import { hasLocale, pathOf, registry, routeFor, type RouteEntry } from '@mindorio/content';
 import { cn } from '@mindorio/ui';
 
-/** Links between all sudoku pages of one language: classic, its levels and killer. */
-export async function SudokuLinks({ current, locale }: { current: RouteEntry; locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: 'sudoku' });
-  const pages = registry.filter((e) => e.engine?.id === 'sudoku' && hasLocale(e, locale));
+/** Links between all pages of one language that use the same engine, for example every solitaire. */
+export async function SisterPages({
+  current,
+  engineId,
+  locale,
+}: {
+  current: RouteEntry;
+  engineId: 'solitaire' | 'sudoku';
+  locale: Locale;
+}) {
+  const t = await getTranslations({ locale, namespace: engineId });
+  const pages = registry.filter((e) => e.engine?.id === engineId && hasLocale(e, locale));
   return (
     <nav aria-label={t('morePages')} className="flex flex-wrap gap-2">
       {pages.map((page) => (

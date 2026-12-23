@@ -131,5 +131,98 @@
         "a": "É diferente. Você começa com menos números, mas cada soma é uma dica a mais. Se você sabe somar até 45, já pode jogar."
       }
     ]
+  },
+  "game-klondike": {
+    "lead": "A Paciência clássica, também chamada de Klondike, é o jogo de cartas para uma pessoa que quase todo mundo conhece. Você organiza um baralho de 52 cartas em quatro pilhas, do Ás ao Rei. Jogue aqui de graça, comprando uma ou três cartas, e desfaça quantas jogadas quiser.",
+    "sections": [
+      {
+        "h2": "Como jogar Paciência",
+        "paragraphs": [
+          "O jogo começa com sete colunas. A primeira tem uma carta, a última tem sete, e só a carta de cima de cada coluna fica aberta. As outras 24 cartas formam o monte, no canto superior esquerdo.",
+          "Nas colunas, as cartas descem alternando as cores: um 6 vermelho vai sobre um 7 preto. Você pode mover uma carta ou uma sequência aberta inteira. Quando uma carta fechada fica livre, ela vira sozinha. Só um Rei pode ocupar uma coluna vazia.",
+          "As quatro fundações crescem a partir do Ás, uma para cada naipe. Com as 52 cartas lá, você ganha. Se precisar, também dá para trazer uma carta de volta."
+        ]
+      },
+      {
+        "h2": "Comprar uma ou três cartas",
+        "paragraphs": [
+          "Comprando uma, você vê todas as cartas do monte em sequência, e é assim que fica mais fácil aprender. Comprando três, só a última pode ser usada, então é preciso pensar à frente. Nos dois modos, você pode passar pelo monte quantas vezes quiser."
+        ]
+      },
+      {
+        "h2": "Dicas para ganhar mais",
+        "paragraphs": [
+          "Dê prioridade às cartas fechadas. Quando houver várias jogadas, prefira a que abre a coluna com mais cartas escondidas.",
+          "Não esvazie uma coluna sem ter um Rei para colocar nela. Leve os ases e os dois logo para as fundações, mas espere um pouco com as cartas mais altas: aquele 5 preto pode ser o único lugar para o 4 vermelho de que você precisa."
+        ]
+      },
+      {
+        "h2": "Pontos e controles",
+        "paragraphs": [
+          "Cada carta na fundação vale 10 pontos e cada carta virada vale 5. Trazer uma carta de volta custa 15 pontos. Toque em uma carta para mandá-la ao melhor lugar, ou arraste-a. Quando todas estiverem abertas, um botão termina o jogo para você."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dá para ganhar todos os jogos de Paciência?",
+        "a": "Não. As cartas são distribuídas ao acaso e algumas partidas não têm solução, mesmo com jogadas perfeitas. Se travar, desfaça alguns passos ou comece outra."
+      },
+      {
+        "q": "Paciência e Klondike são a mesma coisa?",
+        "a": "Sim, no dia a dia. Paciência é o nome de todos os jogos de cartas para uma pessoa, e Klondike é o mais famoso deles."
+      },
+      {
+        "q": "Meu jogo fica salvo?",
+        "a": "Fica, no seu próprio aparelho. Feche a página e, quando voltar, as cartas estarão no mesmo lugar."
+      }
+    ]
+  },
+  "game-spider": {
+    "lead": "A Paciência Spider usa dois baralhos e dez colunas. O objetivo é montar sequências completas, do Rei ao Ás. Esta página começa com um naipe, o melhor jeito de aprender, e você pode mudar para dois ou quatro naipes a qualquer momento.",
+    "sections": [
+      {
+        "h2": "Regras da Paciência Spider",
+        "paragraphs": [
+          "Das 104 cartas, cinquenta ficam no monte e as outras vão para dez colunas, só com a carta de cima aberta. Você pode colocar uma carta sobre qualquer outra que seja um número maior: um 8 vai sobre um 9, seja qual for o naipe.",
+          "Várias cartas só andam juntas se estiverem em ordem e forem do mesmo naipe. Com um naipe isso sempre acontece, então até as sequências longas são fáceis de mover.",
+          "Uma sequência completa do Rei ao Ás sai da mesa sozinha. Tire as oito e a vitória é sua."
+        ]
+      },
+      {
+        "h2": "Quando usar o monte",
+        "paragraphs": [
+          "Se não houver mais jogadas, toque no monte. Cada uma das dez colunas recebe uma carta nova. Você pode fazer isso cinco vezes, mas nunca com uma coluna vazia. Preencha os espaços primeiro e distribua depois."
+        ]
+      },
+      {
+        "h2": "Dicas para as primeiras vitórias",
+        "paragraphs": [
+          "A coluna vazia é o que há de mais valioso na Spider. Ela aceita qualquer carta, então serve de apoio enquanto você junta duas sequências.",
+          "Trabalhe nas colunas com menos cartas fechadas. Elas esvaziam antes, e cada carta virada abre novas opções.",
+          "Antes de distribuir, olhe a mesa mais uma vez. As dez cartas novas cobrem tudo o que você montou, e dá trabalho tirá-las de lá."
+        ]
+      },
+      {
+        "h2": "Como funciona a pontuação",
+        "paragraphs": [
+          "Você começa com 500 pontos. Cada jogada tira um ponto e cada sequência completa traz 100. Um jogo organizado, sem voltas à toa, dá o melhor resultado."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Todo jogo de Spider pode ser vencido?",
+        "a": "Nem todos. Com um naipe, quase todas as partidas têm solução para quem joga com calma, mas as cartas são aleatórias e não podemos garantir isso em cada uma."
+      },
+      {
+        "q": "Por que não consigo distribuir cartas?",
+        "a": "Há uma coluna vazia. Coloque qualquer carta nela e o monte volta a funcionar."
+      },
+      {
+        "q": "Devo começar com um naipe?",
+        "a": "Sim. Com dois ou quatro naipes as regras são as mesmas, mas os naipes diferentes travam o caminho. Suba de nível quando ganhar cerca de metade das partidas."
+      }
+    ]
   }
 }

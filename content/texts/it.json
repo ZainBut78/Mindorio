@@ -158,5 +158,98 @@
         "a": "È diverso. Parti con meno cifre, ma ogni somma è un indizio in più. Se sai sommare fino a 45, puoi giocare."
       }
     ]
+  },
+  "game-klondike": {
+    "lead": "Il solitario classico, chiamato anche Klondike, è il gioco di carte che quasi tutti hanno provato almeno una volta. Con un mazzo di 52 carte devi formare quattro pile, dall’Asso al Re. Qui giochi gratis, peschi una o tre carte e puoi annullare ogni mossa.",
+    "sections": [
+      {
+        "h2": "Come si gioca al solitario",
+        "paragraphs": [
+          "Si parte con sette colonne. La prima ha una carta, l’ultima ne ha sette, e solo la carta in cima a ogni colonna è scoperta. Le altre 24 carte formano il mazzo in alto a sinistra.",
+          "Nelle colonne si scende alternando i colori: un 6 rosso va su un 7 nero. Puoi spostare una carta sola oppure un’intera sequenza scoperta. Quando una carta coperta resta libera, si gira da sola. In una colonna vuota può andare soltanto un Re.",
+          "Le quattro basi crescono dall’Asso in su, una per ogni seme. Quando contengono tutte le 52 carte, hai vinto. Se ti serve, puoi anche riprendere una carta da una base."
+        ]
+      },
+      {
+        "h2": "Pescare una carta o tre",
+        "paragraphs": [
+          "Con «Pesca 1» vedi tutte le carte del mazzo una dopo l’altra: è il modo più semplice per imparare. Con «Pesca 3» ne giri tre alla volta e puoi usare solo l’ultima, quindi serve più attenzione. In entrambi i casi puoi ripassare il mazzo quante volte vuoi."
+        ]
+      },
+      {
+        "h2": "Consigli per vincere più spesso",
+        "paragraphs": [
+          "Pensa prima di tutto alle carte coperte. Se hai più mosse possibili, scegli quella che apre la colonna con più carte nascoste.",
+          "Non svuotare una colonna se non hai un Re pronto. Manda subito alle basi gli Assi e i due, ma con le carte più alte aspetta un momento: quel 5 nero potrebbe essere l’unico posto per il 4 rosso che ti serve."
+        ]
+      },
+      {
+        "h2": "Punti e comandi",
+        "paragraphs": [
+          "Ogni carta sulle basi vale 10 punti, ogni carta girata 5. Riprendere una carta da una base costa 15 punti. Tocca una carta per mandarla nel posto migliore, oppure trascinala. Quando tutte le carte sono scoperte, un pulsante completa la partita per te."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Si può vincere ogni partita di solitario?",
+        "a": "No. Le carte sono distribuite a caso e alcune partite non hanno soluzione, nemmeno giocando alla perfezione. Se sei bloccato, annulla qualche mossa o ricomincia."
+      },
+      {
+        "q": "Che differenza c’è tra solitario e Klondike?",
+        "a": "Klondike è il nome preciso di questo gioco. «Solitario» indica tutti i giochi di carte per una persona, ma di solito si intende proprio questo."
+      },
+      {
+        "q": "La partita viene salvata?",
+        "a": "Sì, sul tuo dispositivo. Se chiudi la pagina, al ritorno ritrovi le carte dove le avevi lasciate."
+      }
+    ]
+  },
+  "game-spider": {
+    "lead": "Il Solitario Spider si gioca con due mazzi e dieci colonne. L’obiettivo è costruire sequenze complete dal Re all’Asso. Questa pagina parte con un solo seme, il modo migliore per imparare, ma puoi passare a due o quattro semi quando vuoi.",
+    "sections": [
+      {
+        "h2": "Le regole dello Spider",
+        "paragraphs": [
+          "Le 104 carte vengono divise tra dieci colonne e il mazzo, che ne tiene cinquanta. Solo la carta in cima a ogni colonna è scoperta. Puoi mettere una carta su qualsiasi carta di un punto più alta: un 8 va su un 9, di qualunque seme sia.",
+          "Più carte si muovono insieme solo se sono in ordine e dello stesso seme. Con un seme solo è sempre così, quindi anche le sequenze lunghe si spostano con facilità.",
+          "Una sequenza completa dal Re all’Asso lascia il tavolo da sola. Quando le hai tolte tutte e otto, la partita è vinta."
+        ]
+      },
+      {
+        "h2": "Quando usare il mazzo",
+        "paragraphs": [
+          "Se non trovi più mosse, tocca il mazzo: ogni colonna riceve una carta nuova. Puoi farlo cinque volte, ma mai con una colonna vuota. Prima riempi gli spazi liberi, poi distribuisci."
+        ]
+      },
+      {
+        "h2": "Consigli per le prime vittorie",
+        "paragraphs": [
+          "La colonna vuota è la risorsa più preziosa. Accetta ogni carta, quindi puoi usarla come appoggio mentre unisci due sequenze.",
+          "Lavora sulle colonne con meno carte coperte: si liberano prima, e ogni carta girata ti offre nuove possibilità.",
+          "Prima di distribuire, controlla ancora una volta il tavolo. Le dieci carte nuove coprono tutto ciò che hai costruito, e toglierle richiede tempo."
+        ]
+      },
+      {
+        "h2": "Come funziona il punteggio",
+        "paragraphs": [
+          "Inizi con 500 punti. Ogni mossa ne costa uno e ogni sequenza completa ne porta 100. Una partita ordinata, senza giri inutili, dà il risultato migliore."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ogni partita di Spider si può vincere?",
+        "a": "Non tutte. Con un seme quasi tutte le distribuzioni si risolvono con un po’ di pazienza, ma le carte sono casuali e non possiamo garantirlo per ognuna."
+      },
+      {
+        "q": "Perché non posso distribuire altre carte?",
+        "a": "C’è una colonna vuota. Spostaci una carta qualsiasi e il mazzo tornerà disponibile."
+      },
+      {
+        "q": "Conviene iniziare con un seme?",
+        "a": "Sì. Con due o quattro semi le regole sono identiche, ma i semi diversi ti bloccano la strada. Sali di livello quando vinci circa metà delle partite."
+      }
+    ]
   }
 }

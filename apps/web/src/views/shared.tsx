@@ -39,7 +39,7 @@ export async function PageIntro({
       />
       <Breadcrumbs label={c('breadcrumb')} items={crumbs} />
       <header className="flex flex-col gap-3">
-        <h1 className="font-serif text-[2rem] leading-tight text-text sm:text-[2.5rem]">
+        <h1 className="font-serif text-[1.75rem] leading-tight text-text sm:text-[2.5rem]">
           {routeFor(entry, locale).h1}
         </h1>
         {lead ? (

@@ -217,33 +217,136 @@
         "translation": "todo"
       },
       "it": {
-        "slug": "giochi/solitario-klondike",
-        "title": "Solitario Klondike – Gioca Gratis Online, Pesca 1 o 3 | Mindorio",
-        "description": "Gioca gratis al classico Solitario Klondike online. Scegli pesca 1 o pesca 3, usa l’annulla illimitato e affronta la sfida del giorno. Senza download.",
-        "h1": "Solitario Klondike",
+        "slug": "giochi/solitario",
+        "title": "Solitario Online Gratis – Gioca al Klondike | Mindorio",
+        "description": "Gioca al solitario classico online gratis: pesca 1 o 3 carte, annulla le mosse e chiedi un suggerimento. Regole, consigli e domande frequenti.",
+        "h1": "Solitario",
         "translation": "todo"
       },
       "pl": {
-        "slug": "gry/pasjans-klondike",
-        "title": "Pasjans Klondike – Graj Online za Darmo, 1 lub 3 Karty | Mindorio",
-        "description": "Zagraj online za darmo w klasycznego pasjansa Klondike. Wybierz dobieranie 1 lub 3 kart, cofaj ruchy bez limitu i podejmij wyzwanie dnia.",
-        "h1": "Pasjans Klondike",
+        "slug": "gry/pasjans",
+        "title": "Pasjans Online Za Darmo – Klasyczny Klondike | Mindorio",
+        "description": "Zagraj w klasycznego pasjansa online za darmo. Dobieraj 1 lub 3 karty, cofaj ruchy i korzystaj z podpowiedzi. Zasady, wskazówki i pytania.",
+        "h1": "Pasjans",
         "translation": "todo"
       },
       "pt-br": {
-        "slug": "jogos/paciencia-klondike",
-        "title": "Paciência Klondike – Jogue Grátis Online, 1 ou 3 Cartas | Mindorio",
-        "description": "Jogue grátis a clássica Paciência Klondike online. Escolha comprar 1 ou 3 cartas, desfaça jogadas sem limite e encare o desafio diário. Sem download.",
-        "h1": "Paciência Klondike",
+        "slug": "jogos/paciencia",
+        "title": "Paciência Online Grátis – Jogo de Cartas Clássico | Mindorio",
+        "description": "Jogue Paciência online grátis: compre 1 ou 3 cartas, desfaça jogadas e peça dicas. Veja as regras, dicas para ganhar e perguntas frequentes.",
+        "h1": "Paciência",
         "translation": "todo"
       }
     },
     "alternates": {
       "en": "/en/games/klondike-solitaire/",
       "tr": "/tr/oyunlar/klondike-solitaire/",
-      "it": "/it/giochi/solitario-klondike/",
-      "pl": "/pl/gry/pasjans-klondike/",
-      "pt-br": "/pt-br/jogos/paciencia-klondike/"
+      "it": "/it/giochi/solitario/",
+      "pl": "/pl/gry/pasjans/",
+      "pt-br": "/pt-br/jogos/paciencia/"
+    }
+  },
+  {
+    "id": "game-spider",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "spider",
+        "suits": 1
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/spider-solitaire",
+        "title": "Spider Solitaire – Play Free Online, 1 to 4 Suits | Mindorio",
+        "description": "Play Spider Solitaire free online with 1, 2 or 4 suits. Unlimited undo, hints and big, clear cards. Learn the rules and tips for your first wins.",
+        "h1": "Spider Solitaire"
+      },
+      "tr": {
+        "slug": "oyunlar/orumcek-solitaire",
+        "title": "Örümcek Solitaire Oyna – Ücretsiz, 1-4 Takım | Mindorio",
+        "description": "Örümcek Solitaire’i ücretsiz online oyna: 1, 2 veya 4 takım, sınırsız geri alma ve ipucu. Kuralları ve ilk galibiyet için ipuçlarını öğren.",
+        "h1": "Örümcek Solitaire",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/solitario-spider",
+        "title": "Solitario Spider Online Gratis – 1, 2 o 4 Semi | Mindorio",
+        "description": "Gioca al Solitario Spider gratis online con 1, 2 o 4 semi. Annulla le mosse, usa i suggerimenti e scopri regole e consigli per vincere.",
+        "h1": "Solitario Spider",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/pasjans-pajak",
+        "title": "Pasjans Pająk Online Za Darmo – 1, 2 i 4 Kolory | Mindorio",
+        "description": "Zagraj w pasjansa Pająk online za darmo: 1, 2 lub 4 kolory, cofanie ruchów i podpowiedzi. Poznaj zasady i wskazówki na pierwsze wygrane.",
+        "h1": "Pasjans Pająk",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/paciencia-spider",
+        "title": "Paciência Spider Online Grátis – 1, 2 ou 4 Naipes | Mindorio",
+        "description": "Jogue Paciência Spider online grátis com 1, 2 ou 4 naipes. Desfaça jogadas, peça dicas e aprenda as regras para suas primeiras vitórias.",
+        "h1": "Paciência Spider",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/spider-solitaire/",
+      "tr": "/tr/oyunlar/orumcek-solitaire/",
+      "it": "/it/giochi/solitario-spider/",
+      "pl": "/pl/gry/pasjans-pajak/",
+      "pt-br": "/pt-br/jogos/paciencia-spider/"
+    }
+  },
+  {
+    "id": "game-spider-2",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-spider",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "spider",
+        "suits": 2
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/spider-solitaire-2-suits",
+        "title": "2 Suit Spider Solitaire – Play Free Online | Mindorio",
+        "description": "Play Spider Solitaire with 2 suits free online. Learn how to handle mixed runs, use empty columns and plan each deal. Undo and hints included.",
+        "h1": "Spider Solitaire 2 Suits"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/spider-solitaire-2-suits/"
+    }
+  },
+  {
+    "id": "game-spider-4",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-spider",
+    "engine": {
+      "id": "solitaire",
+      "config": {
+        "variant": "spider",
+        "suits": 4
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/spider-solitaire-4-suits",
+        "title": "4 Suit Spider Solitaire – The Hardest Spider | Mindorio",
+        "description": "Play Spider Solitaire with 4 suits free online, the hardest version. Expert strategy for empty columns, Kings and deals, with undo and hints.",
+        "h1": "Spider Solitaire 4 Suits"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/spider-solitaire-4-suits/"
     }
   },
   {

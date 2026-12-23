@@ -72,7 +72,7 @@ test('header is 72px and nav links point at the localized category slugs', async
 });
 
 test('active nav item is underlined on category pages', async ({ page }) => {
-  await page.goto('/pl/gry/pasjans-klondike/');
+  await page.goto('/pl/gry/pasjans/');
   await expect(page.locator('header nav a[aria-current="page"]').first()).toHaveAttribute(
     'href',
     '/pl/gry/',

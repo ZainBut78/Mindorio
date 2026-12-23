@@ -25,7 +25,7 @@ describe('buildMetadata', () => {
       ['en', 'it', 'pl', 'pt-BR', 'tr', 'x-default'].sort(),
     );
     expect(m.alternates.languages['x-default']).toBe(`${SITE}/en/games/klondike-solitaire/`);
-    expect(m.alternates.languages['pt-BR']).toBe(`${SITE}/pt-br/jogos/paciencia-klondike/`);
+    expect(m.alternates.languages['pt-BR']).toBe(`${SITE}/pt-br/jogos/paciencia/`);
   });
 
   it('is noindex,nofollow unless indexing is on', () => {
@@ -61,7 +61,7 @@ describe('sitemaps', () => {
       0,
     );
     expect(xml.match(/<url>/g)).toHaveLength(plPages.length);
-    expect(xml).toContain(`<loc>${SITE}/pl/gry/pasjans-klondike/</loc>`);
+    expect(xml).toContain(`<loc>${SITE}/pl/gry/pasjans/</loc>`);
     expect(xml.match(/hreflang="x-default"/g)).toHaveLength(
       plPages.filter((entry) => entry.locales.en).length,
     );

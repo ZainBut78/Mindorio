@@ -21,7 +21,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
 
   const popular = [
     { key: 'klondike', href: pageHref('game-klondike', locale), thumb: <KlondikeThumb /> },
-    { key: 'spider', href: pageHref('hub-games', locale), thumb: <SpiderThumb /> },
+    { key: 'spider', href: pageHref('game-spider', locale), thumb: <SpiderThumb /> },
     { key: 'killer', href: pageHref('game-sudoku-killer', locale), thumb: <SudokuThumb /> },
     { key: 'wordsearch', href: pageHref('hub-games', locale), thumb: <WordSearchThumb /> },
   ] as const;
@@ -43,7 +43,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
           </h1>
           <p className="max-w-[32.5rem] text-base leading-relaxed text-muted">{t('lead')}</p>
           <div className="flex flex-wrap gap-3">
-            <Button variant="gold" href={dailyHref('game-sudoku-killer', locale)}>
+            <Button variant="gold" href={dailyHref('game-spider', locale)}>
               {t('ctaDaily')}
             </Button>
             <Button href={pageHref('hub-brain', locale)}>{t('ctaBrain')}</Button>

@@ -66,30 +66,49 @@
     ]
   },
   "game-klondike": {
-    "lead": "Klondike is the classic solitaire most people picture first: build four foundations from Ace to King, one suit each, by moving cards between seven tableau columns.",
+    "lead": "Klondike is the card game most people simply call Solitaire. You sort one deck of 52 cards into four piles, from Ace to King. Play it here for free with one or three cards from the stock, unlimited undo and a hint when you are stuck.",
     "sections": [
       {
         "h2": "How to play Klondike Solitaire",
         "paragraphs": [
-          "Seven columns are dealt, with only the top card of each face up. Build columns downward in alternating colours, for example a red 6 on a black 7. Move any Ace to a foundation, then build each foundation upward in the same suit.",
-          "Turn cards from the stock to the waste pile, one at a time or three at a time. Only the top waste card can be played. Empty columns can be filled with a King."
+          "The game starts with seven columns. The first has one card, the last has seven, and only the top card of each is face up. The other 24 cards form the stock in the top-left corner.",
+          "In the columns you build down in alternating colours: a red 6 goes on a black 7. You can move one card or a whole face-up run. When a face-down card is uncovered, it turns over by itself. Only a King may start an empty column.",
+          "The four foundations grow from the Ace up, one suit each. When all 52 cards are there, you win. If you need a card back, you may take it from a foundation again."
         ]
       },
       {
-        "h2": "Tips for winning more deals",
+        "h2": "Draw 1 or Draw 3",
         "paragraphs": [
-          "Uncover face-down cards first, keep columns balanced, and avoid moving cards to the foundations too early if you may need them to build columns."
+          "With Draw 1 every card of the stock comes up in turn, which is the friendlier way to learn. Draw 3 turns three cards at a time and you can only use the last one, so you have to plan ahead. In both games you can go through the stock as often as you like."
+        ]
+      },
+      {
+        "h2": "Tips that win more games",
+        "paragraphs": [
+          "Turn over face-down cards first. Among several moves, the one that uncovers the longest hidden column is usually best.",
+          "Do not empty a column unless you have a King to put there. An empty column without a King helps nobody.",
+          "Send Aces and twos to the foundations at once, but think twice about higher cards. A black 5 in the column may be the only place for the red 4 you need."
+        ]
+      },
+      {
+        "h2": "Score and controls",
+        "paragraphs": [
+          "A card on a foundation is worth 10 points, turning over a card 5, and taking a card back costs 15. Tap a card to send it to its best place, or drag it yourself. When every card is face up, one button finishes the game for you."
         ]
       }
     ],
     "faq": [
       {
-        "q": "What is the difference between draw 1 and draw 3?",
-        "a": "Draw 1 turns one card at a time and is easier. Draw 3 turns three cards at once and only the top one is playable, which is harder."
+        "q": "Can every game of Klondike be won?",
+        "a": "No. The cards are dealt at random and some deals have no solution, even with perfect play. If nothing moves any more, undo a few steps or start a new game."
       },
       {
-        "q": "Can every Klondike deal be won?",
-        "a": "No. Some deals have no winning line, which is part of the challenge."
+        "q": "Is Klondike the same as Solitaire?",
+        "a": "Yes, in everyday language. Solitaire is the name for all card games for one player, and Klondike is the best known of them."
+      },
+      {
+        "q": "Is my game saved?",
+        "a": "Yes, on your own device. Close the page and your cards are still there when you come back."
       }
     ]
   },
@@ -408,6 +427,136 @@
       {
         "q": "Is Killer Sudoku harder than classic sudoku?",
         "a": "It is different. There are fewer starting digits, but each sum is an extra clue. If you can add up to 45, you can play."
+      }
+    ]
+  },
+  "game-spider": {
+    "lead": "Spider Solitaire is played with two decks and ten columns. Your goal is to build complete runs from King down to Ace. This page starts with one suit, the best way to learn the game, and you can switch to two or four suits at any time.",
+    "sections": [
+      {
+        "h2": "Spider Solitaire rules",
+        "paragraphs": [
+          "The 104 cards are dealt to ten columns, with only the top cards face up. Fifty cards stay in the stock. You may put any card on a card that is one higher: an 8 goes on a 9, whatever its suit.",
+          "Several cards move together only when they are in order and of the same suit. With one suit that is always true, so long runs are easy to carry around.",
+          "A full run from King to Ace leaves the board by itself. Take away all eight runs and you win."
+        ]
+      },
+      {
+        "h2": "Using the stock",
+        "paragraphs": [
+          "When you run out of moves, tap the stock. It puts one new card on each of the ten columns. You can do this five times, but only while no column is empty. Fill the empty columns first, then deal."
+        ]
+      },
+      {
+        "h2": "Tips for your first wins",
+        "paragraphs": [
+          "An empty column is the most valuable thing in Spider. Any card may go there, so use it to park a card while you put two runs together.",
+          "Work on the columns with the fewest hidden cards. They are empty soonest, and every card you turn over gives you new choices.",
+          "Before you deal from the stock, look once more for a move. Ten new cards cover everything you have built, and they are hard to clear away.",
+          "Try to build on high cards. A run that starts with a 5 is finished quickly, but then it has nowhere to grow."
+        ]
+      },
+      {
+        "h2": "How the score works",
+        "paragraphs": [
+          "You begin with 500 points. Each move costs one point and each finished run brings 100. A tidy game without detours gives the best result."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can every Spider game be won?",
+        "a": "Not every one. With one suit almost all deals can be solved with patience, but the cards are random, so we cannot promise it for each deal."
+      },
+      {
+        "q": "Why can I not deal new cards?",
+        "a": "There is an empty column. Move any card into it and the stock works again."
+      },
+      {
+        "q": "Should I start with one suit?",
+        "a": "Yes. The rules are the same with two and four suits, but there the colours get in your way. Move up when you win about half of your games."
+      }
+    ]
+  },
+  "game-spider-2": {
+    "lead": "Spider with two suits is the step between a relaxed game and a real test. Half of the 104 cards are spades and half are hearts. Any card still goes on the next higher one, but now a mixed run is stuck where it lies.",
+    "sections": [
+      {
+        "h2": "What changes with two suits",
+        "paragraphs": [
+          "The table looks the same as in the one-suit game: ten columns, fifty cards in the stock and eight runs to finish. The difference is what you may pick up. A black 7 can lie on a red 8, but the two do not travel together. Only cards of one suit in the right order move as a group.",
+          "A finished run must be all spades or all hearts, from King to Ace. A run with one wrong card in the middle stays on the board until you sort it out."
+        ]
+      },
+      {
+        "h2": "How to handle mixed runs",
+        "paragraphs": [
+          "Mixing colours is not a mistake. Often it is the only way to turn over a hidden card. The trick is to do it late and on purpose. First look for a place in the same suit, then for a mixed one.",
+          "When you do mix, put the odd card at the end of the run, where one move can take it away again. An odd card high up in a column locks everything above it.",
+          "Use an empty column to sort. Move the red part of a run there, bring the black cards together, and then put the red cards on a red neighbour."
+        ]
+      },
+      {
+        "h2": "A plan for the whole game",
+        "paragraphs": [
+          "Start by opening one short column completely. Then choose one suit and try to finish a run in it before the third deal. The first finished run takes thirteen cards off the table, and the rest becomes much easier.",
+          "Keep some order before each deal: the ten new cards land on top of every column, including your best run. If you can, leave runs that end with a middle card, so that a new card has a chance to fit."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is every two-suit deal winnable?",
+        "a": "No. Many can be won with careful play, but some random deals lock up whatever you do. Undo is unlimited, so you can go back and try another way."
+      },
+      {
+        "q": "How hard is it compared with one suit?",
+        "a": "Clearly harder. Players who win most one-suit games often win only some of these at first. Expect to use Undo and to think before each deal."
+      },
+      {
+        "q": "Can I change the number of suits here?",
+        "a": "Yes. Use the buttons 1, 2 or 4 suits next to the board. We ask first if a game is in progress."
+      }
+    ]
+  },
+  "game-spider-4": {
+    "lead": "Four suits is Spider in its original and hardest form. Two full decks are mixed, so every card has only one twin among the other 103. Winning takes planning, patience and a good share of undo.",
+    "sections": [
+      {
+        "h2": "The full game with two decks",
+        "paragraphs": [
+          "All four suits are in play, two copies of each card. You can put any card on the next higher one, as always in Spider. But a group moves only when it is all spades, all hearts, all diamonds or all clubs. In a fresh deal you will rarely see two such cards side by side.",
+          "You need eight complete runs, two in each suit. The stock gives you five more rows of ten cards, and never while a column is empty."
+        ]
+      },
+      {
+        "h2": "Strategy for expert players",
+        "paragraphs": [
+          "Think of empty columns as your workspace. With one of them you can swap two mixed runs, with two of them you can untangle almost anything. Do not fill the last one without a clear gain.",
+          "Hidden cards come first in the opening. A same-suit move that turns nothing over is often worth less than a mixed move that does. After the second deal, turn this around and start to care about suits.",
+          "Build down from Kings. Once a King lies at the bottom of a column, that column can become a finished run. Until then it only stores cards that you must move again.",
+          "Before you deal, tidy up. Join every pair of the same suit you can find, even short ones. Each pair is one obstacle fewer when ten new cards arrive."
+        ]
+      },
+      {
+        "h2": "Learning from lost games",
+        "paragraphs": [
+          "Most lost games are decided early, by a deal from the stock that came too soon. Go back with Undo to the last deal and look for the move you missed. Doing this a few times teaches more than ten quick new games."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can all four-suit games be won?",
+        "a": "No, and most games end in a loss, even for good players. The deals are random and we do not remove the impossible ones."
+      },
+      {
+        "q": "What is a good score?",
+        "a": "You start at 500, lose a point for each move and gain 100 for a finished run. Any win is a good result here. Above 1,000 points you played a very clean game."
+      },
+      {
+        "q": "Does the hint know the solution?",
+        "a": "No. It shows a move that brings the game forward, such as turning over a card. It does not look at hidden cards and cannot see the whole way to a win."
       }
     ]
   }

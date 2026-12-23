@@ -6,7 +6,7 @@ import { renderGameIsland } from '@/games';
 import { JsonLd } from '@/components/JsonLd';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
-import { SudokuLinks } from '@/components/SudokuLinks';
+import { SisterPages } from '@/components/SisterPages';
 import { PageIntro, type ViewProps } from './shared';
 import { SITE_URL } from '@/lib/site';
 import { pathOf, routeFor } from '@mindorio/content';
@@ -19,6 +19,7 @@ export async function GameView(props: ViewProps) {
   const island = await renderGameIsland(entry, locale);
   const { text } = getText(locale, entry.id);
   const route = routeFor(entry, locale);
+  const engineId = entry.engine?.id;
 
   return (
     <GameLayout
@@ -35,7 +36,9 @@ export async function GameView(props: ViewProps) {
           locale,
         })}
       />
-      {entry.engine?.id === 'sudoku' ? <SudokuLinks current={entry} locale={locale} /> : null}
+      {engineId === 'sudoku' || engineId === 'solitaire' ? (
+        <SisterPages current={entry} engineId={engineId} locale={locale} />
+      ) : null}
       <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{text.lead}</p>
       <Prose text={text} faqHeading={t('faq')} />
     </GameLayout>
