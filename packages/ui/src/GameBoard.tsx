@@ -27,7 +27,7 @@ export function GameBoard({
         <div
           data-felt
           className={cn(
-            'relative min-h-[22rem] overflow-hidden rounded-[1.05rem] bg-[var(--felt)] sm:rounded-[2.25rem]',
+            'relative min-h-[min(22rem,50svh)] overflow-hidden rounded-[1.05rem] bg-[var(--felt)] sm:rounded-[2.25rem]',
             'shadow-[inset_0_0_70px_rgba(0,0,0,0.55),inset_0_0_8px_rgba(0,0,0,0.7)]',
             className,
           )}

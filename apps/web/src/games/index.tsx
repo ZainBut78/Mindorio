@@ -1,10 +1,11 @@
-import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import type { Locale } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
 import { DEFAULT_CONFIG } from '@mindorio/engine-lines';
-import { KlondikeIsland } from './klondike/KlondikeIsland';
 import { LinesIsland } from './lines/LinesIsland';
+import { solitaireConfigFor } from './solitaire/config';
+import { getSolitaireLabels } from './solitaire/labels';
+import { SolitaireIsland } from './solitaire/SolitaireIsland';
 import { SudokuIsland } from './sudoku/SudokuIsland';
 import { getSudokuLabels } from './sudoku/labels';
 import { sudokuConfigFor } from './sudoku/config';
@@ -21,16 +22,15 @@ export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promi
   const engine = entry.engine;
   if (!engine) return null;
   const labels = await getGameLabels(locale);
-  const t = await getTranslations({ locale, namespace: 'page' });
 
   switch (engine.id) {
     case 'solitaire':
       return (
-        <KlondikeIsland
+        <SolitaireIsland
           gameId={entry.id}
-          config={{ maxTarget: engine.config['drawCount'] === 3 ? 8 : 6 }}
+          config={solitaireConfigFor(entry)}
           labels={labels}
-          extra={{ note: t('demoNote'), add: t('demoAdd'), progress: t('demoProgress') }}
+          text={await getSolitaireLabels(locale)}
         />
       );
     case 'lines':

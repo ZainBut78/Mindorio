@@ -2,7 +2,7 @@ import { createRng } from '../rng';
 import { IllegalMoveError, type GameEngine, type Seed } from '../types';
 
 /**
- * DUMMY engine used as the reference wiring for game pages (and to test the harness).
+ * DUMMY engine, used only to test the contract harness.
  * It is NOT a real game: press "add" until the counter reaches a seeded target.
  * Copy its shape — not its rules — when you write a real engine.
  */
@@ -22,7 +22,7 @@ export interface CounterMove {
 }
 
 export const counterEngine: GameEngine<CounterConfig, CounterState, CounterMove> = {
-  // The dummy borrows the solitaire id so the Klondike page can use it today.
+  // Every engine needs a known id. The dummy borrows one; no page uses it.
   id: 'solitaire',
 
   create(config, seed) {

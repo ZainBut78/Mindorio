@@ -78,7 +78,12 @@ function Controls<State, Move>({
   return (
     <GameToolbar label={labels.controls}>
       <div className="flex gap-1 xl:gap-2">
-        <ToolButton icon="new" label={labels.newGame} compact={compact} onClick={session.newGame} />
+        <ToolButton
+          icon="new"
+          label={labels.newGame}
+          compact={compact}
+          onClick={() => session.newGame()}
+        />
         <ToolButton
           icon="undo"
           label={labels.undo}
@@ -121,6 +126,8 @@ export function GameFrame<State, Move>({
   endInfo,
   stats,
   onHint,
+  options,
+  boardClassName,
   children,
 }: {
   session: GameSession<State, Move>;
@@ -130,6 +137,9 @@ export function GameFrame<State, Move>({
   stats?: ReactNode;
   /** Replaces the default Hint (which only highlights a move), for games where a hint fills a cell. */
   onHint?: () => void;
+  /** Game settings the player can change. Above the board on desktop, below it on small screens. */
+  options?: ReactNode;
+  boardClassName?: string;
   children: ReactNode;
 }) {
   const { won, lost } = session;
@@ -139,6 +149,7 @@ export function GameFrame<State, Move>({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted sm:text-sm xl:justify-end xl:gap-x-5">
+        {options ? <div className="mr-auto hidden xl:block">{options}</div> : null}
         {session.isDaily ? (
           <span
             data-daily
@@ -162,37 +173,40 @@ export function GameFrame<State, Move>({
         <Controls session={session} labels={labels} onHint={onHint} compact={false} />
       </div>
 
-      <GameBoard label={labels.board} className="p-1.5 sm:p-4">
-        {children}
-        {paused && !ended ? (
-          <div
-            role="status"
-            className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-          >
-            <Button variant="gold" onClick={session.togglePause}>
-              {labels.paused} · {labels.resume}
-            </Button>
-          </div>
-        ) : null}
-        {ended ? (
-          <div
-            role="status"
-            data-game-result={won ? 'won' : 'lost'}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/60 p-4 text-center"
-          >
-            <p className="font-serif text-3xl font-bold text-gold-light">
-              {won ? labels.won : labels.noMoves}
-            </p>
-            {endInfo}
-            <Button variant="gold" onClick={session.newGame}>
-              {labels.playAgain}
-            </Button>
-          </div>
-        ) : null}
-      </GameBoard>
+      <div className={boardClassName}>
+        <GameBoard label={labels.board} className="p-1.5 sm:p-4">
+          {children}
+          {paused && !ended ? (
+            <div
+              role="status"
+              className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            >
+              <Button variant="gold" onClick={session.togglePause}>
+                {labels.paused} · {labels.resume}
+              </Button>
+            </div>
+          ) : null}
+          {ended ? (
+            <div
+              role="status"
+              data-game-result={won ? 'won' : 'lost'}
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/60 p-4 text-center"
+            >
+              <p className="font-serif text-3xl font-bold text-gold-light">
+                {won ? labels.won : labels.noMoves}
+              </p>
+              {endInfo}
+              <Button variant="gold" onClick={() => session.newGame()}>
+                {labels.playAgain}
+              </Button>
+            </div>
+          ) : null}
+        </GameBoard>
+      </div>
       <div className="xl:hidden">
         <Controls session={session} labels={labels} onHint={onHint} compact />
       </div>
+      {options ? <div className="flex justify-center xl:hidden">{options}</div> : null}
     </div>
   );
 }

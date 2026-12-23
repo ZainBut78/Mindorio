@@ -102,12 +102,12 @@ export function useGameSession<Config, State, Move>({
   const canUndo = useStore(shell, (s) => s.past.length > 0);
 
   const startGame = useCallback(
-    (seed: Seed) => {
+    (gameConfig: Config, seed: Seed) => {
       seedRef.current = seed;
       setHint(null);
-      shell.getState().reset(engine.create(config, seed));
+      shell.getState().reset(engine.create(gameConfig, seed));
     },
-    [engine, config, shell],
+    [engine, shell],
   );
 
   const clearSave = useCallback(
@@ -115,11 +115,17 @@ export function useGameSession<Config, State, Move>({
     [gameId, daily],
   );
 
-  /** A new random game. On a daily page it deals today's game again from the start. */
-  const newGame = useCallback(() => {
-    clearSave();
-    startGame(daily?.seed ?? freshSeed());
-  }, [clearSave, startGame, daily]);
+  /**
+   * A new random game. On a daily page it deals today's game again from the start.
+   * `gameConfig` is for games where the player can change the settings (draw 1 or 3 in Klondike).
+   */
+  const newGame = useCallback(
+    (gameConfig: Config = config) => {
+      clearSave();
+      startGame(gameConfig, daily?.seed ?? freshSeed());
+    },
+    [clearSave, startGame, config, daily],
+  );
 
   /** Puts a saved game back into the shell. Returns false when the save cannot be used. */
   const restoreSaved = useCallback(
@@ -156,10 +162,10 @@ export function useGameSession<Config, State, Move>({
       // Yesterday's daily game has another seed, so it is not continued today.
       (today === null || saved.seed === today.seed) &&
       restoreSaved(saved);
-    if (!usable) startGame(today?.seed ?? freshSeed());
+    if (!usable) startGame(config, today?.seed ?? freshSeed());
     setDaily(today);
     setReady(true);
-  }, [gameId, cfgKey, restoreSaved, startGame]);
+  }, [gameId, config, cfgKey, restoreSaved, startGame]);
 
   /** Writes the game to storage. An untouched or finished game is never saved. */
   const saveGame = useCallback(() => {
@@ -289,4 +295,8 @@ export function useGameSession<Config, State, Move>({
   };
 }
 
-export type GameSession<State, Move> = ReturnType<typeof useGameSession<unknown, State, Move>>;
+/** What GameFrame needs from a session. It never passes settings to `newGame`. */
+export type GameSession<State, Move> = Omit<
+  ReturnType<typeof useGameSession<unknown, State, Move>>,
+  'newGame'
+> & { newGame: () => void };

@@ -51,42 +51,17 @@ test.describe('game board (Luxury Card Room table)', () => {
     ).toBeUndefined();
   });
 
-  test('reference island: play to a win, progress is saved, streak starts', async ({ page }) => {
-    await page.goto(urlOf(home, 'en'));
-    await expect(page.locator('[data-streak]')).toHaveText('Start your streak today');
-
+  test('a game in progress comes back after a reload, and starts the pause screen', async ({
+    page,
+  }) => {
     await page.goto(urlOf(klondike, 'en'));
-    await page.getByRole('button', { name: 'New game' }).click(); // fresh random seed
-    const deal = page.getByRole('button', { name: 'Deal next card' });
-    await deal.click();
+    await page.getByRole('button', { name: /^Stock/ }).click();
     await expect(page.locator('[data-stat="moves"]')).toHaveText('1');
-    await expect(page.locator('[data-stat="score"]')).toHaveText('10');
-
-    // Reload → the game comes back (paused), with the same move count.
     await page.reload();
     await expect(page.locator('[data-stat="moves"]')).toHaveText('1');
-    await page.getByRole('button', { name: /Paused/ }).click(); // resume overlay
-
-    for (let i = 0; i < 10; i += 1) {
-      if (await page.locator('[data-game-result="won"]').isVisible()) break;
-      await deal.click();
-    }
-    await expect(page.locator('[data-game-result="won"]')).toBeVisible();
-    await page.getByRole('button', { name: 'Play again' }).click();
-    await expect(page.locator('[data-stat="moves"]')).toHaveText('0');
-
-    await page.goto(urlOf(home, 'en'));
-    await expect(page.locator('[data-streak]')).toHaveText('1 day');
-  });
-
-  test('undo and pause work through the shell', async ({ page }) => {
-    await page.goto(urlOf(klondike, 'en'));
-    await page.getByRole('button', { name: 'New game' }).click();
-    await page.getByRole('button', { name: 'Deal next card' }).click();
-    await page.getByRole('button', { name: 'Undo' }).click();
-    await expect(page.locator('[data-stat="score"]')).toHaveText('0');
+    await page.getByRole('button', { name: /Paused/ }).click();
     await page.getByRole('button', { name: 'Pause' }).click();
-    await expect(page.getByRole('status')).toContainText('Paused');
+    await expect(page.getByRole('button', { name: /Paused/ })).toBeVisible();
   });
 
   for (const locale of LOCALES) {
