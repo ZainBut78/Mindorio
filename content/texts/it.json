@@ -251,5 +251,58 @@
         "a": "Sì. Con due o quattro semi le regole sono identiche, ma i semi diversi ti bloccano la strada. Sali di livello quando vinci circa metà delle partite."
       }
     ]
+  },
+  "game-wordsearch": {
+    "lead": "Il crucipuzzle è il passatempo che tutti conoscono: un quadrato pieno di lettere, un elenco di parole e la piccola soddisfazione di trovare la prossima. Qui ogni schema nasce al momento, quindi le lettere cambiano a ogni partita.",
+    "sections": [
+      {
+        "h2": "Come si gioca a crucipuzzle",
+        "paragraphs": [
+          "Accanto allo schema trovi un elenco di dieci parole. Ognuna è nascosta una sola volta tra le lettere. In questa pagina le parole vanno verso destra, verso il basso e in diagonale. Possono incrociarsi e avere una lettera in comune.",
+          "Trascina il dito o il mouse dalla prima all’ultima lettera, oppure tocca prima l’una e poi l’altra. Valgono tutte e due le direzioni, perciò puoi partire anche dalla fine.",
+          "La parola trovata resta colorata nello schema e viene barrata nell’elenco. Se ti blocchi, il suggerimento segna la prima lettera di una parola che ti manca."
+        ]
+      },
+      {
+        "h2": "Dieci temi e tre livelli",
+        "paragraphs": [
+          "Scegli tra natura, animali, cibo, paesi, sport, casa, mestieri, colori, viaggi e musica. Ogni elenco contiene quaranta parole di tutti i giorni, e ogni partita ne prende alcune diverse.",
+          "Il livello facile ha uno schema 10x10 con otto parole, solo verso destra e verso il basso. Quello difficile nasconde quattordici parole in tutte le otto direzioni, anche al contrario."
+        ]
+      },
+      {
+        "h2": "Consigli per trovare le parole",
+        "paragraphs": [
+          "Parti dalle lettere rare. Una Z, una Q o una H si notano subito, mentre una A non ti dice quasi nulla. Prendi la lettera più insolita della parola e guarda le sue vicine.",
+          "Cerca le doppie: in GATTO, CAVALLO o MACELLAIO due lettere uguali fianco a fianco si vedono bene da ogni direzione.",
+          "Segui un ordine: prima le righe, poi le colonne, infine le diagonali. Tieni a mente due o tre parole insieme. E se non vedi più niente, alza gli occhi per un minuto: spesso la parola salta fuori da sola."
+        ]
+      },
+      {
+        "h2": "Stampa il tuo schema",
+        "paragraphs": [
+          "Il pulsante di stampa prepara un foglio pulito in bianco e nero con lo schema e l’elenco delle parole. Sulla seconda pagina ci sono le soluzioni. Menu e pubblicità non finiscono sulla carta, e il formato va bene per A4 e Letter.",
+          "È comodo in classe, in treno, sotto l’ombrellone o per chi preferisce la penna allo schermo."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "È gratis?",
+        "a": "Sì. Non serve registrarsi né scaricare nulla, e puoi giocare quanti schemi vuoi."
+      },
+      {
+        "q": "La partita viene salvata?",
+        "a": "Sì, su questo dispositivo. Se chiudi la pagina, al ritorno ritrovi le parole già scoperte."
+      },
+      {
+        "q": "Una parola può comparire due volte?",
+        "a": "No. Controlliamo ogni schema e, se le lettere casuali formano di nuovo una parola, ne creiamo un altro."
+      },
+      {
+        "q": "Alla fine c’è una frase nascosta?",
+        "a": "No. In molte riviste le lettere rimaste formano una frase; qui sono lettere casuali."
+      }
+    ]
   }
 }

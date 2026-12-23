@@ -752,6 +752,184 @@
     }
   },
   {
+    "id": "game-wordsearch",
+    "type": "game",
+    "parent": "hub-games",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "nature",
+        "level": "medium"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/word-search",
+        "title": "Word Search – Play Free Online, 10 Themes | Mindorio",
+        "description": "Play Word Search free online. Choose from 10 themes and 3 levels, drag or tap to mark words, use hints and print any puzzle with its answers.",
+        "h1": "Word Search"
+      },
+      "tr": {
+        "slug": "oyunlar/kelime-avi",
+        "title": "Kelime Avı – Ücretsiz Online Oyna, 10 Tema | Mindorio",
+        "description": "Kelime Avı oyununu ücretsiz oyna: 10 tema, 3 seviye, ipucu ve yazdırma. Kelimeleri sürükleyerek ya da iki harfe dokunarak işaretle.",
+        "h1": "Kelime Avı",
+        "translation": "todo"
+      },
+      "it": {
+        "slug": "giochi/crucipuzzle",
+        "title": "Crucipuzzle Online Gratis – 10 Temi | Mindorio",
+        "description": "Gioca a crucipuzzle online gratis: 10 temi, 3 livelli, suggerimenti e stampa con soluzioni. Trascina o tocca due lettere per segnare le parole.",
+        "h1": "Crucipuzzle",
+        "translation": "todo"
+      },
+      "pl": {
+        "slug": "gry/wykreslanka",
+        "title": "Wykreślanka Online za Darmo – 10 Tematów | Mindorio",
+        "description": "Graj w wykreślankę online za darmo: 10 tematów, 3 poziomy, podpowiedzi i wydruk z rozwiązaniem. Zaznaczaj słowa palcem lub myszą.",
+        "h1": "Wykreślanka",
+        "translation": "todo"
+      },
+      "pt-br": {
+        "slug": "jogos/caca-palavras",
+        "title": "Caça-Palavras Online Grátis – 10 Temas | Mindorio",
+        "description": "Jogue caça-palavras online grátis: 10 temas, 3 níveis, dicas e impressão com respostas. Arraste ou toque em duas letras para marcar.",
+        "h1": "Caça-Palavras",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/word-search/",
+      "tr": "/tr/oyunlar/kelime-avi/",
+      "it": "/it/giochi/crucipuzzle/",
+      "pl": "/pl/gry/wykreslanka/",
+      "pt-br": "/pt-br/jogos/caca-palavras/"
+    }
+  },
+  {
+    "id": "game-wordsearch-hard",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-wordsearch",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "travel",
+        "level": "hard"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/hard-word-search",
+        "title": "Hard Word Search – 14x14, All 8 Directions | Mindorio",
+        "description": "A hard word search for sharp eyes: 14 words in a 14x14 grid, hidden in all 8 directions, also backwards. Free online, with hints and printing.",
+        "h1": "Hard Word Search"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/hard-word-search/"
+    }
+  },
+  {
+    "id": "game-wordsearch-printable",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-wordsearch",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "animals",
+        "level": "medium"
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/printable-word-search",
+        "title": "Printable Word Search with Answers – Free | Mindorio",
+        "description": "Free printable word search puzzles with an answer page. Choose a theme and a level and print a clean black and white sheet on A4 or Letter.",
+        "h1": "Printable Word Search"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/printable-word-search/"
+    }
+  },
+  {
+    "id": "game-wordsearch-adults",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-wordsearch",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "food",
+        "level": "hard",
+        "largeLetters": true
+      }
+    },
+    "locales": {
+      "en": {
+        "slug": "games/word-search-for-adults",
+        "title": "Word Search for Adults – Large Letters | Mindorio",
+        "description": "A word search for adults with large letters: 14 words, all 8 directions and 10 everyday themes. Play free online or print it with the answers.",
+        "h1": "Word Search for Adults"
+      }
+    },
+    "alternates": {
+      "en": "/en/games/word-search-for-adults/"
+    }
+  },
+  {
+    "id": "game-wordsearch-facil",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-wordsearch",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "animals",
+        "level": "easy"
+      }
+    },
+    "locales": {
+      "pt-br": {
+        "slug": "jogos/caca-palavras-facil",
+        "title": "Caça-Palavras Fácil – Grátis para Todos | Mindorio",
+        "description": "Caça-palavras fácil para jogar grátis: 8 palavras em uma grade 10x10, só na horizontal e na vertical. Ideal para crianças e iniciantes.",
+        "h1": "Caça-Palavras Fácil",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "pt-br": "/pt-br/jogos/caca-palavras-facil/"
+    }
+  },
+  {
+    "id": "game-wordsearch-dificil",
+    "type": "game",
+    "parent": "hub-games",
+    "fallback": "game-wordsearch",
+    "engine": {
+      "id": "wordsearch",
+      "config": {
+        "theme": "travel",
+        "level": "hard"
+      }
+    },
+    "locales": {
+      "pt-br": {
+        "slug": "jogos/caca-palavras-dificil",
+        "title": "Caça-Palavras Difícil – 8 Direções | Mindorio",
+        "description": "Caça-palavras difícil grátis: 14 palavras em uma grade 14x14, nas 8 direções e também de trás para frente. Com dicas e impressão.",
+        "h1": "Caça-Palavras Difícil",
+        "translation": "todo"
+      }
+    },
+    "alternates": {
+      "pt-br": "/pt-br/jogos/caca-palavras-dificil/"
+    }
+  },
+  {
     "id": "quiz-riddles",
     "type": "quiz",
     "parent": "hub-quiz",

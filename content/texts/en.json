@@ -806,5 +806,195 @@
         "a": "It prefers moves that turn over a card, then the foundations, then pairs of the same suit. If no useful move is left, it tells you so."
       }
     ]
+  },
+  "game-wordsearch": {
+    "lead": "Word Search is the puzzle everybody knows: a square full of letters, a list of words, and the small joy of spotting the next one. Every puzzle here is made fresh for you, so you never see the same grid twice unless you want to.",
+    "sections": [
+      {
+        "h2": "How to play Word Search",
+        "paragraphs": [
+          "Next to the grid you see a list of ten words. Each of them is hidden once among the letters. On this page words run to the right, straight down and along both diagonals. They may cross and share a letter.",
+          "Drag your finger or mouse from the first letter to the last, or tap those two letters one after the other. Both directions count, so you can start at either end. A word you have found stays coloured in the grid and is crossed out in the list.",
+          "Stuck? The hint marks the first letter of a word you have not found yet and tells you which word it is."
+        ]
+      },
+      {
+        "h2": "Ten themes, three levels",
+        "paragraphs": [
+          "Pick a theme such as nature, animals, food, countries or music. Each list has forty everyday words, and every game takes a new handful of them.",
+          "Easy has a 10x10 grid with eight words, only to the right and down. Medium is this page. Hard has fourteen words in all eight directions, some of them backwards."
+        ]
+      },
+      {
+        "h2": "Tips for finding words faster",
+        "paragraphs": [
+          "Look for rare letters first. A Z, a V or a K appears only a few times, while an E tells you very little. Take the rarest letter of a word and check its neighbours.",
+          "Sweep the grid in a fixed way: every row, then every column, then the diagonals. Random jumping feels quicker but skips places.",
+          "Keep two or three words in mind at once instead of one. And when nothing moves, look away for a moment. The next word often shows itself when you come back."
+        ]
+      },
+      {
+        "h2": "Print it",
+        "paragraphs": [
+          "The print button gives you a clean black and white page with the puzzle and its word list, and a second page with the answers. No menus and no advertising end up on your paper."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it free?",
+        "a": "Yes. There is no account, no download and no limit on the number of puzzles."
+      },
+      {
+        "q": "Is my game saved?",
+        "a": "Yes, on this device. Close the page and your found words are still there when you return."
+      },
+      {
+        "q": "Can a word appear twice?",
+        "a": "No. We check each grid, and when the random letters happen to spell a word again, we make another one."
+      }
+    ]
+  },
+  "game-wordsearch-hard": {
+    "lead": "This is the word search for people who finish the normal ones too fast. Fourteen words hide in 196 letters, and half of the possible directions run backwards. Your eyes will read a word three times before your mind believes it.",
+    "sections": [
+      {
+        "h2": "What makes this one hard",
+        "paragraphs": [
+          "The grid is 14 by 14. Words can run right, left, up, down and along the diagonals both ways: eight directions in all. “TICKET” may well stand there as TEKCIT, climbing from the bottom corner.",
+          "The list is longer too, and the words cross more often, so a letter you have already used can still belong to another word. All filler letters are random, which means false starts are everywhere."
+        ]
+      },
+      {
+        "h2": "Read backwards on purpose",
+        "paragraphs": [
+          "We learn to read from left to right, and our eyes skip everything else. Turn the problem around: write the word backwards in your head and look for its last letter first. “PASSPORT” becomes a search for T, R, O.",
+          "Double letters are a gift. The SS in PASSPORT or the GG in LUGGAGE looks the same from both sides, so it stands out in any direction. Start with those words."
+        ]
+      },
+      {
+        "h2": "A method that works",
+        "paragraphs": [
+          "Choose one word and one uncommon letter in it. Go through the grid row by row and stop at each copy of that letter. At every stop look at the ring of eight neighbours. If none of them fits, move on at once.",
+          "This sounds slow, yet it is much faster than staring at the whole square. With some practice you check a letter in about a second.",
+          "Leave the short words for the end. A word like SHIP, BUS or MAP has few letters to hold on to, and the crossed-out list makes it easier to focus."
+        ]
+      },
+      {
+        "h2": "When you need help",
+        "paragraphs": [
+          "A hint marks the first letter but not the direction, so the last step is still yours. Hints cost no points. If the grid feels too full, change the level to medium and come back later: the theme stays the same."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are words really hidden backwards?",
+        "a": "Yes. In the hard level every one of the eight directions is possible, and most puzzles use nearly all of them."
+      },
+      {
+        "q": "Does the time matter?",
+        "a": "Only to you. The clock starts with your first word and nobody else sees it."
+      },
+      {
+        "q": "Is there a harder level?",
+        "a": "Not at the moment. If you want more, try to finish without a hint, or read the list once and then play from memory."
+      }
+    ]
+  },
+  "game-wordsearch-printable": {
+    "lead": "Some puzzles belong on paper. Make a word search here, press print, and you get a clean sheet with the grid and its word list, plus a page with the answers. It is free, and you can print as many different puzzles as you need.",
+    "sections": [
+      {
+        "h2": "How to print a word search",
+        "paragraphs": [
+          "Choose a theme and a level under the board, and press “New game” until you like the words. Then use the button “Print this puzzle”.",
+          "Your browser opens its print window. Page one is the puzzle, page two holds the answers. If you only want the puzzle, print page 1. To keep a file, choose “Save as PDF” as the printer.",
+          "The layout fits both A4 and Letter paper. Everything is black on white, so it costs little ink and also looks right on a simple office printer."
+        ]
+      },
+      {
+        "h2": "Ideas for the classroom and for home",
+        "paragraphs": [
+          "Print one puzzle per theme and let each table work on another one. Nobody can copy, and everybody has the same job to do.",
+          "For younger children take the easy level. The words run only to the right and down, and there are eight of them. The animals and food lists are good first choices.",
+          "For a family evening, print two copies of the same sheet and race. Or take a folder of puzzles on a journey: paper needs no battery.",
+          "Visiting someone who does not like screens? A few printed pages and a thick pen make a kind gift."
+        ]
+      },
+      {
+        "h2": "A few printing tips",
+        "paragraphs": [
+          "In the print window, leave the scale at 100 percent or “fit to page”. Keep the page upright, because the sheet is made for that.",
+          "If you need bigger letters, use our page “Word Search for Adults”. Its grid is printed with larger letters on the same paper size.",
+          "Print the answers on a separate sheet, not on the back, when the paper is thin."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "May I use these puzzles in class?",
+        "a": "Yes, you may print and copy them for your pupils, your club or your family."
+      },
+      {
+        "q": "Will the header or the advertising be printed?",
+        "a": "No. The sheet contains only the title, the puzzle, the word list and the answers."
+      },
+      {
+        "q": "Can I print the same puzzle again later?",
+        "a": "The puzzle stays on this device as soon as you have found a word in it, until you start a new one. The PDF file is the safest way to keep it."
+      },
+      {
+        "q": "Can I type in my own words?",
+        "a": "Not yet. For now you can choose between ten themes with forty words each."
+      }
+    ]
+  },
+  "game-wordsearch-adults": {
+    "lead": "A word search for grown-ups does not have to be tiny. This page combines the hard level with larger letters: fourteen words, eight directions, and a grid you can read without hunting for your glasses.",
+    "sections": [
+      {
+        "h2": "A real challenge, easy on the eyes",
+        "paragraphs": [
+          "The letters fill most of their cell, both on the screen and on paper. The puzzle itself is not made easier: the grid is 14 by 14, and words also run backwards and upwards.",
+          "If you would like everything on the page to be larger, press “A+” or “Large text” at the top. The setting is remembered on this device.",
+          "Prefer a calmer round? Change the level to easy or medium. The letters then become even bigger, because the grid has fewer cells."
+        ]
+      },
+      {
+        "h2": "Everyday words, no tricks",
+        "paragraphs": [
+          "The lists contain words you use in the kitchen, at work, in the garden or on holiday. There are no strange abbreviations and no names of film stars. Begin with food, then try jobs, home or travel.",
+          "Each list has forty words and every puzzle picks fourteen, so the same theme gives you a different puzzle each time."
+        ]
+      },
+      {
+        "h2": "Make it your quiet ten minutes",
+        "paragraphs": [
+          "Many people solve a word search with their morning coffee or in the evening instead of the news. There is no opponent, and the clock is only there if you want it. Pause whenever you like: your game waits for you.",
+          "A good way to play is to read three words, then look for all three at once. It keeps the mind busy without hurry. If you play with a partner, one of you reads the words aloud while the other one searches."
+        ]
+      },
+      {
+        "h2": "On paper, too",
+        "paragraphs": [
+          "The print button makes a black and white sheet with the same large letters, and a second page with the answers. It fits A4 and Letter paper and is handy for a waiting room, a train or a visit."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need an account?",
+        "a": "No. Open the page and play. Your progress is kept only on your own device."
+      },
+      {
+        "q": "Is this game good for my memory?",
+        "a": "It is a pleasant way to practise attention, and that is all we promise. We make no medical claims."
+      },
+      {
+        "q": "Can I play without dragging?",
+        "a": "Yes. Tap the first letter of a word and then the last one. A keyboard works as well: arrow keys and Enter."
+      }
+    ]
   }
 }

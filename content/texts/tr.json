@@ -252,5 +252,62 @@
         "a": "Evet. Kurallar iki ve dört takımda da aynıdır, fakat orada takımlar yolunu keser. Oyunlarının yaklaşık yarısını kazanınca bir üst seviyeye geç."
       }
     ]
+  },
+  "game-wordsearch": {
+    "lead": "Kelime Avı hepimizin tanıdığı bulmacadır: harflerle dolu bir kare, bir kelime listesi ve aradığını birden görmenin küçük sevinci. Buradaki her bulmaca senin için yeniden hazırlanır, yani harfler her oyunda değişir.",
+    "sections": [
+      {
+        "h2": "Kelime Avı nasıl oynanır?",
+        "paragraphs": [
+          "Tablonun yanında on kelimelik bir liste var. Her kelime harflerin arasında yalnızca bir kez gizlidir. Bu sayfada kelimeler sağa, aşağıya ve çapraz gider. Birbirini kesebilir ve bir harfi paylaşabilirler.",
+          "Parmağınla ya da farenle ilk harften son harfe kadar sürükle. İstersen önce ilk harfe, sonra son harfe dokun. İki yön de geçerlidir, yani sondan da başlayabilirsin.",
+          "Bulduğun kelime tabloda renkli kalır ve listede üstü çizilir. Takılırsan ipucu, bulmadığın bir kelimenin ilk harfini gösterir."
+        ]
+      },
+      {
+        "h2": "On tema, üç seviye",
+        "paragraphs": [
+          "Doğa, hayvanlar, yiyecekler, ülkeler, spor, ev, meslekler, renkler, seyahat ve müzik arasından seç. Her listede günlük hayattan kırk kelime bulunur ve her oyun bunlardan yenilerini alır.",
+          "Kolay seviyede 10x10 tablo ve sekiz kelime vardır; kelimeler yalnızca sağa ve aşağıya gider. Zor seviyede on dört kelime sekiz yöne, hatta tersten yazılır."
+        ]
+      },
+      {
+        "h2": "Daha hızlı bulmak için",
+        "paragraphs": [
+          "Önce az görülen harfleri ara. Ğ, J ya da F tabloda dikkat çeker, A ise sana pek bir şey söylemez. Kelimenin en nadir harfini seç ve çevresindeki harflere bak.",
+          "İ ile I harfini karıştırma: Türkçede bunlar iki ayrı harftir ve tabloda da öyle yazılır.",
+          "Gözünü rastgele gezdirme. Önce satırları, sonra sütunları, en sonunda çaprazları tara. Aynı anda iki üç kelimeyi aklında tut. Hiçbir şey göremiyorsan kısa bir ara ver; dönünce kelime çoğu zaman kendini gösterir."
+        ]
+      },
+      {
+        "h2": "Yazdır ve kâğıtta çöz",
+        "paragraphs": [
+          "Yazdır düğmesi sana siyah beyaz, temiz bir sayfa hazırlar: bulmaca ve kelime listesi. İkinci sayfada cevaplar yer alır. Menü ve reklam kâğıda çıkmaz. A4 ve Letter boyutlarına uyar.",
+          "Sınıfta, yolculukta ya da ekrandan uzak bir akşamda işine yarar. Kolay seviye okumayı yeni öğrenen çocuklar için de uygundur."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Oyun ücretsiz mi?",
+        "a": "Evet. Üyelik ve indirme yok, istediğin kadar bulmaca çözebilirsin."
+      },
+      {
+        "q": "Oyunum kaydediliyor mu?",
+        "a": "Evet, bu cihazda. Sayfayı kapatsan da bulduğun kelimeler seni bekler."
+      },
+      {
+        "q": "Bir kelime iki kez çıkar mı?",
+        "a": "Hayır. Her tabloyu kontrol ediyoruz. Rastgele harfler aynı kelimeyi bir daha oluşturursa yeni bir tablo hazırlıyoruz."
+      },
+      {
+        "q": "Klavyeyle oynayabilir miyim?",
+        "a": "Evet. Ok tuşlarıyla gez, Enter ile ilk ve son harfi seç, Escape ile vazgeç."
+      },
+      {
+        "q": "Kendi kelimelerimi yazabilir miyim?",
+        "a": "Şimdilik hayır. On hazır temadan birini seçebilirsin."
+      }
+    ]
   }
 }

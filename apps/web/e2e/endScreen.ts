@@ -15,7 +15,9 @@ export async function nextGames(page: Page, locale: Locale) {
 export async function checkEndScreen(page: Page, locale: Locale, gameId: string) {
   const end = page.locator('[data-game-result]');
   await expect(end).toBeVisible();
-  for (const name of ['time', 'moves', 'score']) {
+  // Word Search has no "Moves" in its stats line, because "Found" says the same.
+  const hasMoves = (await page.locator('[data-stat="moves"]').count()) > 0;
+  for (const name of hasMoves ? ['time', 'moves', 'score'] : ['time', 'score']) {
     const value = await page.locator(`[data-stat="${name}"]`).textContent();
     await expect(end.locator('p').nth(1)).toContainText(value!);
   }

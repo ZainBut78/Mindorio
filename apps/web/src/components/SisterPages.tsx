@@ -10,11 +10,13 @@ export async function SisterPages({
   locale,
 }: {
   current: RouteEntry;
-  engineId: 'solitaire' | 'sudoku';
+  engineId: 'solitaire' | 'sudoku' | 'wordsearch';
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: engineId });
   const pages = registry.filter((e) => e.engine?.id === engineId && hasLocale(e, locale));
+  // A language with only one page has nothing to link to.
+  if (pages.length < 2) return null;
   return (
     <nav aria-label={t('morePages')} className="flex flex-wrap gap-2">
       {pages.map((page) => (

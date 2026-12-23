@@ -168,6 +168,23 @@ describe('page bodies', () => {
     },
   );
 
+  it.each([
+    ['game-wordsearch', [...LOCALES]],
+    ['game-wordsearch-hard', ['en']],
+    ['game-wordsearch-printable', ['en']],
+    ['game-wordsearch-adults', ['en']],
+    ['game-wordsearch-facil', ['pt-br']],
+    ['game-wordsearch-dificil', ['pt-br']],
+  ] as const)('%s exists in %s, with 300 to 500 words of its own text', (id, locales) => {
+    const entry = getEntryById(id)!;
+    expect(LOCALES.filter((locale) => hasLocale(entry, locale))).toEqual(locales);
+    for (const locale of locales) {
+      const words = wordCount(textBundles[locale][id]!);
+      expect(words, locale).toBeGreaterThanOrEqual(300);
+      expect(words, locale).toBeLessThanOrEqual(500);
+    }
+  });
+
   it('no two pages share the same lead text in one locale', () => {
     for (const locale of LOCALES) {
       const leads = Object.values(textBundles[locale]).map((text) => text.lead);

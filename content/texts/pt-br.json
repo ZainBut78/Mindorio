@@ -224,5 +224,159 @@
         "a": "Sim. Com dois ou quatro naipes as regras são as mesmas, mas os naipes diferentes travam o caminho. Suba de nível quando ganhar cerca de metade das partidas."
       }
     ]
+  },
+  "game-wordsearch": {
+    "lead": "O caça-palavras é aquele passatempo que todo mundo conhece: um quadrado cheio de letras, uma lista de palavras e a alegria de achar mais uma. Aqui cada grade é criada na hora, então as letras mudam a cada jogo.",
+    "sections": [
+      {
+        "h2": "Como jogar caça-palavras",
+        "paragraphs": [
+          "Ao lado da grade há uma lista com dez palavras. Cada uma está escondida uma única vez entre as letras. Nesta página elas vão para a direita, para baixo e na diagonal. As palavras podem se cruzar e dividir uma letra.",
+          "Arraste o dedo ou o mouse da primeira até a última letra. Se preferir, toque na primeira e depois na última. Os dois sentidos valem, então dá para começar pelo fim.",
+          "A palavra encontrada fica marcada na grade e riscada na lista. Travou? A dica mostra a primeira letra de uma palavra que ainda falta."
+        ]
+      },
+      {
+        "h2": "Dez temas e três níveis",
+        "paragraphs": [
+          "Escolha entre natureza, animais, comida, países, esportes, casa, profissões, cores, viagem e música. Cada lista tem quarenta palavras do dia a dia, e cada jogo sorteia algumas delas.",
+          "No nível fácil são oito palavras em uma grade 10x10. No difícil são quatorze, em oito direções e também de trás para frente. O nível médio, desta página, fica no meio do caminho."
+        ]
+      },
+      {
+        "h2": "Dicas para achar mais rápido",
+        "paragraphs": [
+          "Comece pelas letras raras. Um Z, um J ou um Ç chama a atenção, enquanto um A quase não ajuda. Pegue a letra mais rara da palavra e olhe as vizinhas dela.",
+          "Os acentos contam: Ã e A são letras diferentes na grade. Use isso a seu favor em palavras como MAÇÃ ou AVIÃO.",
+          "Olhe com método: primeiro as linhas, depois as colunas e por fim as diagonais. Guarde duas ou três palavras na cabeça ao mesmo tempo. Se nada aparecer, descanse os olhos um minuto e volte."
+        ]
+      },
+      {
+        "h2": "Imprima e leve com você",
+        "paragraphs": [
+          "O botão de imprimir monta uma folha limpa em preto e branco com a grade e a lista. A segunda página traz as respostas. Menu e anúncios não saem no papel, e o formato serve para A4 e Carta."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "É grátis?",
+        "a": "Sim. Não precisa de cadastro nem de download, e você pode jogar quantas vezes quiser."
+      },
+      {
+        "q": "Meu jogo fica salvo?",
+        "a": "Sim, neste aparelho. Feche a página e, quando voltar, as palavras achadas continuam lá."
+      },
+      {
+        "q": "Uma palavra pode aparecer duas vezes?",
+        "a": "Não. Verificamos cada grade. Se as letras sorteadas formarem a palavra de novo, criamos outra."
+      },
+      {
+        "q": "Posso usar as minhas palavras?",
+        "a": "Ainda não. Por enquanto você escolhe entre os dez temas prontos."
+      }
+    ]
+  },
+  "game-wordsearch-facil": {
+    "lead": "Este é o caça-palavras para começar com calma. São só oito palavras em uma grade pequena, e nenhuma delas anda na diagonal ou de trás para frente. Bom para crianças, para quem está voltando a jogar e para uma pausa curta.",
+    "sections": [
+      {
+        "h2": "Por que esta versão é fácil",
+        "paragraphs": [
+          "A grade tem dez linhas e dez colunas, com letras grandes. As palavras aparecem de dois jeitos: deitadas, da esquerda para a direita, ou em pé, de cima para baixo. É a mesma forma como lemos um livro ou uma placa.",
+          "A lista fica logo ali, e cada palavra achada é riscada. Assim a criança vê quanto falta e não se perde."
+        ]
+      },
+      {
+        "h2": "Como marcar uma palavra",
+        "paragraphs": [
+          "Coloque o dedo na primeira letra e deslize até a última. A página não se mexe enquanto você marca. Quem acha difícil arrastar pode tocar em duas letras: a primeira e a última.",
+          "Errou? Não acontece nada. Não há castigo nem limite de tentativas. O botão desfazer também está à disposição."
+        ]
+      },
+      {
+        "h2": "Jogando com crianças",
+        "paragraphs": [
+          "Leia a palavra em voz alta e pergunte com qual letra ela começa. Depois procurem juntos essa letra, linha por linha. É um jeito leve de treinar a leitura e a ortografia, inclusive os acentos.",
+          "O tema animais é um bom começo. Depois experimente comida, cores ou casa, que têm palavras conhecidas desde cedo. Para duas crianças, façam um jogo por turnos: cada uma acha uma palavra e passa a vez.",
+          "Na escola, imprima uma folha para cada aluno. A página de respostas ajuda na correção."
+        ]
+      },
+      {
+        "h2": "Quando ficar fácil demais",
+        "paragraphs": [
+          "Mude o nível para médio. A grade cresce um pouco, a lista passa a ter dez palavras e aparecem as diagonais. Se quiser um desafio de verdade, há ainda a nossa página de caça-palavras difícil."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "A partir de que idade dá para jogar?",
+        "a": "Assim que a criança reconhece as letras, ela já pode brincar com a ajuda de um adulto. Não existe idade certa."
+      },
+      {
+        "q": "A dica entrega a palavra inteira?",
+        "a": "Não. Ela marca só a primeira letra e diz qual é a palavra. O resto é com você."
+      },
+      {
+        "q": "Posso escolher o tema?",
+        "a": "Pode. São dez temas, e a troca é feita abaixo da grade no celular ou acima dela no computador."
+      },
+      {
+        "q": "Preciso instalar alguma coisa?",
+        "a": "Não. O jogo abre direto no navegador do celular, do tablet ou do computador."
+      }
+    ]
+  },
+  "game-wordsearch-dificil": {
+    "lead": "Se o caça-palavras comum já não segura você, tente este. São quatorze palavras em uma grade de 196 letras, espalhadas por oito direções. Metade delas pode estar de trás para frente, e é aí que a brincadeira fica séria.",
+    "sections": [
+      {
+        "h2": "O que muda no nível difícil",
+        "paragraphs": [
+          "A grade tem 14 por 14 letras. As palavras correm para a direita, para a esquerda, para cima, para baixo e nas quatro diagonais. MOCHILA pode aparecer como ALIHCOM, subindo do canto.",
+          "Com mais palavras no mesmo espaço, os cruzamentos são frequentes. Uma letra já marcada pode fazer parte de outra palavra, por isso não a descarte."
+        ]
+      },
+      {
+        "h2": "Treine a leitura ao contrário",
+        "paragraphs": [
+          "Nosso olho lê da esquerda para a direita e ignora o resto. Para vencer esse hábito, procure a palavra pelo final. Em PASSAPORTE, busque o E e veja se há um T e um R ao lado.",
+          "Letras dobradas ajudam muito. O SS de PASSAGEM e o RR de BARRACA são iguais nos dois sentidos e saltam aos olhos em qualquer direção.",
+          "Os sinais também são pistas: Ã, Ô e Ç aparecem menos do que as letras comuns. AVIÃO, METRÔ e LEMBRANÇA pedem três buscas bem diferentes."
+        ]
+      },
+      {
+        "h2": "Um método sem pressa",
+        "paragraphs": [
+          "Escolha uma palavra longa e a letra mais rara dela. Percorra a grade linha por linha e pare em cada cópia dessa letra. Em cada parada, confira as oito vizinhas. Se nenhuma serve, siga em frente.",
+          "Parece lento, mas rende mais do que encarar o quadrado inteiro. Deixe as palavras curtas, como MALA e GUIA, para o fim, quando a lista já estiver menor."
+        ]
+      },
+      {
+        "h2": "Para quem quer ainda mais",
+        "paragraphs": [
+          "Jogue sem dica e tente baixar o seu tempo. Ou leia a lista uma vez, cubra-a com a mão e procure de memória. Outra ideia é imprimir a mesma folha duas vezes e desafiar alguém da família."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "As palavras aparecem mesmo de trás para frente?",
+        "a": "Sim. Neste nível as oito direções são possíveis, e quase todo jogo usa a maioria delas."
+      },
+      {
+        "q": "Usar a dica tira pontos?",
+        "a": "Não. Cada palavra vale dez pontos, com ou sem dica."
+      },
+      {
+        "q": "Dá para trocar de tema?",
+        "a": "Dá. Você começa em viagem e pode mudar para qualquer um dos dez temas sem sair do nível difícil."
+      },
+      {
+        "q": "E se eu precisar parar?",
+        "a": "Pode fechar a página. As palavras que você achou ficam guardadas neste aparelho."
+      }
+    ]
   }
 }

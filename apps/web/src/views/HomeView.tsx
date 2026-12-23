@@ -23,7 +23,7 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
     { key: 'klondike', href: pageHref('game-klondike', locale), thumb: <KlondikeThumb /> },
     { key: 'spider', href: pageHref('game-spider', locale), thumb: <SpiderThumb /> },
     { key: 'killer', href: pageHref('game-sudoku-killer', locale), thumb: <SudokuThumb /> },
-    { key: 'wordsearch', href: pageHref('hub-games', locale), thumb: <WordSearchThumb /> },
+    { key: 'wordsearch', href: pageHref('game-wordsearch', locale), thumb: <WordSearchThumb /> },
   ] as const;
 
   return (

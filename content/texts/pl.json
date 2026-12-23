@@ -197,5 +197,62 @@
         "a": "Tak. Przy dwóch i czterech kolorach zasady są takie same, ale różne kolory blokują ruchy. Zmień poziom, gdy wygrywasz mniej więcej połowę gier."
       }
     ]
+  },
+  "game-wordsearch": {
+    "lead": "Wykreślanka to łamigłówka, którą zna każdy: kwadrat pełen liter, lista słów i mała radość, gdy nagle widzisz to właściwe. Tutaj każda plansza powstaje na nowo, więc litery są inne w każdej grze.",
+    "sections": [
+      {
+        "h2": "Jak grać w wykreślankę?",
+        "paragraphs": [
+          "Obok planszy znajdziesz listę dziesięciu słów. Każde z nich jest ukryte wśród liter dokładnie jeden raz. Na tej stronie słowa biegną w prawo, w dół i po skosie. Mogą się przecinać i mieć wspólną literę.",
+          "Przeciągnij palcem lub myszą od pierwszej litery do ostatniej albo dotknij najpierw jednej, a potem drugiej. Liczą się oba kierunki, więc możesz zacząć także od końca słowa.",
+          "Znalezione słowo zostaje zaznaczone na planszy i jest skreślone na liście. Gdy utkniesz, podpowiedź pokaże pierwszą literę słowa, którego jeszcze brakuje."
+        ]
+      },
+      {
+        "h2": "Dziesięć tematów, trzy poziomy",
+        "paragraphs": [
+          "Do wyboru masz przyrodę, zwierzęta, jedzenie, kraje, sport, dom, zawody, kolory, podróże i muzykę. Każda lista ma czterdzieści słów z codziennego życia, a każda gra losuje z niej inne.",
+          "Poziom łatwy to plansza 10x10 i osiem słów, tylko w prawo i w dół. Poziom trudny ukrywa czternaście słów we wszystkich ośmiu kierunkach, także wspak."
+        ]
+      },
+      {
+        "h2": "Jak szybciej znajdować słowa",
+        "paragraphs": [
+          "Zacznij od rzadkich liter. Ź, Ń albo F od razu rzucają się w oczy, a samo A niewiele mówi. Wybierz najrzadszą literę słowa i sprawdź jej sąsiadów.",
+          "Polskie znaki to pomoc: Ł i L, Ó i O to na planszy różne litery, dlatego „łódka” nie ukryje się pod „lodka”.",
+          "Przeglądaj planszę po kolei: najpierw wiersze, potem kolumny, na końcu skosy. Trzymaj w pamięci dwa lub trzy słowa naraz. A kiedy nic nie widzisz, oderwij wzrok na chwilę. Po powrocie słowo często znajduje się samo."
+        ]
+      },
+      {
+        "h2": "Wydrukuj planszę",
+        "paragraphs": [
+          "Przycisk drukowania tworzy czystą, czarno-białą stronę z planszą i listą słów. Na drugiej stronie jest rozwiązanie. Menu i reklamy nie trafiają na papier, a układ pasuje do formatów A4 i Letter.",
+          "Taka kartka przydaje się w szkole, w pociągu i wszędzie tam, gdzie wolisz długopis od ekranu."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy gra jest darmowa?",
+        "a": "Tak. Bez konta, bez pobierania i bez limitu plansz."
+      },
+      {
+        "q": "Czy moja gra się zapisuje?",
+        "a": "Tak, na tym urządzeniu. Po powrocie na stronę znalezione słowa nadal tam są."
+      },
+      {
+        "q": "Czy słowo może pojawić się dwa razy?",
+        "a": "Nie. Sprawdzamy każdą planszę, a gdy losowe litery ułożą jakieś słowo drugi raz, tworzymy nową."
+      },
+      {
+        "q": "Czy na końcu jest ukryte hasło?",
+        "a": "Nie. Pozostałe litery są losowe i nie tworzą rozwiązania."
+      },
+      {
+        "q": "Czy można grać klawiaturą?",
+        "a": "Tak. Strzałki przesuwają, Enter wybiera pierwszą i ostatnią literę, a Escape anuluje."
+      }
+    ]
   }
 }
