@@ -652,5 +652,73 @@
         ]
       }
     ]
+  },
+  "home": {
+    "lead": "Mindorio, nesillerdir oynanan oyunların sakin adresi: sudoku, solitaire, kelime avı, renkli toplar ve klavye hız testi. Hepsi tarayıcınızda açılır, hepsi ücretsizdir.",
+    "sections": [
+      {
+        "h2": "Oturun ve oynayın",
+        "paragraphs": [
+          "Kurulacak bir program ya da açılacak bir hesap yok. Bir oyuna girdiğinizde ilk tahta zaten hazırdır. Kartlar ve rakamlar büyüktür; “Büyük yazı” düğmesi her şeyi bir boy daha büyütür.",
+          "Fareyle, parmağınızla ya da klavyeyle oynayabilirsiniz. Renkli Toplar’da her rengin kendi işareti vardır, yani renkleri ayırt etmek zorunda kalmazsınız."
+        ]
+      },
+      {
+        "h2": "Bugün hangi oyun?",
+        "paragraphs": [
+          "Beş dakikalık bir çay molası için kelime avı ya da tek renkli Örümcek güzel bir seçimdir. Biraz daha kafa yormak isterseniz Killer Sudoku’yu deneyin: orada başlangıç rakamlarının yerini küçük toplamlar alır. Klavye testi ise bir dakikada ne kadar hızlı yazdığınızı gösterir.",
+          "Kararsızsanız günün oyunuyla başlayın. Aynı gün giren herkese aynı kartlar ya da aynı tablo gelir; sonucunuzu bir arkadaşınızla karşılaştırabilirsiniz."
+        ]
+      },
+      {
+        "h2": "Oyununuz sizi bekler",
+        "paragraphs": [
+          "Oyunun ortasında sayfayı kapatırsanız, aynı cihazda kaldığınız yerden devam edersiniz. En iyi sonuçlarınız ve seriniz de orada durur. Bir günün seriye sayılması için en az bir oyunu bitirmeniz yeterlidir; kazanmanız şart değil."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Mindorio gerçekten ücretsiz mi?",
+        "a": "Evet, bütün oyunlar ücretsizdir ve üye olmanız gerekmez."
+      },
+      {
+        "q": "Telefonda oynayabilir miyim?",
+        "a": "Evet. Tahtalar küçük ekranlara göre hazırlandı, tek parmakla oynayabilirsiniz."
+      },
+      {
+        "q": "Site hangi dillerde var?",
+        "a": "Türkçe, İngilizce, İtalyanca, Lehçe ve Brezilya Portekizcesi. Dili her sayfanın üstündeki menüden değiştirebilirsiniz."
+      }
+    ]
+  },
+  "hub-games": {
+    "lead": "Bütün oyunlarımız tek sayfada. Birini seçin, hemen açılsın: hesap yok, indirme yok, ödeme yok.",
+    "sections": [
+      {
+        "h2": "Dört tür oyun",
+        "paragraphs": [
+          "Kart oyunları: Klondike, çoğumuzun bilgisayardan tanıdığı solitaire’dir; daha uzun bir oyun isteyenler için Örümcek vardır. Sayı bulmacaları: farklı seviyelerde klasik sudoku ve toplamlarla oynanan Killer Sudoku.",
+          "Kelime oyunları: on konulu, isterseniz yazdırabileceğiniz kelime avı. Hızlı oyunlar: en yüksek puan için oynanan Renkli Toplar ve bir, üç ya da beş dakikalık klavye testi."
+        ]
+      },
+      {
+        "h2": "Her oyunda aynı kolaylıklar",
+        "paragraphs": [
+          "Tahta oyunlarında geri alma, takıldığınızda ipucu ve duraklatma düğmesi vardır. Her hamleden sonra oyununuz cihazınıza kaydedilir. Masanın rengini siz seçersiniz: kırmızı, yeşil ya da lacivert.",
+          "Oyunların çoğunda herkese aynı başlangıcı veren bir günlük oyun da bulunur. Oyun bitince size iki oyun daha öneririz; ister devam edin, ister orada bırakın."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Yeni başlayanlar için en kolay oyun hangisi?",
+        "a": "Kelime avını ve Renkli Toplar’ı bir dakikada öğrenirsiniz. Kart oyunlarına tek renkli Örümcek’le başlayın."
+      },
+      {
+        "q": "Her solitaire oyunu kazanılabilir mi?",
+        "a": "Hayır. Kartlar rastgele karıştırılır ve bazı dağıtımların çıkış yolu yoktur. Hiçbir kart oynamıyorsa yeni bir oyun açın."
+      }
+    ]
   }
 }

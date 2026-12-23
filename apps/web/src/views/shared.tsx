@@ -11,8 +11,6 @@ import { SITE_URL } from '@/lib/site';
 export interface ViewProps {
   entry: RouteEntry;
   locale: Locale;
-  /** English text is shown because this locale has no translation of the body yet. */
-  todoTranslate: boolean;
 }
 
 /** Breadcrumb trail for non-home pages (home shows just the brand, so it gets none). */
@@ -27,7 +25,6 @@ export async function PageIntro({
   entry,
   locale,
   lead,
-  todoTranslate,
   children,
 }: ViewProps & { lead?: string; children?: ReactNode }) {
   const c = await getTranslations({ locale, namespace: 'common' });
@@ -47,14 +44,6 @@ export async function PageIntro({
         ) : null}
         {children}
       </header>
-      {todoTranslate && (
-        <p
-          role="note"
-          className="rounded-md border border-dashed border-border-strong p-3 text-sm text-faint"
-        >
-          {c('todoTranslate')}
-        </p>
-      )}
     </>
   );
 }

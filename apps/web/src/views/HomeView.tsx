@@ -18,10 +18,10 @@ import { adLabelFor } from '@/lib/ads';
 import { SITE_URL } from '@/lib/site';
 import type { ViewProps } from './shared';
 
-export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
+export async function HomeView({ entry, locale }: ViewProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
   const c = await getTranslations({ locale, namespace: 'common' });
-  const { text } = getText(locale, entry.id);
+  const text = getText(locale, entry.id);
   const route = routeFor(entry, locale);
   // Counts come from the route registry / content config, never typed into copy.
   const stats = getSiteStats(locale);
@@ -152,14 +152,6 @@ export async function HomeView({ entry, locale, todoTranslate }: ViewProps) {
 
       <section className="mt-4 flex flex-col gap-4 border-t border-border pt-8">
         <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{text.lead}</p>
-        {todoTranslate && (
-          <p
-            role="note"
-            className="rounded-md border border-dashed border-border-strong p-3 text-sm text-faint"
-          >
-            {c('todoTranslate')}
-          </p>
-        )}
         <Prose text={text} faqHeading={t('faq')} />
       </section>
     </PageLayout>

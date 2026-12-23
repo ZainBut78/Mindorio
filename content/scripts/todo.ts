@@ -12,4 +12,4 @@ for (const locale of LOCALES) {
     `${locale.padEnd(6)} meta needing review: ${meta}/${pages.length}   body texts missing: ${body}/${pages.length}`,
   );
 }
-console.log(`\nTODO-translate items: ${routeTodos}`);
+console.log(`\nTexts to review: ${routeTodos}`);

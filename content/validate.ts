@@ -53,7 +53,10 @@ function hiddenPageProblems(entry: RouteEntry, entries: RouteEntry[]): string[] 
 }
 
 /** Returns a list of human-readable problems. Empty list = registry is valid. */
-export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): string[] {
+export function validateRegistry(
+  entries: RouteEntry[],
+  texts?: Record<Locale, TextBundle>,
+): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
   const seen = {
@@ -177,8 +180,11 @@ export function validateRegistry(entries: RouteEntry[], texts?: TextBundle): str
     );
     if (extra.length > 0) errors.push(`${id}: alternates has unknown locales: ${extra.join(', ')}`);
 
-    if (texts && entry.locales?.en && !texts[id])
-      errors.push(`${id}: no English body text in content/texts/en.json`);
+    if (texts && entry.ready !== false) {
+      for (const locale of LOCALES)
+        if (entry.locales?.[locale] && !texts[locale][id])
+          errors.push(`${id}: no body text in content/texts/${locale}.json`);
+    }
   }
 
   for (const hubId of Object.keys(HUB_SLUGS)) {

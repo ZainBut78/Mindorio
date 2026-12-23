@@ -675,5 +675,73 @@
         ]
       }
     ]
+  },
+  "home": {
+    "lead": "O Mindorio é um lugar tranquilo para os jogos de sempre: paciência, sudoku, caça-palavras, bolinhas coloridas e um teste de digitação. Tudo abre no navegador e tudo é grátis.",
+    "sections": [
+      {
+        "h2": "Sente e jogue",
+        "paragraphs": [
+          "Não há nada para instalar nem conta para criar. Você abre um jogo e a primeira partida já está pronta. As cartas e os números são grandes, e o botão “Texto grande” aumenta tudo mais um pouco.",
+          "Dá para jogar com o mouse, com o dedo ou com o teclado. Em Bolinhas coloridas, cada cor também tem um símbolo, então você não depende só das cores."
+        ]
+      },
+      {
+        "h2": "Qual é o jogo de hoje?",
+        "paragraphs": [
+          "Para cinco minutos de calma, escolha um caça-palavras ou o Spider com um naipe. Se quiser pensar mais, experimente o Killer Sudoku, em que pequenas somas ocupam o lugar de quase todos os números iniciais. O teste de digitação cabe em qualquer pausa: em um minuto você sabe sua velocidade.",
+          "Na dúvida, comece pelo desafio de hoje. Todo mundo que abre no mesmo dia recebe as mesmas cartas ou a mesma grade, e você pode comparar o resultado com um amigo."
+        ]
+      },
+      {
+        "h2": "Seu jogo espera por você",
+        "paragraphs": [
+          "Se fechar a página no meio da partida, você continua depois no mesmo aparelho. Seus melhores resultados e sua sequência também ficam lá. Um dia conta para a sequência quando você termina pelo menos um jogo, ganhando ou perdendo."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "O Mindorio é grátis mesmo?",
+        "a": "Sim, todos os jogos são grátis e você não precisa se cadastrar."
+      },
+      {
+        "q": "Posso jogar no celular?",
+        "a": "Sim. Os jogos cabem em telas pequenas, e um dedo basta para jogar."
+      },
+      {
+        "q": "Em quais idiomas o site existe?",
+        "a": "Português do Brasil, inglês, turco, italiano e polonês. Você troca o idioma no menu no alto de cada página."
+      }
+    ]
+  },
+  "hub-games": {
+    "lead": "Todos os nossos jogos em uma página. Escolha um e ele abre na hora: sem conta, sem download e sem pagar nada.",
+    "sections": [
+      {
+        "h2": "Quatro tipos de jogo",
+        "paragraphs": [
+          "Jogos de cartas: Klondike é a paciência que quase todo mundo conhece, e Spider é a melhor opção para uma partida mais longa. Jogos de números: o sudoku clássico em mais de um nível e o Killer Sudoku, com somas.",
+          "Jogos de palavras: caça-palavras com dez temas, que você também pode imprimir. Jogos rápidos: Bolinhas coloridas, para fazer pontos, e o teste de digitação de um, três ou cinco minutos."
+        ]
+      },
+      {
+        "h2": "O que todos têm em comum",
+        "paragraphs": [
+          "Nos jogos de tabuleiro você pode desfazer a jogada, pedir uma dica quando travar e pausar. A cada jogada, a partida é salva no seu aparelho. A cor da mesa é você quem escolhe: vermelha, verde ou azul.",
+          "A maioria dos jogos também tem um desafio diário, com o mesmo começo para todos. No fim da partida, sugerimos mais dois jogos: siga em frente ou pare por ali."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Qual jogo é melhor para começar?",
+        "a": "Caça-palavras e Bolinhas coloridas se aprendem em um minuto. Nas cartas, comece pelo Spider com um naipe."
+      },
+      {
+        "q": "Toda paciência pode ser vencida?",
+        "a": "Não. As cartas são embaralhadas ao acaso, e algumas partidas não têm saída. Se nada mais se move, comece um jogo novo."
+      }
+    ]
   }
 }

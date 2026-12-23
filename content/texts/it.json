@@ -600,5 +600,73 @@
         ]
       }
     ]
+  },
+  "home": {
+    "lead": "Mindorio è un posto tranquillo per i giochi di sempre: solitari, sudoku, crucipuzzle, palline colorate e un test di dattilografia. Tutto si apre nel browser e tutto è gratis.",
+    "sections": [
+      {
+        "h2": "Siediti e gioca",
+        "paragraphs": [
+          "Non c’è niente da installare e nessun account da creare. Apri un gioco e trovi la prima partita già pronta. Carte e numeri sono grandi, e il pulsante “Testo grande” ingrandisce ancora tutto.",
+          "Puoi usare il mouse, un dito o la tastiera. In Palline colorate ogni colore ha anche il suo simbolo, così non devi affidarti solo ai colori."
+        ]
+      },
+      {
+        "h2": "Che cosa ti va oggi?",
+        "paragraphs": [
+          "Per cinque minuti di calma scegli un crucipuzzle oppure lo Spider con un solo seme. Se vuoi ragionare di più, prova il Killer Sudoku: al posto di quasi tutti i numeri iniziali trovi piccole somme. Il test di dattilografia è una pausa breve: in un minuto sai quanto sei veloce.",
+          "Non sai decidere? Comincia dalla sfida di oggi. Chi la apre nello stesso giorno trova le stesse carte o la stessa griglia, e puoi confrontare il risultato con un amico."
+        ]
+      },
+      {
+        "h2": "Le tue partite ti aspettano",
+        "paragraphs": [
+          "Se chiudi la pagina a metà partita, la ritrovi sullo stesso dispositivo. Lì restano anche i risultati migliori e la tua serie. Un giorno conta per la serie quando finisci almeno una partita, anche se perdi."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Mindorio è davvero gratis?",
+        "a": "Sì, tutti i giochi sono gratuiti e non serve registrarsi."
+      },
+      {
+        "q": "Posso giocare dal telefono?",
+        "a": "Sì. I giochi sono pensati anche per gli schermi piccoli e basta un dito."
+      },
+      {
+        "q": "In quali lingue esiste il sito?",
+        "a": "Italiano, inglese, turco, polacco e portoghese brasiliano. Puoi cambiare lingua dal menu in cima a ogni pagina."
+      }
+    ]
+  },
+  "hub-games": {
+    "lead": "Tutti i nostri giochi in una pagina. Scegline uno e si apre subito: niente account, niente download, niente da pagare.",
+    "sections": [
+      {
+        "h2": "Quattro famiglie di giochi",
+        "paragraphs": [
+          "Giochi di carte: Klondike è il solitario che conoscono quasi tutti, Spider è quello giusto per una partita più lunga. Giochi di numeri: il sudoku classico in vari livelli e il Killer Sudoku con le somme.",
+          "Giochi di parole: il crucipuzzle con dieci temi, anche da stampare. Giochi veloci: Palline colorate, dove si gioca per il punteggio, e il test di dattilografia da uno, tre o cinque minuti."
+        ]
+      },
+      {
+        "h2": "Comodità uguali per tutti",
+        "paragraphs": [
+          "Nei giochi da tavolo puoi annullare una mossa, chiedere un aiuto quando sei bloccato e mettere in pausa. Dopo ogni mossa la partita viene salvata sul tuo dispositivo. Il colore del tavolo lo scegli tu: rosso, verde o blu.",
+          "Quasi tutti i giochi hanno anche una sfida del giorno con lo stesso inizio per tutti. A fine partita ti proponiamo altri due giochi: puoi continuare oppure fermarti lì."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Qual è il gioco più facile per iniziare?",
+        "a": "Crucipuzzle e Palline colorate si imparano in un minuto. Tra i giochi di carte comincia da Spider con un seme."
+      },
+      {
+        "q": "Ogni solitario si può vincere?",
+        "a": "No. Le carte sono mescolate a caso e alcune partite non hanno via d’uscita. Se non si muove più nulla, comincia una nuova partita."
+      }
+    ]
   }
 }

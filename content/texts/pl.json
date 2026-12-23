@@ -551,5 +551,73 @@
         ]
       }
     ]
+  },
+  "home": {
+    "lead": "Mindorio to spokojne miejsce na gry, które znamy od lat: pasjanse, sudoku, wykreślankę, kulki i test szybkości pisania. Wszystko działa w przeglądarce i wszystko jest za darmo.",
+    "sections": [
+      {
+        "h2": "Usiądź i graj",
+        "paragraphs": [
+          "Niczego nie instalujesz i nie zakładasz konta. Otwierasz grę, a pierwsza plansza już czeka. Karty i cyfry są duże, a przycisk „Duży tekst” powiększa wszystko jeszcze bardziej.",
+          "Możesz grać myszą, palcem albo na klawiaturze. W Kulkach każdy kolor ma też własny symbol, więc nie trzeba rozróżniać barw."
+        ]
+      },
+      {
+        "h2": "Na co masz dziś ochotę?",
+        "paragraphs": [
+          "Na pięć spokojnych minut dobra będzie wykreślanka albo Pająk z jednym kolorem kart. Jeśli wolisz mocniej pogłówkować, spróbuj Killer Sudoku: zamiast większości cyfr na starcie dostajesz małe sumy. Test pisania to krótka przerwa: po minucie wiesz, jak szybko piszesz.",
+          "Trudno wybrać? Zacznij od wyzwania dnia. Każdy, kto otworzy je tego samego dnia, dostaje te same karty lub ten sam diagram, więc możesz porównać wynik ze znajomymi."
+        ]
+      },
+      {
+        "h2": "Twoja gra poczeka",
+        "paragraphs": [
+          "Gdy zamkniesz stronę w połowie gry, wrócisz do niej na tym samym urządzeniu. Zostają tam też najlepsze wyniki i Twoja seria. Dzień liczy się do serii, gdy skończysz choć jedną grę, wygraną lub przegraną."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Czy Mindorio naprawdę jest darmowe?",
+        "a": "Tak, wszystkie gry są darmowe i nie trzeba się rejestrować."
+      },
+      {
+        "q": "Czy mogę grać na telefonie?",
+        "a": "Tak. Plansze są dopasowane do małych ekranów i wystarczy jeden palec."
+      },
+      {
+        "q": "W jakich językach działa strona?",
+        "a": "Po polsku, angielsku, turecku, włosku i portugalsku (Brazylia). Język zmienisz w menu na górze każdej strony."
+      }
+    ]
+  },
+  "hub-games": {
+    "lead": "Wszystkie nasze gry na jednej stronie. Wybierz jedną, a otworzy się od razu: bez konta, bez pobierania, bez opłat.",
+    "sections": [
+      {
+        "h2": "Cztery rodzaje gier",
+        "paragraphs": [
+          "Gry karciane: Klondike to pasjans, którego zna prawie każdy, a Pająk sprawdzi się, gdy masz ochotę na dłuższą partię. Łamigłówki liczbowe: klasyczne sudoku oraz Killer Sudoku z sumami.",
+          "Gry słowne: wykreślanka z dziesięcioma tematami, którą można też wydrukować. Szybkie gry: Kulki, w których walczysz o jak najwięcej punktów, i test pisania trwający jedną, trzy lub pięć minut."
+        ]
+      },
+      {
+        "h2": "Wspólne dla wszystkich gier",
+        "paragraphs": [
+          "W grach planszowych możesz cofnąć ruch, poprosić o podpowiedź i zrobić pauzę. Po każdym ruchu gra zapisuje się na Twoim urządzeniu. Kolor stołu wybierasz samodzielnie: czerwony, zielony albo granatowy.",
+          "Większość gier ma też wyzwanie dnia z takim samym początkiem dla każdego. Po skończonej grze podpowiadamy dwie następne: możesz grać dalej albo na tym poprzestać."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Od której gry najlepiej zacząć?",
+        "a": "Wykreślanki i Kulek nauczysz się w minutę. Z gier karcianych zacznij od Pająka z jednym kolorem."
+      },
+      {
+        "q": "Czy każdego pasjansa da się ułożyć?",
+        "a": "Nie. Karty są tasowane losowo i niektóre rozdania nie mają wyjścia. Gdy nic już nie można ruszyć, zacznij nową grę."
+      }
+    ]
   }
 }

@@ -30,7 +30,7 @@ const clone = (): RouteEntry[] => structuredClone(allPages);
 
 describe('route registry', () => {
   it('is valid', () => {
-    expect(validateRegistry(allPages, textBundles.en)).toEqual([]);
+    expect(validateRegistry(allPages, textBundles)).toEqual([]);
   });
 
   it('generates one static param set per page that exists in a locale', () => {
@@ -50,9 +50,13 @@ describe('route registry', () => {
     expect(findEntry('en', ['oyunlar'])).toBeUndefined();
   });
 
-  it('falls back to English text and flags TODO-translate', () => {
-    expect(getText('en', 'home').todoTranslate).toBe(false);
-    expect(getText('pl', 'home').todoTranslate).toBe(true);
+  it('has no English fallback: a missing text is an error', () => {
+    expect(getText('pl', 'home').lead).toContain('pasjanse');
+    expect(() => getText('pl', 'game-sudoku-evil')).toThrow(/No pl text/);
+    const texts = { ...textBundles, tr: {} };
+    expect(validateRegistry(allPages, texts)).toContain(
+      'home: no body text in content/texts/tr.json',
+    );
   });
 });
 

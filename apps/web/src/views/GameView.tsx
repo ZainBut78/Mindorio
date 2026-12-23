@@ -17,7 +17,7 @@ export async function GameView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
   const island = await renderGameIsland(entry, locale);
-  const { text } = getText(locale, entry.id);
+  const text = getText(locale, entry.id);
   const route = routeFor(entry, locale);
   const engineId = entry.engine?.id;
 

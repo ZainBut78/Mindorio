@@ -1,6 +1,6 @@
 import { allPages, textBundles, validateRegistry } from '../index';
 
-const errors = validateRegistry(allPages, textBundles.en);
+const errors = validateRegistry(allPages, textBundles);
 if (errors.length > 0) {
   console.error(
     `\nRoute registry is INVALID (${errors.length} problem${errors.length === 1 ? '' : 's'}):\n`,

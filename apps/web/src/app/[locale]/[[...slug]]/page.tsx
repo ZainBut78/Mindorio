@@ -4,7 +4,7 @@ import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { LOCALES } from '@mindorio/core';
 import type { Locale } from '@mindorio/core';
-import { allStaticParams, findEntry, getText } from '@mindorio/content';
+import { allStaticParams, findEntry } from '@mindorio/content';
 import { buildMetadata } from '@mindorio/seo';
 import { SiteShell } from '@/components/SiteShell';
 import { INDEXING, SITE_URL } from '@/lib/site';
@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Params }) {
   const { locale, entry } = found;
   setRequestLocale(locale);
 
-  const props = { entry, locale, todoTranslate: getText(locale, entry.id).todoTranslate };
+  const props = { entry, locale };
 
   let view;
   switch (entry.type) {

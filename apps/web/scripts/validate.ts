@@ -3,7 +3,7 @@ import { checkHreflang } from '@mindorio/seo';
 import { SITE_URL } from '../src/lib/site';
 
 const problems = [
-  ...validateRegistry(allPages, textBundles.en),
+  ...validateRegistry(allPages, textBundles),
   ...checkHreflang(allPages, SITE_URL).map((p) => `${p.id}: hreflang – ${p.message}`),
 ];
 

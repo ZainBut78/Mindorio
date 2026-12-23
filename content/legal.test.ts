@@ -44,7 +44,7 @@ describe('cookie policy', () => {
   });
 
   it.each(LOCALES)('%s: the table lists exactly these names', (locale) => {
-    const tables = getText(locale, 'legal-cookies').text.sections.flatMap((s) => s.table ?? []);
+    const tables = getText(locale, 'legal-cookies').sections.flatMap((s) => s.table ?? []);
     expect(tables).toHaveLength(1);
     const names = tables[0]!.rows.map(([name]) => name);
     expect(names).toEqual(Object.values(NAME_IN_POLICY).map((name) => `mindorio:${name}`));
@@ -53,7 +53,7 @@ describe('cookie policy', () => {
 });
 
 describe.each(LOCALES)('legal pages: %s', (locale) => {
-  const allText = (id: string): string => JSON.stringify(getText(locale, id).text);
+  const allText = (id: string): string => JSON.stringify(getText(locale, id));
   const legalIds = registry.filter((entry) => entry.type === 'legal').map((entry) => entry.id);
 
   it('name the owner and the email address, and leave no place open', () => {
@@ -66,7 +66,7 @@ describe.each(LOCALES)('legal pages: %s', (locale) => {
 
   it('show the date of the last change', () => {
     for (const id of ['legal-privacy', 'legal-cookies', 'legal-terms'])
-      expect(getText(locale, id).text.lead, id).toMatch(/2026/);
+      expect(getText(locale, id).lead, id).toMatch(/2026/);
   });
 
   it('the privacy policy names every law and Cloudflare, and no brain test', () => {

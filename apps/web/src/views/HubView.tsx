@@ -9,7 +9,7 @@ import { PageIntro, type ViewProps } from './shared';
 export async function HubView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
-  const { text } = getText(locale, entry.id);
+  const text = getText(locale, entry.id);
   const kids = childrenOf(entry.id);
 
   return (

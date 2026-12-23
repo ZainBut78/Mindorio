@@ -13,7 +13,7 @@ export async function BrainView(props: ViewProps) {
   const { entry, locale } = props;
   const t = await getTranslations({ locale, namespace: 'page' });
   const h = await getTranslations({ locale, namespace: 'home' });
-  const { text } = getText(locale, entry.id);
+  const text = getText(locale, entry.id);
   const route = routeFor(entry, locale);
 
   return (
