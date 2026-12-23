@@ -102,27 +102,27 @@
     "locales": {
       "en": {
         "slug": "quiz",
-        "title": "Quiz & Riddles Online – Free Brain Teasers to Solve | Mindorio",
+        "title": "Quiz & Riddles Online – Free Brain Teasers to Solve",
         "description": "Test your wits with free quizzes and riddles: general knowledge, flags, logic puzzles and a riddle of the day. Play online, no sign-up needed.",
         "h1": "Quiz & riddles"
       },
       "tr": {
         "slug": "bilmeceler",
-        "title": "Bilmeceler ve Quiz – Çözmesi Ücretsiz Zeka Soruları | Mindorio",
+        "title": "Bilmeceler ve Quiz – Çözmesi Ücretsiz Zeka Soruları",
         "description": "Ücretsiz quiz ve bilmecelerle zekânı sına: genel kültür, bayraklar, mantık bulmacaları ve günün bilmecesi. Online oyna, üyelik gerekmez.",
         "h1": "Bilmeceler ve quiz",
         "translation": "todo"
       },
       "it": {
         "slug": "indovinelli",
-        "title": "Quiz e Indovinelli Online – Rompicapi Gratis da Risolvere | Mindorio",
-        "description": "Metti alla prova il tuo ingegno con quiz e indovinelli gratuiti: cultura generale, bandiere, enigmi logici e l’indovinello del giorno. Nessuna registrazione.",
+        "title": "Quiz e Indovinelli Online – Rompicapi Gratis da Risolvere",
+        "description": "Metti alla prova il tuo ingegno con quiz e indovinelli gratuiti: cultura generale, bandiere, logica e l’indovinello del giorno. Nessuna registrazione.",
         "h1": "Quiz e indovinelli",
         "translation": "todo"
       },
       "pl": {
         "slug": "zagadki",
-        "title": "Zagadki i Quizy Online – Darmowe Łamigłówki do Rozwiązania | Mindorio",
+        "title": "Zagadki i Quizy Online – Darmowe Łamigłówki do Rozwiązania",
         "description": "Sprawdź swój spryt w darmowych quizach i zagadkach: wiedza ogólna, flagi, zagadki logiczne i zagadka dnia. Graj online, bez rejestracji.",
         "h1": "Zagadki i quizy",
         "translation": "todo"
@@ -151,34 +151,34 @@
     "locales": {
       "en": {
         "slug": "brain-test",
-        "title": "Free Brain Test – IQ-Style Test, No Email, No Payment | Mindorio",
+        "title": "Free Brain Test – IQ-Style Test, No Email, No Payment",
         "description": "Take a free IQ-style brain test with logic, number, word and memory questions. Get your result instantly: no email, no payment, no account.",
         "h1": "Free brain test"
       },
       "tr": {
         "slug": "zeka-testi",
-        "title": "Ücretsiz Zeka Testi – IQ Tarzı Test, E-posta ve Ödeme Yok | Mindorio",
+        "title": "Ücretsiz Zeka Testi – IQ Tarzı Test, E-posta ve Ödeme Yok",
         "description": "Mantık, sayı, kelime ve hafıza sorularından oluşan ücretsiz IQ tarzı zeka testini çöz. Sonucu anında gör: e-posta yok, ödeme yok, hesap yok.",
         "h1": "Ücretsiz zeka testi",
         "translation": "todo"
       },
       "it": {
         "slug": "test-qi",
-        "title": "Test QI Gratuito – Stile QI, Senza Email né Pagamento | Mindorio",
+        "title": "Test QI Gratuito – Stile QI, Senza Email né Pagamento",
         "description": "Fai un test del QI gratuito con domande di logica, numeri, parole e memoria. Risultato immediato: nessuna email, nessun pagamento, nessun account.",
         "h1": "Test del QI gratuito",
         "translation": "todo"
       },
       "pl": {
         "slug": "test-iq",
-        "title": "Darmowy Test IQ – Test w Stylu IQ, Bez E-maila i Płatności | Mindorio",
+        "title": "Darmowy Test IQ – Test w Stylu IQ, Bez E-maila i Płatności",
         "description": "Zrób darmowy test w stylu IQ z pytaniami logicznymi, liczbowymi, słownymi i na pamięć. Wynik od razu: bez e-maila, bez płatności, bez konta.",
         "h1": "Darmowy test IQ",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "teste-de-qi",
-        "title": "Teste de QI Grátis – Estilo QI, Sem E-mail e Sem Pagamento | Mindorio",
+        "title": "Teste de QI Grátis – Estilo QI, Sem E-mail e Sem Pagamento",
         "description": "Faça um teste de QI grátis com perguntas de lógica, números, palavras e memória. Resultado na hora: sem e-mail, sem pagamento, sem conta.",
         "h1": "Teste de QI grátis",
         "translation": "todo"
@@ -207,13 +207,13 @@
     "locales": {
       "en": {
         "slug": "games/klondike-solitaire",
-        "title": "Klondike Solitaire – Play Free Online, Draw 1 or 3 | Mindorio",
+        "title": "Klondike Solitaire – Play Free Online, Draw 1 or 3",
         "description": "Play classic Klondike Solitaire free online. Choose draw 1 or draw 3, use unlimited undo and take on the daily challenge. No download or sign-up.",
         "h1": "Klondike Solitaire"
       },
       "tr": {
         "slug": "oyunlar/klondike-solitaire",
-        "title": "Klondike Solitaire – Ücretsiz Online Oyna, 1 veya 3 Kart | Mindorio",
+        "title": "Klondike Solitaire – Ücretsiz Online Oyna, 1 veya 3 Kart",
         "description": "Klasik Klondike Solitaire’i ücretsiz online oyna. 1 veya 3 kart çekmeyi seç, sınırsız geri al ve günlük meydan okumaya katıl. İndirme yok, üyelik yok.",
         "h1": "Klondike Solitaire",
         "translation": "todo"
@@ -365,7 +365,7 @@
     "locales": {
       "en": {
         "slug": "games/golf-solitaire",
-        "title": "Golf Solitaire – Play Free Online, Quick Card Game | Mindorio",
+        "title": "Golf Solitaire – Play Free Online, Quick Card Game",
         "description": "Play Golf Solitaire free online. Clear seven columns with long chains, one card up or down. Rules, chain strategy, unlimited undo and hints.",
         "h1": "Golf Solitaire"
       }
@@ -493,21 +493,21 @@
       "it": {
         "slug": "giochi/palline-colorate",
         "title": "Palline Colorate – Gioco Gratis 9×9 Online | Mindorio",
-        "description": "Gioca gratis a Palline Colorate online. Allinea cinque palline dello stesso colore su un tabellone 9×9. Senza download né registrazione, ogni colore ha il suo simbolo.",
+        "description": "Gioca gratis a Palline Colorate: allinea cinque palline dello stesso colore su un tabellone 9×9. Ogni colore ha il suo simbolo. Regole, esempi e consigli.",
         "h1": "Palline colorate",
         "translation": "todo"
       },
       "pl": {
         "slug": "gry/kulki",
         "title": "Kulki – Darmowa Gra Logiczna 9×9 Online | Mindorio",
-        "description": "Zagraj w Kulki (Color Lines) za darmo online. Ustaw pięć kulek jednego koloru w linii na planszy 9×9. Bez pobierania i rejestracji, każdy kolor ma swój symbol.",
+        "description": "Zagraj w Kulki (Color Lines) za darmo: ustaw pięć kulek jednego koloru w linii na planszy 9×9. Każdy kolor ma swój symbol. Zasady, przykład i porady.",
         "h1": "Kulki",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "jogos/bolinhas-coloridas",
         "title": "Bolinhas Coloridas – Jogo Grátis 9×9 Online | Mindorio",
-        "description": "Jogue Bolinhas Coloridas (Color Lines) grátis online. Alinhe cinco bolinhas da mesma cor num tabuleiro 9×9. Sem download nem cadastro, cada cor tem seu símbolo.",
+        "description": "Jogue Bolinhas Coloridas (Color Lines) grátis: alinhe cinco da mesma cor em um tabuleiro 9×9. Cada cor tem seu símbolo. Regras, exemplo e dicas.",
         "h1": "Bolinhas coloridas",
         "translation": "todo"
       }
@@ -535,20 +535,20 @@
       "en": {
         "slug": "games/sudoku",
         "title": "Sudoku Online Free – Play Classic Sudoku | Mindorio",
-        "description": "Play free online Sudoku with pencil notes, hints and a mistake counter. Medium puzzles with one solution, no download or sign-up needed.",
+        "description": "Play free online sudoku with notes, hints and a mistake counter. Medium puzzles with one solution, plus the rules, an example and two solving methods.",
         "h1": "Sudoku"
       },
       "tr": {
         "slug": "oyunlar/sudoku",
         "title": "Sudoku Oyna – Ücretsiz Online Sudoku | Mindorio",
-        "description": "Ücretsiz online sudoku oyna. Not alma, ipucu ve hata sayacı var. Her bulmacanın tek çözümü var, indirme ya da üyelik gerekmez.",
+        "description": "Ücretsiz sudoku oyna: notlar, ipucu ve hata sayacıyla orta seviye bulmacalar, hepsi tek çözümlü. Kurallar, küçük bir örnek ve iki çözüm yöntemi.",
         "h1": "Sudoku Oyna",
         "translation": "todo"
       },
       "it": {
         "slug": "giochi/sudoku-online",
         "title": "Sudoku Online Gratis – Gioca a Sudoku | Mindorio",
-        "description": "Gioca a sudoku online gratis, con note a matita, suggerimenti e contatore degli errori. Puzzle medi con una sola soluzione, senza download.",
+        "description": "Gioca a sudoku online gratis con note, suggerimenti e conteggio degli errori. Schemi medi con una sola soluzione, regole, un esempio e due metodi.",
         "h1": "Sudoku online",
         "translation": "todo"
       },
@@ -562,7 +562,7 @@
       "pt-br": {
         "slug": "jogos/sudoku-online",
         "title": "Sudoku Online Grátis – Jogue Sudoku Agora | Mindorio",
-        "description": "Jogue sudoku online grátis, com notas a lápis, dicas e contador de erros. Puzzles médios com uma única solução, sem download nem cadastro.",
+        "description": "Jogue sudoku online grátis, com notas, dicas e contador de erros. Jogos médios com uma única solução, mais regras, um exemplo e dois métodos.",
         "h1": "Sudoku online",
         "translation": "todo"
       }
@@ -591,14 +591,14 @@
       "tr": {
         "slug": "oyunlar/sudoku-kolay",
         "title": "Kolay Sudoku – Yeni Başlayanlar İçin Online | Mindorio",
-        "description": "Kolay sudoku bulmacalarını ücretsiz online çöz. Yeni başlayanlar için çok ipucu içeren, tek çözümlü bulmacalar. Hemen oynamaya başla.",
+        "description": "Kolay sudoku çöz: 42–43 rakamı hazır, tek çözümlü bulmacalar. Yeni başlayanlar için kurallar, adım adım bir örnek ve sık yapılan hatalar.",
         "h1": "Kolay Sudoku",
         "translation": "todo"
       },
       "it": {
         "slug": "giochi/sudoku-facile",
         "title": "Sudoku Facile Online Gratis – Per Principianti | Mindorio",
-        "description": "Gioca a sudoku facile online gratis. Puzzle con molti numeri dati e una sola soluzione, ideali per iniziare. Nessuna registrazione richiesta.",
+        "description": "Sudoku facile online gratis: 42 o 43 numeri già scritti e una sola soluzione. Regole, un esempio passo per passo e gli errori di chi comincia.",
         "h1": "Sudoku facile",
         "translation": "todo"
       }
@@ -624,21 +624,21 @@
       "tr": {
         "slug": "oyunlar/sudoku-zor",
         "title": "Zor Sudoku – İleri Seviye Online Bulmacalar | Mindorio",
-        "description": "Zor sudoku bulmacalarını ücretsiz online çöz. Daha az ipucu içeren ve ileri teknikler gerektiren, tek çözümlü bulmacalar.",
+        "description": "Zor sudoku bulmacalarını ücretsiz çöz. Az rakam, tek çözüm ve işaret eden adaylar: yöntemi örnekle öğren, notlarını doğru kullan, takılma.",
         "h1": "Zor Sudoku",
         "translation": "todo"
       },
       "it": {
         "slug": "giochi/sudoku-difficile",
         "title": "Sudoku Difficile Online Gratis – Puzzle Avanzati | Mindorio",
-        "description": "Gioca a sudoku difficile online gratis. Puzzle con meno numeri dati, che richiedono tecniche avanzate e hanno una sola soluzione.",
+        "description": "Sudoku difficile online gratis: pochi numeri e una sola soluzione. Impara con un esempio la coppia che punta e come usare bene le note.",
         "h1": "Sudoku difficile",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "jogos/sudoku-dificil",
         "title": "Sudoku Difícil Online Grátis – Puzzles Avançados | Mindorio",
-        "description": "Jogue sudoku difícil online grátis. Puzzles com menos números dados, que pedem técnicas avançadas e têm uma única solução.",
+        "description": "Sudoku difícil online grátis: poucos números e uma única solução. Aprenda com um exemplo o par apontador e como usar bem as suas notas.",
         "h1": "Sudoku difícil",
         "translation": "todo"
       }
@@ -665,7 +665,7 @@
       "en": {
         "slug": "games/evil-sudoku",
         "title": "Evil Sudoku – The Hardest Puzzles Online Free | Mindorio",
-        "description": "Play evil sudoku free online: the hardest puzzles on Mindorio, with few clues and advanced techniques. Each one has a single solution.",
+        "description": "Play evil sudoku free online, our hardest level. See how the Y-Wing, colouring and the unique rectangle work. Every puzzle has a single solution.",
         "h1": "Evil Sudoku"
       }
     },
@@ -689,7 +689,7 @@
       "en": {
         "slug": "games/expert-sudoku",
         "title": "Expert Sudoku – Advanced Puzzles Online Free | Mindorio",
-        "description": "Play expert sudoku free online. Advanced puzzles that need hidden singles, pairs and other techniques. Each has one solution.",
+        "description": "Play expert sudoku free online. Learn the hidden pair and the X-Wing with worked examples, then use them on 100 puzzles, each with one solution.",
         "h1": "Expert Sudoku"
       }
     },
@@ -873,7 +873,7 @@
       "en": {
         "slug": "games/word-search-for-adults",
         "title": "Word Search for Adults – Extra Large Letters | Mindorio",
-        "description": "A word search for adults with extra large letters: 10 words, 10 everyday themes and nothing written backwards. Play free online or print it with the answers.",
+        "description": "A word search for adults with extra large letters: 10 words, 10 everyday themes, nothing written backwards. Play free online or print it with answers.",
         "h1": "Word Search for Adults"
       }
     },
@@ -944,13 +944,13 @@
     "locales": {
       "en": {
         "slug": "games/typing-test",
-        "title": "Typing Test – Check Your WPM Free in 1, 3 or 5 Minutes | Mindorio",
+        "title": "Typing Test – Check Your WPM Free in 1, 3 or 5 Minutes",
         "description": "Free typing test with 1, 3 and 5 minutes. See your WPM, accuracy and weak keys. Everyday texts or common words, on a computer or phone.",
         "h1": "Typing Test"
       },
       "tr": {
         "slug": "oyunlar/klavye-hiz-testi",
-        "title": "Klavye Hız Testi – Dakikada Kaç Kelime Yazıyorsun? | Mindorio",
+        "title": "Klavye Hız Testi – Dakikada Kaç Kelime Yazıyorsun?",
         "description": "Ücretsiz klavye hız testi: 1, 3 veya 5 dakika. Dakikadaki kelime sayını, doğruluğunu ve zayıf tuşlarını gör. Q ve F klavye desteklenir.",
         "h1": "Klavye Hız Testi",
         "translation": "todo"
@@ -971,7 +971,7 @@
       },
       "pt-br": {
         "slug": "jogos/teste-de-digitacao",
-        "title": "Teste de Digitação Online Grátis – 1, 3 ou 5 Minutos | Mindorio",
+        "title": "Teste de Digitação Online Grátis – 1, 3 ou 5 Minutos",
         "description": "Teste de digitação grátis de 1, 3 ou 5 minutos. Veja palavras por minuto, precisão e teclas fracas. Com acentos, no computador e no celular.",
         "h1": "Teste de Digitação",
         "translation": "todo"
@@ -999,7 +999,7 @@
     "locales": {
       "tr": {
         "slug": "oyunlar/10-parmak-klavye",
-        "title": "10 Parmak Klavye Dersleri – Q ve F Klavye, Ücretsiz | Mindorio",
+        "title": "10 Parmak Klavye Dersleri – Q ve F Klavye, Ücretsiz",
         "description": "10 parmak klavye öğren: Q ve F klavye için 4 ders, 20 kısa alıştırma. Temel sıra, üst sıra, alt sıra ve bütün harfler. İlerlemen saklanır.",
         "h1": "10 Parmak Klavye",
         "translation": "todo"
@@ -1023,34 +1023,34 @@
     "locales": {
       "en": {
         "slug": "quiz/riddles",
-        "title": "Riddles with Answers – Play Free Online Riddle Game | Mindorio",
+        "title": "Riddles with Answers – Play Free Online Riddle Game",
         "description": "Solve free riddles with answers across 200 levels, from easy to tricky. Includes a riddle of the day. Play online, no sign-up or download needed.",
         "h1": "Riddles with answers"
       },
       "tr": {
         "slug": "bilmeceler/bilmece-oyunu",
-        "title": "Cevaplı Bilmeceler – Ücretsiz Online Bilmece Oyunu | Mindorio",
+        "title": "Cevaplı Bilmeceler – Ücretsiz Online Bilmece Oyunu",
         "description": "200 seviyede kolaydan zora cevaplı ücretsiz bilmeceleri çöz. Günün bilmecesi de var. Online oyna, üyelik veya indirme gerekmez.",
         "h1": "Cevaplı bilmeceler",
         "translation": "todo"
       },
       "it": {
         "slug": "indovinelli/indovinelli-con-risposta",
-        "title": "Indovinelli con Risposta – Gioco di Indovinelli Gratis | Mindorio",
-        "description": "Risolvi indovinelli gratuiti con risposta in 200 livelli, dai più facili ai più insidiosi. C’è anche l’indovinello del giorno. Gioca online, senza registrazione.",
+        "title": "Indovinelli con Risposta – Gioco di Indovinelli Gratis",
+        "description": "Risolvi indovinelli gratuiti con risposta in 200 livelli, dai più facili ai più insidiosi. C’è anche l’indovinello del giorno. Senza registrazione.",
         "h1": "Indovinelli con risposta",
         "translation": "todo"
       },
       "pl": {
         "slug": "zagadki/zagadki-logiczne",
-        "title": "Zagadki z Odpowiedziami – Darmowa Gra w Zagadki Online | Mindorio",
+        "title": "Zagadki z Odpowiedziami – Darmowa Gra w Zagadki Online",
         "description": "Rozwiązuj darmowe zagadki z odpowiedziami na 200 poziomach, od łatwych po podchwytliwe. Jest też zagadka dnia. Graj online, bez rejestracji.",
         "h1": "Zagadki z odpowiedziami",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "charadas/charadas-com-respostas",
-        "title": "Charadas com Respostas – Jogo de Charadas Grátis Online | Mindorio",
+        "title": "Charadas com Respostas – Jogo de Charadas Grátis Online",
         "description": "Resolva charadas grátis com respostas em 200 níveis, das fáceis às mais traiçoeiras. Tem também a charada do dia. Jogue online, sem cadastro.",
         "h1": "Charadas com respostas",
         "translation": "todo"
@@ -1084,28 +1084,28 @@
       },
       "tr": {
         "slug": "zeka-testi/hizli-zeka-testi",
-        "title": "Hızlı Zeka Testi – Ücretsiz 5 Dakikalık IQ Tarzı Test | Mindorio",
+        "title": "Hızlı Zeka Testi – Ücretsiz 5 Dakikalık IQ Tarzı Test",
         "description": "Hızlı zeka testini çöz: yaklaşık 5 dakikalık mantık, sayı ve örüntü soruları ve anında, ücretsiz sonuç. E-posta yok, ödeme yok, hesap yok.",
         "h1": "Hızlı zeka testi",
         "translation": "todo"
       },
       "it": {
         "slug": "test-qi/test-qi-rapido",
-        "title": "Test QI Rapido – Test Gratuito in Stile QI da 5 Minuti | Mindorio",
+        "title": "Test QI Rapido – Test Gratuito in Stile QI da 5 Minuti",
         "description": "Fai il test del QI rapido: circa 5 minuti di domande di logica, numeri e schemi con risultato immediato e gratuito. Nessuna email, nessun pagamento.",
         "h1": "Test del QI rapido",
         "translation": "todo"
       },
       "pl": {
         "slug": "test-iq/szybki-test-iq",
-        "title": "Szybki Test IQ – Darmowy Test w Stylu IQ na 5 Minut | Mindorio",
+        "title": "Szybki Test IQ – Darmowy Test w Stylu IQ na 5 Minut",
         "description": "Zrób szybki test IQ: około 5 minut pytań logicznych, liczbowych i na wzory, z natychmiastowym darmowym wynikiem. Bez e-maila i płatności.",
         "h1": "Szybki test IQ",
         "translation": "todo"
       },
       "pt-br": {
         "slug": "teste-de-qi/teste-de-qi-rapido",
-        "title": "Teste de QI Rápido – Teste Grátis Estilo QI de 5 Minutos | Mindorio",
+        "title": "Teste de QI Rápido – Teste Grátis Estilo QI de 5 Minutos",
         "description": "Faça o teste de QI rápido: cerca de 5 minutos de perguntas de lógica, números e padrões, com resultado imediato e grátis. Sem e-mail e sem pagamento.",
         "h1": "Teste de QI rápido",
         "translation": "todo"

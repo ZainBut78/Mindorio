@@ -15,6 +15,31 @@
         "paragraphs": [
           "Deixe o tabuleiro aberto: é mais fácil formar linhas quando o caminho até uma cor está livre. Não espere a linha perfeita; um pequeno movimento que prepara uma sequência de quatro costuma render mais. Use a Dica quando travar."
         ]
+      },
+      {
+        "h2": "Uma jogada, passo a passo",
+        "paragraphs": [
+          "Na quarta linha há bolinhas azuis nas colunas 2, 3, 5 e 6, e a coluna 4 está vazia. Uma quinta bolinha azul está no canto inferior direito. Se o caminho estiver livre, leve-a até o espaço vazio: a linha se completa, você ganha cinco pontos e nenhuma bolinha nova aparece.",
+          "Se o caminho estiver fechado, descubra qual bolinha atrapalha. Se der para colocá-la ao lado de outra da mesma cor, uma jogada resolve duas coisas."
+        ]
+      },
+      {
+        "h2": "Como os pontos são contados",
+        "paragraphs": [
+          "Cada bolinha que sai vale um ponto, então uma linha de seis dá seis. Duas linhas de cinco que se cruzam na mesma bolinha tiram nove de uma vez, e você soma nove pontos."
+        ]
+      },
+      {
+        "h2": "Dois jeitos de ganhar espaço",
+        "paragraphs": [
+          "Deixe um lado do tabuleiro vazio, como uma rua, e junte as bolinhas do outro. E, antes de jogar, veja as três próximas cores. Se vem verde e você já tem quatro verdes em fila, não feche a quinta casa: ninguém sabe onde a bolinha vai cair, mas pode ser bem ali."
+        ]
+      },
+      {
+        "h2": "Erros que encurtam o jogo",
+        "paragraphs": [
+          "O tabuleiro tem 81 casas e começa com cinco bolinhas. Cada jogada sem linha traz mais três, e depois de umas 25 jogadas assim não há mais lugar. O erro mais caro é largar uma bolinha no meio de uma área livre, onde ela fecha mais caminhos. Outro é tentar juntar as sete cores ao mesmo tempo. Escolha duas ou três."
+        ]
       }
     ],
     "faq": [
@@ -29,60 +54,134 @@
       {
         "q": "Dá para jogar sem mouse?",
         "a": "Sim. Use as setas para mover o cursor e Enter ou Espaço para escolher uma bolinha e movê-la."
+      },
+      {
+        "q": "O que faz o botão Dica?",
+        "a": "Mostra a jogada que forma a maior sequência naquele momento. Quem move a bolinha é você."
       }
     ]
   },
   "game-sudoku": {
-    "lead": "Sudoku é um quebra-cabeça de números numa grade 9×9. Preencha cada linha, coluna e quadrado 3×3 com os números de 1 a 9, usando cada número uma vez só. Este tabuleiro de nível médio tem uma única solução.",
+    "lead": "Sudoku é um quebra-cabeça de números em uma grade 9×9, mas você não faz nenhuma conta. Só precisa descobrir qual número pode ficar em cada casa. Os jogos desta página são de nível médio e têm sempre uma única solução.",
     "sections": [
       {
         "h2": "Como jogar sudoku",
         "paragraphs": [
-          "Escolha uma casa e depois um número. Cada linha, coluna e quadrado precisa ter todos os números de 1 a 9, uma vez cada. Um número colocado na casa errada aparece em vermelho e conta como erro."
+          "A grade tem nove linhas, nove colunas e nove quadrados de 3×3 casas. Em cada um deles devem aparecer todos os números de 1 a 9, uma vez só. Os números que já estão lá no começo não mudam. Você preenche o resto.",
+          "Escolha uma casa vazia e toque em um número, ou digite no teclado. A linha, a coluna e o quadrado dessa casa ficam destacados, e você vê logo o que importa. Um número no lugar errado fica vermelho e entra na conta dos erros, mas o jogo continua."
         ]
       },
       {
-        "h2": "Notas e dicas",
+        "h2": "Um pequeno exemplo",
         "paragraphs": [
-          "Ligue as notas para escrever pequenas possibilidades numa casa vazia. Ao colocar um número, ele sai das notas da sua linha, coluna e quadrado. A dica preenche uma casa certa quando você trava."
+          "Pegue uma casa vazia. Na linha dela já estão 1, 4 e 7. Na coluna estão 2 e 9, e no quadrado, 3, 5 e 6. Oito números estão fora, e sobra apenas o 8. A casa está resolvida, sem nenhum chute."
+        ]
+      },
+      {
+        "h2": "Dois métodos para o nível médio",
+        "paragraphs": [
+          "Siga um número. Imagine que o quadrado do canto superior esquerdo ainda não tem o 5, mas a primeira e a segunda linha já têm um 5 mais à direita. Então o 5 desse quadrado só pode ficar na terceira linha. Se duas das três casas ali estiverem ocupadas, você achou o lugar.",
+          "Investigue uma casa. Foi o que fizemos no exemplo: olhe para uma casa só e risque todos os números que ela enxerga. Comece onde uma linha quase cheia cruza com uma coluna quase cheia. Se sobrarem dois ou três números, anote e volte depois."
+        ]
+      },
+      {
+        "h2": "Notas, Dica e Desfazer",
+        "paragraphs": [
+          "O botão Notas, ou a tecla N, permite escrever números pequenos em uma casa. Quando você coloca o número certo, o jogo o retira das notas da mesma linha, coluna e quadrado. A Dica preenche uma casa com o número correto, e Desfazer volta um passo."
+        ]
+      },
+      {
+        "h2": "Erros comuns",
+        "paragraphs": [
+          "Muita gente confere a linha e a coluna e esquece o quadrado. Outros veem duas opções e simplesmente testam uma, o que dá errado metade das vezes. Também é fácil ficar tempo demais no mesmo canto. Quando nada anda, troque de número e vá para o outro lado da grade."
+        ]
+      },
+      {
+        "h2": "O que significa “médio” aqui",
+        "paragraphs": [
+          "Você começa com 34 números, então 47 casas ficam por sua conta. Seguir os números resolve quase todos os jogos, mas o próximo passo raramente aparece à primeira vista: é preciso procurar quadrado por quadrado. Se já faz isso sem pensar, tente o Sudoku difícil. Se prefere somas, experimente o Killer Sudoku."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Existe só uma solução?",
-        "a": "Sim. Cada quebra-cabeça desta página foi conferido e tem uma única resposta."
+        "q": "Existe mesmo só uma solução?",
+        "a": "Sim. Um computador resolveu cada jogo e confirmou que não há uma segunda resposta."
       },
       {
-        "q": "Preciso me cadastrar?",
-        "a": "Não. O jogo roda no navegador e guarda sua partida neste aparelho."
+        "q": "Preciso ser bom em matemática?",
+        "a": "Não. Os números são apenas nove sinais diferentes. Com letras, o jogo seria igual."
+      },
+      {
+        "q": "O que é o sudoku do dia?",
+        "a": "O botão Diário dá o mesmo jogo para todo mundo naquele dia, e você pode comparar tempo e erros com um amigo."
+      },
+      {
+        "q": "Posso parar e continuar depois?",
+        "a": "Sim. A grade é salva neste aparelho a cada passo, e você não precisa de conta."
       }
     ]
   },
   "game-sudoku-hard": {
-    "lead": "Sudoku difícil tem menos dicas e pede técnicas mais avançadas. Para resolvê-lo, é preciso acompanhar as possibilidades com cuidado. Cada quebra-cabeça tem uma única solução.",
+    "lead": "O sudoku difícil começa quando olhar uma casa por vez já não basta. Aqui você liga duas regiões e prova onde um número não pode ficar. As regras são as de sempre; o que muda é a atenção que cada passo exige.",
     "sections": [
       {
-        "h2": "O que deixa um quebra-cabeça difícil",
+        "h2": "As regras em poucas palavras",
         "paragraphs": [
-          "Em tabuleiros difíceis, um número único nem sempre basta. Às vezes é preciso ver padrões, como duas casas de uma linha com as mesmas duas possibilidades."
+          "Cada linha, cada coluna e cada quadrado contém os nove números. Neste nível também existe um único resultado, e a lógica leva até ele. Vermelho quer dizer número errado: Desfazer tira o número da casa, mas o contador de erros não esquece."
         ]
       },
       {
-        "h2": "Dicas de estratégia",
+        "h2": "Exemplo: duas casas limpam uma linha",
         "paragraphs": [
-          "Atualize as notas com frequência e confira quadrado por quadrado. Use a dica quando travar, mas tente antes sozinho."
+          "Você olha para o quadrado do meio, no alto, e procura o 4. Ele só cabe em duas casas, e as duas estão na segunda linha. Você não sabe qual é a certa, mas sabe uma coisa: o 4 desse quadrado vai ficar na segunda linha.",
+          "Logo, nos outros quadrados, o 4 não pode ficar nessa linha. À direita havia uma casa com as notas 4 e 9. Sem o 4, resta o 9, e a casa está resolvida. Um número que você ainda nem escreveu acabou revelando outro."
+        ]
+      },
+      {
+        "h2": "Candidatos que apontam, e o caminho inverso",
+        "paragraphs": [
+          "O método do exemplo se chama “par apontador”. Se todas as posições possíveis de um número em um quadrado caem na mesma linha ou coluna, apague esse número do resto dela. Essa é a chave de quase todo jogo difícil.",
+          "O caminho inverso também funciona. Se em uma linha o 6 só cabe em casas de um mesmo quadrado, o 6 desse quadrado está ali. Tire o 6 das notas das outras duas linhas do quadrado.",
+          "E há um atalho: quando duas casas da mesma região têm somente as notas 2 e 7, esses dois números já têm dono. Não precisa procurá-los no resto da região."
+        ]
+      },
+      {
+        "h2": "Como tirar proveito das notas",
+        "paragraphs": [
+          "Primeiro coloque os números que você acha só de olhar. Depois anote todos os candidatos nas casas que sobraram. A cada número certo, o jogo limpa as notas vizinhas. Já os candidatos que você descarta pelo raciocínio, quem apaga é você."
+        ]
+      },
+      {
+        "h2": "Erros que custam tempo",
+        "paragraphs": [
+          "O mais frequente é uma nota que falta. Basta esquecer um candidato para uma casa parecer resolvida sem estar. Se você travou, confira as notas antes de procurar uma técnica nova.",
+          "O segundo é procurar pares apontadores só nas linhas. Nas colunas eles também existem, mas o olho demora mais para ver."
+        ]
+      },
+      {
+        "h2": "O que esperar deste nível",
+        "paragraphs": [
+          "Os jogos começam com 23 a 30 números, 27 em média. Mas não é isso que define a dificuldade: cada um foi escolhido porque, em pelo menos um momento, você precisa usar a relação entre um quadrado e uma linha ou coluna."
         ]
       }
     ],
     "faq": [
       {
-        "q": "As notas são obrigatórias?",
-        "a": "Não, mas nos tabuleiros difíceis elas ajudam muito."
+        "q": "Quando devo passar do médio para o difícil?",
+        "a": "Quando terminar os jogos médios sem dicas. No começo, usar uma ou duas é normal."
       },
       {
-        "q": "Posso parar e continuar depois?",
-        "a": "Sim. A partida fica salva neste aparelho e você retoma do ponto em que parou."
+        "q": "Qual casa a dica preenche?",
+        "a": "A casa vazia que você selecionou. Escolha primeiro a que mais atrapalha e depois toque em Dica."
+      },
+      {
+        "q": "Dá para resolver sem chutar?",
+        "a": "Dá. O programa que definiu o nível resolveu cada jogo passo a passo, só com lógica."
+      },
+      {
+        "q": "Menos números significa mais difícil?",
+        "a": "Nem sempre. Um jogo com 24 números pode ser mais simples que outro com 29. O que conta é onde eles estão."
       }
     ]
   },
@@ -114,6 +213,18 @@
         "h2": "Como começar",
         "paragraphs": [
           "Ligue as notas e marque as gaiolas que têm só uma combinação possível. Depois, teste a regra do 45 nos quadrados da borda. Quando você coloca um número, ele sai das notas da linha, da coluna, do quadrado e da gaiola. Se travar, escolha uma casa e aperte Dica."
+        ]
+      },
+      {
+        "h2": "Exemplo: uma linha, três gaiolas",
+        "paragraphs": [
+          "Três gaiolas cabem inteiras na primeira linha: duas casas com soma 16, duas com soma 4 e três com soma 11. A primeira fica com 7 e 9, a segunda com 1 e 3. Para a terceira sobram 2, 4, 5, 6 e 8, e só 2, 4 e 5 somam 11. As duas últimas casas são 6 e 8."
+        ]
+      },
+      {
+        "h2": "Cuidado com a ordem",
+        "paragraphs": [
+          "A soma diz quais são os números, não onde cada um fica. São as colunas e os quadrados que mostram o lugar do 9."
         ]
       }
     ],

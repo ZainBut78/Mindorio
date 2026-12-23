@@ -53,3 +53,9 @@ export function otherFamilyGames(current: RouteEntry, locale: Locale): GameLink[
     .filter((entry) => entry.engine?.id !== current.engine?.id)
     .map((entry) => gameLink(entry, locale));
 }
+
+/** Up to five links for the end of a game page: first the same family, then other kinds of games. */
+export function relatedGames(current: RouteEntry, locale: Locale): GameLink[] {
+  const sameFamily = sameFamilyGames(current, locale).slice(0, 3);
+  return [...sameFamily, ...otherFamilyGames(current, locale)].slice(0, 5);
+}

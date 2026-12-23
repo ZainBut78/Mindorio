@@ -441,6 +441,31 @@
         "paragraphs": [
           "Keep the board open. Lines are easiest to make when the path to a colour is clear. Do not wait for a perfect line: a small move that sets up a row of four often scores better. Use Hint when you are stuck."
         ]
+      },
+      {
+        "h2": "One move, step by step",
+        "paragraphs": [
+          "Row four has blue balls in columns 2, 3, 5 and 6, and column 4 is empty. A fifth blue ball stands in the bottom right corner. If there is an open path, move it into the gap. The line is complete, you get five points, and no new balls arrive.",
+          "If the path is blocked, find the ball that blocks it. Can you move that ball next to one of its own colour? Then a single move does two jobs."
+        ]
+      },
+      {
+        "h2": "How points are counted",
+        "paragraphs": [
+          "Each ball that disappears is one point, so a line of six gives six. Two lines of five that cross in the same ball clear nine balls together, for nine points. That makes it worth building a row and a column in one colour."
+        ]
+      },
+      {
+        "h2": "Two ways to keep space",
+        "paragraphs": [
+          "Keep one side of the board free as a road, and collect your balls on the other side. And look at the next three colours before you move. If green is coming and you have four greens in a row, leave the gap open: a new ball may fall into it, although nobody knows where it will land."
+        ]
+      },
+      {
+        "h2": "Mistakes that end the game early",
+        "paragraphs": [
+          "The board has 81 squares and you start with five balls. A move without a line adds three more, so after about 25 such moves there is no room left. The most expensive mistake is a ball in the middle of an open area, where it blocks the most paths. Another one is to collect all seven colours at the same time. Choose two or three."
+        ]
       }
     ],
     "faq": [
@@ -455,90 +480,191 @@
       {
         "q": "Can I play without a mouse?",
         "a": "Yes. Use the arrow keys to move the cursor, then Enter or Space to pick a ball and move it."
+      },
+      {
+        "q": "What does the Hint button do?",
+        "a": "It shows the move that builds the longest run at that moment. You still make the move yourself."
       }
     ]
   },
   "game-sudoku": {
-    "lead": "Sudoku is a number puzzle on a 9×9 grid. Fill every row, column and 3×3 box with the digits 1 to 9, using each digit once. This medium board has a single solution and enough clues to reason your way through.",
+    "lead": "Sudoku is a number puzzle on a 9×9 grid, and you need no arithmetic for it. You only work out which digit can stand where. The boards on this page are medium: enough digits to get going, and enough gaps to make you think.",
     "sections": [
       {
-        "h2": "How to play Sudoku",
+        "h2": "How to play sudoku",
         "paragraphs": [
-          "Pick a square, then press a digit. Each row, column and box must end up with every digit from 1 to 9 exactly once. A digit you place in the wrong square is shown in red and counts as a mistake.",
-          "The square you pick also lights up its row, column and box, so you can see where a digit can still go."
+          "The grid has nine rows, nine columns and nine boxes of 3×3 squares. Each of them must hold every digit from 1 to 9 exactly once. The digits you see at the start stay where they are. You fill the rest.",
+          "Pick an empty square and tap a digit, or type it. The row, column and box of your square light up, so you can see what matters for it. A digit in the wrong square turns red and is counted as a mistake. There is no limit, and the game goes on."
         ]
       },
       {
-        "h2": "Pencil notes and hints",
+        "h2": "A small worked example",
         "paragraphs": [
-          "Turn on notes to write small candidate digits in an empty square. Placing a digit removes that candidate from its row, column and box. Hint fills one correct square when you are stuck."
+          "Take an empty square. Its row already has 1, 4 and 7. Its column has 2 and 9. Its box has 3, 5 and 6. That rules out eight digits, and only 8 is left. The square is 8, and you did not have to guess."
+        ]
+      },
+      {
+        "h2": "Two methods that solve a medium board",
+        "paragraphs": [
+          "Follow a digit. Say the top left box has no 5 yet, but there is a 5 further along in row one and another in row two. The 5 of the top left box must then be in row three. If two of its three squares there are full, you have found the place.",
+          "Question a square. This is the example above: choose one square and cross off every digit it can see. Squares where a full row meets a full column are the best ones to try. If two or three digits remain, write them down as notes and come back later."
+        ]
+      },
+      {
+        "h2": "Notes, Hint and Undo",
+        "paragraphs": [
+          "The Notes button, or the N key, lets you write small digits in a square. When you place a correct digit, the game removes it from the notes in the same row, column and box. Hint fills one square with the right digit. Undo takes back your last step."
+        ]
+      },
+      {
+        "h2": "Common mistakes",
+        "paragraphs": [
+          "Many players check the row and the column and forget the box. Others see two possible digits and simply try one, which costs a mistake half of the time. And it is easy to stare at one corner for too long. When nothing moves, change to another digit and another part of the grid."
+        ]
+      },
+      {
+        "h2": "What medium means here",
+        "paragraphs": [
+          "A medium board starts with 34 digits, so 47 squares are yours. Following digits solves almost every board here, but the next step is rarely visible at first sight, so you search box by box. Questioning a square is often a shortcut. When that feels natural, Expert Sudoku shows you what comes after it. If you prefer sums, try Killer Sudoku."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Is there only one solution?",
-        "a": "Yes. Every puzzle on this page was checked to have exactly one answer."
+        "q": "Does every puzzle have only one solution?",
+        "a": "Yes. A computer solved each one and made sure that there is no second answer."
       },
       {
-        "q": "Do I need to sign up?",
-        "a": "No. The game runs in your browser and saves your place on this device."
+        "q": "Do I have to be good at maths?",
+        "a": "No. The digits are only nine different signs. Letters would work just as well."
+      },
+      {
+        "q": "What is the daily sudoku?",
+        "a": "The Daily button gives everyone the same puzzle on the same day, so you can compare your time and mistakes with a friend."
+      },
+      {
+        "q": "Can I stop and go on later?",
+        "a": "Yes. The board is saved on this device after every step, and you need no account."
       }
     ]
   },
   "game-sudoku-evil": {
-    "lead": "Evil sudoku is the hardest level on Mindorio. These boards have very few starting clues, so most moves need several steps of reasoning before a digit can go anywhere.",
+    "lead": "Evil sudoku is the last step on Mindorio. A board can look calm, with every note written down and every pair already used, and still show no next move. Then you need short chains: if this square is 2, that one must be 9.",
     "sections": [
       {
-        "h2": "Why evil puzzles are hard",
+        "h2": "What you have to know first",
         "paragraphs": [
-          "Evil boards are rated by the techniques they need. Simple singles are rarely enough, and some squares need candidate patterns that you can only see after eliminating others first.",
-          "Every evil puzzle here still has exactly one solution, so careful reasoning always pays off."
+          "No new rule is added: nine digits, once in each row, column and box. If pairs and the X-Wing are new to you, begin with Expert Sudoku, where they are explained."
         ]
       },
       {
-        "h2": "Tips for evil puzzles",
+        "h2": "Worked example: the Y-Wing",
         "paragraphs": [
-          "Use notes from the start, and rebuild them after each placement. Look for hidden singles in boxes first. Use Hint only when a whole area is stuck, because it gives away a square."
+          "You find three squares with two notes each. The middle one, in row five and column five, has 2 and 7. In the same row, column one, there is a square with 2 and 9. In the same column, row one, there is a square with 7 and 9.",
+          "Now ask what the middle square can be. If it is 2, the square in its row becomes 9. If it is 7, the square in its column becomes 9. One of the two is a 9 in either case. The square in row one, column one sees both of them, so it can never be 9. Delete that note."
+        ]
+      },
+      {
+        "h2": "Colour one digit",
+        "paragraphs": [
+          "Choose a digit that has exactly two possible places in several rows, columns or boxes. Mark one place as blue and its partner as green. The partner of a green place is blue again, and so on along the chain.",
+          "All blue places are right, or all green ones are. If two blue places share a row, blue is impossible and every green place is true. And any other square that sees both a blue and a green place loses the digit. Players also know short chains of this kind as Skyscraper and Two-String Kite."
+        ]
+      },
+      {
+        "h2": "Use the single solution",
+        "paragraphs": [
+          "Suppose four squares form a rectangle in two rows, two columns and two boxes, and three of them hold only 3 and 8. If the fourth held only 3 and 8 as well, you could swap the digits and get a second solution. Our boards have one solution, so the fourth square must be one of its other notes."
+        ]
+      },
+      {
+        "h2": "Mistakes that cost an hour",
+        "paragraphs": [
+          "Do not begin with chains. Even evil boards contain simple moves, and they come back each time a digit falls. Check for singles after every deletion that leaves a square with one note.",
+          "Do not follow a chain through a square with three notes as if it had two. And do not try a digit just to see what happens: a red digit tells you the answer, but not the reason."
+        ]
+      },
+      {
+        "h2": "How we choose evil boards",
+        "paragraphs": [
+          "The grids start with 22 to 28 digits, a little fewer on average than the expert ones. The number is not the point, though. Each was rated by a program that had to use a wing, a colouring or a rectangle like the ones above to finish."
         ]
       }
     ],
     "faq": [
       {
-        "q": "How is evil different from expert?",
-        "a": "Evil puzzles start with fewer clues and need harder techniques on average."
+        "q": "Can evil sudoku be solved without guessing?",
+        "a": "Yes. The rating program solves every grid with named techniques only, one step at a time."
       },
       {
-        "q": "Can I still use notes and hints?",
-        "a": "Yes. Notes and hints work the same way on every sudoku level."
+        "q": "How long does one take?",
+        "a": "That varies a lot, and there is no need to finish in one sitting. Your board waits on this device, and Pause stops the clock."
+      },
+      {
+        "q": "Which note should I look at first?",
+        "a": "Squares with exactly two notes. Wings and rectangles are built from them, and chains are shortest there."
+      },
+      {
+        "q": "Does the hint explain the step?",
+        "a": "No, it fills in the correct digit of a square. The search for the reason is left to you."
       }
     ]
   },
   "game-sudoku-expert": {
-    "lead": "Expert sudoku sits between hard and evil. The boards need advanced techniques such as pairs and hidden pairs, so plain scanning for single digits will not finish them.",
+    "lead": "Expert sudoku is for players who fill in their notes without thinking about it and still get stuck. Looking for one free square is no longer enough. You need patterns in which two, three or four squares work together.",
     "sections": [
       {
-        "h2": "What makes an expert puzzle",
+        "h2": "The same rules, a longer way",
         "paragraphs": [
-          "Expert puzzles are rated by the hardest technique they need. Those techniques narrow the candidates in a row, column or box until a digit is forced.",
-          "Each puzzle has one solution and was checked before it went into the game."
+          "Rows, columns and boxes still hold the digits 1 to 9 once each, and each expert board still has one answer. What changes is how you get there. For long stretches you will not write a digit at all. You will only remove candidates, the small digits in your notes, until something gives way."
         ]
       },
       {
-        "h2": "How to get better at expert sudoku",
+        "h2": "Worked example: a hidden pair",
         "paragraphs": [
-          "Keep notes accurate, and look for naked and hidden pairs. When you are stuck, step back and scan one house at a time instead of guessing."
+          "You study the middle box. Its notes are crowded: one square shows 1, 3, 6 and 8, another shows 1, 4, 6 and 9. Then you notice that 1 and 6 appear in these two squares and nowhere else in the box.",
+          "Two digits need two squares, so 1 and 6 must live here. Everything else in the two squares can go: 3 and 8 from the first, 4 and 9 from the second. The second square gave up its 4. If only one other square in the box can still take a 4, you may write it there."
+        ]
+      },
+      {
+        "h2": "The X-Wing",
+        "paragraphs": [
+          "Look at one digit across the whole grid, for example 7. In row two it fits only in columns three and eight. In row six it also fits only in columns three and eight. The 7s of these rows must then stand in opposite corners of a rectangle.",
+          "You cannot tell which corners, but both columns now have their 7. So you may delete 7 from every other square in columns three and eight. The pattern works the other way too, with two columns that point at the same two rows. With three rows and three columns it is called a Swordfish."
+        ]
+      },
+      {
+        "h2": "An order that saves time",
+        "paragraphs": [
+          "First place all singles. Then write complete notes for the whole grid. Next, check every box and line for pairs and triples. Only after that, go through the digits from 1 to 9 and look for X-Wings. Whenever you place a digit, go back to the first step, because the easy moves are often back."
+        ]
+      },
+      {
+        "h2": "Where experts go wrong",
+        "paragraphs": [
+          "The classic slip is to mix up hidden and naked pairs. A naked pair is two squares with the same two notes and no others: it clears the rest of the region. A hidden pair has extra notes, and it clears its own two squares.",
+          "The other trap is old notes. If you removed a candidate for a wrong reason, every later step is built on it. When the red digits begin, use Undo and look for the first bad step instead of the last one."
+        ]
+      },
+      {
+        "h2": "What makes a board expert",
+        "paragraphs": [
+          "These grids begin with 23 to 27 digits. Our rating program solved each of them and needed at least one pattern: a pair, a group of three, an X-Wing or a Swordfish. Most of them need a hidden pair."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Are expert puzzles harder than hard ones?",
-        "a": "Yes. They need more advanced techniques, though the rules stay the same."
+        "q": "How is expert different from evil?",
+        "a": "Here one pattern usually looks at one digit or one region. Evil boards also ask for chains that connect squares in different parts of the grid."
       },
       {
-        "q": "Can I undo a wrong digit?",
-        "a": "Yes. Erase the square, or press Undo to take back the last move."
+        "q": "Is it cheating to use Hint?",
+        "a": "No. Select the square you cannot explain, press Hint, and then work out why that digit is right. It is a good way to learn."
+      },
+      {
+        "q": "How many expert puzzles are there?",
+        "a": "There are 100 grids. Their digits are renamed for each game, so a grid that returns does not look the same."
       }
     ]
   },
@@ -570,6 +696,18 @@
         "h2": "A good way to start",
         "paragraphs": [
           "Turn on notes and mark the cages with only one possible combination. Then use the rule of 45 on the boxes at the edge. When you place a digit, it is removed from the notes in its row, column, box and cage. If you are stuck, select a cell and press Hint to fill it."
+        ]
+      },
+      {
+        "h2": "Worked example: one row, three cages",
+        "paragraphs": [
+          "Three cages lie completely in row one. Two cells make 16, two cells make 4, and three cells make 11. The first cage takes 7 and 9, the second 1 and 3. The third must choose from 2, 4, 5, 6 and 8, and only 2, 4 and 5 add up to 11. The last two cells of the row are 6 and 8."
+        ]
+      },
+      {
+        "h2": "Easy to get wrong",
+        "paragraphs": [
+          "A sum tells you the digits, not their order. In the cage of 16, only the columns and boxes decide where the 9 goes."
         ]
       }
     ],

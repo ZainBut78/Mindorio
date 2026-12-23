@@ -34,6 +34,18 @@ test('no page says TODO or "coming soon"', async ({ request }) => {
   }
 });
 
+test('every game page links to 3 to 5 other games below its text', async ({ request }) => {
+  for (const { entry, locale } of allRoutes.filter((route) => route.entry.type === 'game')) {
+    const url = pathOf(entry, locale);
+    const html = await (await request.get(url)).text();
+    const block = /<nav aria-labelledby="related-games".*?<\/nav>/s.exec(html)?.[0] ?? '';
+    const links = [...block.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    expect(links.length, url).toBeGreaterThanOrEqual(3);
+    expect(links.length, url).toBeLessThanOrEqual(5);
+    expect(new Set([...links, url]).size, url).toBe(links.length + 1);
+  }
+});
+
 test('no English text on a page in another language', async ({ request }) => {
   const english = sentencesOf('en');
   expect(english.length).toBeGreaterThan(300);

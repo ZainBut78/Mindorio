@@ -15,6 +15,31 @@
         "paragraphs": [
           "Tieni il tabellone libero. È più facile fare linee quando il percorso verso un colore è sgombro. Non aspettare la linea perfetta: una piccola mossa che prepara una fila di quattro spesso dà più punti. Usa il suggerimento quando sei bloccato."
         ]
+      },
+      {
+        "h2": "Una mossa, passo per passo",
+        "paragraphs": [
+          "Nella quarta riga ci sono palline blu nelle colonne 2, 3, 5 e 6, e la colonna 4 è vuota. Una quinta pallina blu è nell’angolo in basso a destra. Se la strada è libera, portala nel vuoto: la linea è completa, prendi cinque punti e non arrivano palline nuove.",
+          "Se la strada è chiusa, cerca la pallina che la blocca. Se riesci a spostarla vicino a una del suo colore, con una mossa fai due lavori."
+        ]
+      },
+      {
+        "h2": "Come si contano i punti",
+        "paragraphs": [
+          "Ogni pallina eliminata vale un punto, quindi una linea di sei ne dà sei. Due linee da cinque che si incrociano nella stessa pallina ne tolgono nove insieme, per nove punti."
+        ]
+      },
+      {
+        "h2": "Due modi per avere spazio",
+        "paragraphs": [
+          "Lascia libero un lato del tabellone, come una strada, e raccogli le palline dall’altra parte. E prima di muovere guarda i tre colori in arrivo. Se arriva il verde e hai quattro verdi in fila, lascia aperto il quinto posto: nessuno sa dove cadrà la pallina, ma potrebbe finire proprio lì."
+        ]
+      },
+      {
+        "h2": "Gli errori che chiudono la partita",
+        "paragraphs": [
+          "Le caselle sono 81 e si parte con cinque palline. Ogni mossa senza linea ne aggiunge tre: dopo circa 25 mosse così, il posto è finito. L’errore più caro è lasciare una pallina in mezzo a una zona libera, dove chiude più strade. Un altro è raccogliere tutti e sette i colori insieme: scegline due o tre."
+        ]
       }
     ],
     "faq": [
@@ -29,87 +54,191 @@
       {
         "q": "Posso giocare senza mouse?",
         "a": "Sì. Usa le frecce per muovere il cursore, poi Invio o Spazio per scegliere una pallina e spostarla."
+      },
+      {
+        "q": "Che cosa fa il pulsante Suggerimento?",
+        "a": "Mostra la mossa che in quel momento crea la fila più lunga. A spostare la pallina sei sempre tu."
       }
     ]
   },
   "game-sudoku": {
-    "lead": "Il sudoku è un puzzle di numeri su una griglia 9×9. Riempi ogni riga, colonna e riquadro 3×3 con le cifre da 1 a 9, usando ogni cifra una sola volta. Questo tabellone di livello medio ha una sola soluzione.",
+    "lead": "Il sudoku è un rompicapo di numeri su una griglia 9×9, ma non devi fare calcoli. Devi solo capire quale cifra può stare in quale casella. Gli schemi di questa pagina sono di livello medio e hanno tutti una sola soluzione.",
     "sections": [
       {
         "h2": "Come si gioca a sudoku",
         "paragraphs": [
-          "Scegli una casella, poi premi una cifra. Ogni riga, colonna e riquadro deve contenere tutte le cifre da 1 a 9 una sola volta. Una cifra messa nella casella sbagliata appare in rosso e conta come errore."
+          "La griglia ha nove righe, nove colonne e nove riquadri di 3×3 caselle. In ognuno devono comparire tutte le cifre da 1 a 9, una volta sola. I numeri che vedi all’inizio non cambiano: tu riempi le altre caselle.",
+          "Scegli una casella vuota e tocca una cifra, oppure scrivila con la tastiera. Riga, colonna e riquadro si illuminano, così vedi subito che cosa conta. Una cifra nel posto sbagliato diventa rossa e si aggiunge agli errori, ma la partita continua."
         ]
       },
       {
-        "h2": "Note e suggerimenti",
+        "h2": "Un piccolo esempio",
         "paragraphs": [
-          "Attiva le note per scrivere piccoli candidati in una casella vuota. Quando inserisci una cifra, viene tolta dalle note della sua riga, colonna e riquadro. Il suggerimento riempie una casella corretta se sei bloccato."
+          "Prendi una casella vuota. Nella sua riga ci sono già 1, 4 e 7. Nella colonna ci sono 2 e 9, nel riquadro 3, 5 e 6. Otto cifre sono escluse e rimane soltanto l’8. La casella è risolta, senza tirare a indovinare."
+        ]
+      },
+      {
+        "h2": "Due metodi per il livello medio",
+        "paragraphs": [
+          "Segui una cifra. Il riquadro in alto a sinistra non ha ancora il 5, ma nella prima e nella seconda riga il 5 c’è già, più a destra. Il 5 del riquadro deve quindi stare nella terza riga. Se due delle sue tre caselle sono occupate, hai trovato il posto.",
+          "Interroga una casella. È quello che abbiamo fatto nell’esempio: guardi una sola casella ed elimini tutte le cifre che la toccano. Conviene partire da dove si incrociano una riga e una colonna quasi piene. Se restano due o tre cifre, scrivile come note."
+        ]
+      },
+      {
+        "h2": "Note, Suggerimento e Annulla",
+        "paragraphs": [
+          "Con il pulsante Note, o con il tasto N, scrivi cifre piccole in una casella. Quando metti la cifra giusta, il gioco la toglie dalle note di riga, colonna e riquadro. Suggerimento riempie una casella con la cifra corretta e Annulla cancella l’ultimo passo."
+        ]
+      },
+      {
+        "h2": "Gli errori più comuni",
+        "paragraphs": [
+          "Molti controllano riga e colonna e dimenticano il riquadro. Altri, davanti a due possibilità, ne provano una: una volta su due è un errore. E spesso si resta troppo a lungo nello stesso angolo. Se non si muove niente, cambia cifra e passa all’altra parte della griglia."
+        ]
+      },
+      {
+        "h2": "Che cosa vuol dire “medio”",
+        "paragraphs": [
+          "Parti con 34 cifre, quindi 47 caselle toccano a te. Seguire le cifre basta quasi sempre, ma il passo successivo raramente si vede a colpo d’occhio: va cercato riquadro per riquadro. Per un inizio più dolce c’è il Sudoku facile, per ragionare su due zone insieme il Sudoku difficile."
         ]
       }
     ],
     "faq": [
       {
-        "q": "C’è una sola soluzione?",
-        "a": "Sì. Ogni puzzle di questa pagina è stato controllato: ha una sola risposta."
+        "q": "La soluzione è davvero una sola?",
+        "a": "Sì. Un computer ha risolto ogni schema e ha controllato che non esista una seconda risposta."
       },
       {
-        "q": "Devo registrarmi?",
-        "a": "No. Il gioco funziona nel browser e salva la partita su questo dispositivo."
+        "q": "Bisogna essere bravi in matematica?",
+        "a": "No. Le cifre sono solo nove segni diversi: con nove lettere il gioco sarebbe identico."
+      },
+      {
+        "q": "Che cos’è il sudoku del giorno?",
+        "a": "Il pulsante Del giorno dà a tutti lo stesso schema per quella data, così puoi confrontare tempo ed errori con un amico."
+      },
+      {
+        "q": "Posso interrompere e continuare dopo?",
+        "a": "Sì. La griglia viene salvata su questo dispositivo a ogni passo e non serve un account."
       }
     ]
   },
   "game-sudoku-easy": {
-    "lead": "Il sudoku facile ha molti numeri già scritti, ideale per iniziare. Con questi puzzle a soluzione unica imparerai passo dopo passo la logica di righe, colonne e riquadri.",
+    "lead": "Il sudoku facile è fatto per chi comincia e per chi vuole una pausa leggera. Più di metà della griglia è già piena, e si può finire guardando con calma, senza scrivere note.",
     "sections": [
       {
-        "h2": "I primi passi nei puzzle facili",
+        "h2": "Bastano tre regole",
         "paragraphs": [
-          "Cerca prima le caselle che hanno una sola cifra possibile. Cercare la cifra mancante in una riga o in un riquadro è il modo più semplice per cominciare."
+          "In una riga nessuna cifra si ripete. In una colonna nemmeno. Lo stesso vale per i piccoli riquadri di 3×3. Quando le cifre da 1 a 9 rispettano ovunque queste tre regole, hai finito.",
+          "Per giocare tocca una casella vuota e scegli il numero dai tasti in basso. Al computer ti muovi con le frecce e scrivi direttamente la cifra. Se è sbagliata la vedi rossa: usa Cancella oppure scrivici sopra quella giusta."
         ]
       },
       {
-        "h2": "Risolvi più in fretta con le note",
+        "h2": "Risolviamo insieme",
         "paragraphs": [
-          "Attiva le note e scrivi i candidati nelle caselle vuote. Ogni cifra giusta semplifica le caselle vicine."
+          "In una riga leggi 3, 8, 1, 6, una casella vuota, 9, 2, 5 e 4. Conta da 1 a 9: manca solo il 7, e va nella casella vuota.",
+          "Ora prendi una riga con due caselle vuote, dove mancano 2 e 6. Nella colonna della prima c’è già un 2. Lì il 2 non può andare, quindi ci va il 6, e all’altra casella resta il 2. Gran parte di un sudoku facile si risolve con questi due passi."
+        ]
+      },
+      {
+        "h2": "Da dove cominciare",
+        "paragraphs": [
+          "Cerca prima la riga, la colonna o il riquadro più pieno. Una zona con sette o otto cifre si completa quasi da sola. Ogni numero che aggiungi aiuta anche le zone vicine.",
+          "Poi passa alle cifre, partendo da quella che compare più spesso. Se il 4 è già scritto sette volte, mancano solo due riquadri. Segui con gli occhi le righe e le colonne che contengono un 4: di solito resta una sola casella libera. Quando hai finito con il 4, fai lo stesso giro con le altre cifre."
+        ]
+      },
+      {
+        "h2": "Le trappole per chi inizia",
+        "paragraphs": [
+          "È facile dire “qui ci sta il 3”. La domanda giusta è un’altra: qui può stare qualcosa di diverso dal 3? Se la risposta è sì, non scrivere ancora e guarda altrove.",
+          "La seconda trappola è la fretta. Dopo ogni cifra ricontrolla la sua riga, la sua colonna e il suo riquadro. Spesso il numero nuovo apre subito una casella vicina, e chi corre non se ne accorge."
+        ]
+      },
+      {
+        "h2": "Perché questo livello è facile",
+        "paragraphs": [
+          "All’inizio trovi 42 o 43 cifre. Soprattutto, in ogni momento c’è almeno una cifra che in una riga, in una colonna o in un riquadro ha un solo posto possibile. Non servono catene di ragionamenti né memoria. Se finisci qualche schema senza suggerimenti, sei pronto per il livello medio di Sudoku online."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Qual è la differenza con il livello medio?",
-        "a": "Nel facile ci sono più numeri dati e servono meno passaggi."
+        "q": "Va bene anche per i bambini?",
+        "a": "Chi conosce i numeri da 1 a 9 può giocare. Fare insieme il primo schema è il modo più rapido per spiegare le regole."
       },
       {
-        "q": "Cosa succede se sbaglio?",
-        "a": "La cifra sbagliata appare in rosso e conta come errore. Puoi cancellarla e riprovare."
+        "q": "Servono le note?",
+        "a": "No, ma puoi attivarle lo stesso. Questo è un buon posto per prenderci la mano prima del livello successivo."
+      },
+      {
+        "q": "Ritroverò lo stesso schema?",
+        "a": "Gli schemi facili sono 100 e le cifre vengono scambiate a ogni partita, quindi la griglia non sembra mai la stessa."
+      },
+      {
+        "q": "Se sbaglio perdo?",
+        "a": "No, non c’è un limite. Gli errori vengono contati e tu continui con la cifra giusta."
       }
     ]
   },
   "game-sudoku-hard": {
-    "lead": "Il sudoku difficile ha meno suggerimenti e richiede tecniche più avanzate. Per risolverlo bisogna seguire con attenzione i candidati. Ogni puzzle ha una sola soluzione.",
+    "lead": "Il sudoku difficile comincia dove non basta più guardare una casella alla volta. Qui metti in relazione due zone e dimostri dove una cifra non può stare. Le regole restano quelle; cambia l’attenzione che ti serve per trovare il passo successivo.",
     "sections": [
       {
-        "h2": "Cosa rende difficile un puzzle",
+        "h2": "Le regole in breve",
         "paragraphs": [
-          "Nei tabelloni difficili una cifra unica non basta sempre. Servono schemi, come due caselle di una riga con gli stessi due candidati."
+          "Ogni riga, ogni colonna e ogni riquadro contiene tutte e nove le cifre. Anche a questo livello esiste un solo risultato, e ci arrivi con la logica. Il rosso segnala una cifra sbagliata: con Annulla la togli, ma il contatore degli errori la ricorda."
         ]
       },
       {
-        "h2": "Consigli tattici",
+        "h2": "Esempio: due caselle liberano una riga",
         "paragraphs": [
-          "Aggiorna spesso le note e controlla riquadro per riquadro. Usa il suggerimento quando sei bloccato, ma prova prima da solo."
+          "Guardi il riquadro centrale in alto e cerchi il 4. Può entrare solo in due caselle, tutte e due nella seconda riga. Non sai quale sia quella giusta, ma sai una cosa: il 4 di questo riquadro starà nella seconda riga.",
+          "Allora negli altri riquadri il 4 non può stare in quella riga. A destra c’era una casella con le note 4 e 9. Togli il 4 e resta il 9: casella risolta. Hai trovato una cifra partendo da un’altra che non hai ancora scritto."
+        ]
+      },
+      {
+        "h2": "I candidati che puntano, e il contrario",
+        "paragraphs": [
+          "Il metodo dell’esempio si chiama “coppia che punta”. Se in un riquadro tutti i posti possibili di una cifra stanno sulla stessa riga o colonna, cancella quella cifra dal resto della linea. È la chiave di quasi tutti gli schemi difficili.",
+          "Prova poi a rovesciare il ragionamento. Se in una riga il 6 entra solo nelle caselle di un unico riquadro, il 6 di quel riquadro è lì. Puoi toglierlo dalle note delle altre due righe del riquadro.",
+          "C’è poi una scorciatoia: se due caselle della stessa zona hanno solo le note 2 e 7, quelle due cifre sono occupate. Nel resto della zona non cercarle più."
+        ]
+      },
+      {
+        "h2": "Come usare bene le note",
+        "paragraphs": [
+          "Prima metti le cifre che trovi a occhio, poi scrivi tutti i candidati nelle caselle rimaste. Ogni cifra giusta viene tolta dalle note vicine in automatico. I candidati che elimini ragionando, invece, li devi cancellare tu: il gioco non lo fa al posto tuo."
+        ]
+      },
+      {
+        "h2": "Gli errori che fanno perdere tempo",
+        "paragraphs": [
+          "Il problema più frequente è una nota mancante. Un solo candidato dimenticato fa sembrare risolta una casella che non lo è. Se sei fermo, ricontrolla le note prima di cercare una tecnica nuova.",
+          "Il secondo errore è cercare le coppie che puntano solo nelle righe. Nelle colonne ce ne sono altrettante, ma l’occhio le vede meno."
+        ]
+      },
+      {
+        "h2": "Che cosa ti aspetta a questo livello",
+        "paragraphs": [
+          "Gli schemi partono con un numero di cifre tra 23 e 30, in media 27. La difficoltà però non dipende da questo: ogni schema è stato scelto perché, almeno in un punto, serve il rapporto tra un riquadro e una linea."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Le note sono obbligatorie?",
-        "a": "No, ma nei tabelloni difficili accelerano molto la soluzione."
+        "q": "Quando passare dal medio al difficile?",
+        "a": "Quando finisci gli schemi medi senza suggerimenti. All’inizio usarne uno o due è normale."
       },
       {
-        "q": "Posso interrompere la partita?",
-        "a": "Sì. La partita viene salvata su questo dispositivo e puoi riprenderla dal punto in cui l’hai lasciata."
+        "q": "Quale casella riempie il suggerimento?",
+        "a": "Quella vuota che hai selezionato. Scegli prima la casella che ti blocca, poi premi Suggerimento."
+      },
+      {
+        "q": "Si può risolvere senza tentativi?",
+        "a": "Sì. Il programma che ha dato il livello ha risolto ogni schema passo dopo passo, solo con la logica."
+      },
+      {
+        "q": "Meno cifre vuol dire più difficile?",
+        "a": "Non sempre. Uno schema con 24 cifre può essere più semplice di uno con 29: conta dove si trovano."
       }
     ]
   },
@@ -141,6 +270,18 @@
         "h2": "Da dove cominciare",
         "paragraphs": [
           "Attiva le note e segna le gabbie che hanno una sola combinazione possibile. Poi prova la regola del 45 sui riquadri ai bordi. Quando inserisci una cifra, questa sparisce dalle note della sua riga, colonna, riquadro e gabbia. Se sei bloccato, scegli una casella e premi Suggerimento."
+        ]
+      },
+      {
+        "h2": "Esempio: una riga, tre gabbie",
+        "paragraphs": [
+          "Nella prima riga ci sono tre gabbie intere: due celle con somma 16, due con somma 4 e tre con somma 11. La prima prende 7 e 9, la seconda 1 e 3. Alla terza restano 2, 4, 5, 6 e 8, e solo 2, 4 e 5 fanno 11. Le ultime due celle sono quindi 6 e 8."
+        ]
+      },
+      {
+        "h2": "Attenzione all’ordine",
+        "paragraphs": [
+          "La somma ti dice quali cifre ci sono, non dove stanno. Sono le colonne e i riquadri a decidere dove va il 9."
         ]
       }
     ],

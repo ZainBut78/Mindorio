@@ -3,8 +3,8 @@ import { isEngineId, LOCALES } from '@mindorio/core';
 import { routePath } from './registry';
 import type { RouteEntry, RouteType, TextBundle } from './types';
 
-export const TITLE_LENGTH = { min: 10, max: 70 } as const;
-export const DESCRIPTION_LENGTH = { min: 50, max: 175 } as const;
+export const TITLE_LENGTH = { min: 10, max: 60 } as const;
+export const DESCRIPTION_LENGTH = { min: 120, max: 155 } as const;
 
 /** Category slugs are fixed by the product brief. */
 export const HUB_SLUGS: Record<string, Record<Locale, string>> = {

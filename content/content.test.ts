@@ -163,7 +163,7 @@ describe('page bodies', () => {
     }
   });
 
-  it.each(['game-sudoku-killer', 'game-klondike', 'game-spider', 'game-spider-2', 'game-spider-4'])(
+  it.each(['game-klondike', 'game-spider', 'game-spider-2', 'game-spider-4'])(
     '%s has 300 to 500 words of its own text in every language it exists in',
     (id) => {
       const entry = getEntryById(id)!;
@@ -210,6 +210,44 @@ describe('page bodies', () => {
       expect(words, locale).toBeGreaterThanOrEqual(300);
       expect(words, locale).toBeLessThanOrEqual(500);
     }
+  });
+
+  const IMPORTANT = registry.filter((e) => ['sudoku', 'lines'].includes(e.engine?.id ?? ''));
+
+  it.each(IMPORTANT.map((entry) => [entry.id, entry] as const))(
+    '%s has 450 to 600 words and 3 to 5 questions in every language it exists in',
+    (id, entry) => {
+      for (const locale of LOCALES.filter((l) => hasLocale(entry, l))) {
+        const text = textBundles[locale][id]!;
+        expect(wordCount(text), locale).toBeGreaterThanOrEqual(450);
+        expect(wordCount(text), locale).toBeLessThanOrEqual(600);
+        expect(text.faq!.length, locale).toBeGreaterThanOrEqual(3);
+        expect(text.faq!.length, locale).toBeLessThanOrEqual(5);
+      }
+    },
+  );
+
+  it.each(LOCALES)('%s: these pages never repeat a sentence of another page', (locale) => {
+    const pageOf = new Map<string, string>();
+    for (const [id, text] of Object.entries(textBundles[locale])) {
+      const paragraphs = text.sections.flatMap((section) => section.paragraphs);
+      const answers = (text.faq ?? []).flatMap((item) => [item.q, item.a]);
+      const sentences = [text.lead, ...paragraphs, ...answers].join(' ').split(/(?<=[.?!]) /);
+      for (const sentence of sentences.filter((s) => s.length > 20)) {
+        const other = pageOf.get(sentence);
+        const important = IMPORTANT.some((entry) => entry.id === id || entry.id === other);
+        if (important && other !== undefined) expect(other, sentence).toBe(id);
+        pageOf.set(sentence, id);
+      }
+    }
+  });
+
+  it('makes no health or IQ claims', () => {
+    for (const locale of LOCALES)
+      for (const { id } of registry)
+        expect(JSON.stringify(textBundles[locale][id] ?? ''), id).not.toMatch(
+          /\bIQ\b|dementia|alzheimer|bunama|demenza|demencja|demência/i,
+        );
   });
 
   it('no two pages share the same lead text in one locale', () => {

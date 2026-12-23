@@ -56,7 +56,7 @@ Site counters ("N games", riddle levels) come from the registry via `getSiteStat
 
 ## SEO rules enforced in code
 
-`pnpm build` runs `scripts/validate.ts` first and **fails** on: duplicate title / description / H1 / path per locale, title or description outside sane lengths, a missing locale, a missing or wrong `alternates` entry (hreflang), a wrong category slug, a missing text. Then `next build`, then `scripts/postbuild.ts` (fails if any registry page is missing from `out/`, enforces the font-preload rule below, writes `sitemap.xml` index + `sitemap-<locale>.xml`, `robots.txt`, `_headers`).
+`pnpm build` runs `scripts/validate.ts` first and **fails** on: duplicate title / description / H1 / path per locale, title over 60 characters, description outside 120–155, a missing locale, a missing or wrong `alternates` entry (hreflang), a wrong category slug, a missing text. Then `next build`, then `scripts/postbuild.ts` (fails if any registry page is missing from `out/`, enforces the font-preload rule below, writes `sitemap.xml` index + `sitemap-<locale>.xml`, `robots.txt`, `_headers`).
 
 Each page gets one H1, a self-referencing canonical, reciprocal hreflang for all 5 locales + `x-default` → `/en/`, Open Graph/Twitter tags with `/og-default.png`, and JSON-LD (Organization + WebSite on home, BreadcrumbList on inner pages, VideoGame on game pages, WebApplication on the brain test). FAQ blocks are plain HTML.
 

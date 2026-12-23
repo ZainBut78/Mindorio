@@ -15,6 +15,31 @@
         "paragraphs": [
           "Zostaw wolne miejsca na planszy. Linie łatwiej zrobić, gdy droga do koloru jest czysta. Nie czekaj na idealną linię: mały ruch, który przygotowuje rząd czterech, często daje więcej punktów. Gdy utkniesz, użyj podpowiedzi."
         ]
+      },
+      {
+        "h2": "Jeden ruch krok po kroku",
+        "paragraphs": [
+          "W czwartym rzędzie niebieskie kulki stoją w kolumnach 2, 3, 5 i 6, a kolumna 4 jest pusta. Piąta niebieska kulka leży w prawym dolnym rogu. Jeśli droga jest wolna, przesuń ją w lukę. Linia jest gotowa, dostajesz pięć punktów, a nowe kulki się nie pojawiają.",
+          "Jeśli droga jest zamknięta, znajdź kulkę, która ją blokuje. Może da się ją postawić obok innej w tym samym kolorze? Wtedy jeden ruch załatwia dwie sprawy."
+        ]
+      },
+      {
+        "h2": "Jak liczą się punkty",
+        "paragraphs": [
+          "Każda usunięta kulka to jeden punkt, więc linia z sześciu daje sześć. Dwie linie po pięć, które krzyżują się w jednej kulce, usuwają razem dziewięć kulek i dają dziewięć punktów. Dlatego warto budować rząd i kolumnę w tym samym kolorze."
+        ]
+      },
+      {
+        "h2": "Dwa sposoby na wolne miejsce",
+        "paragraphs": [
+          "Zostaw jedną stronę planszy pustą, jak drogę, a kulki zbieraj po drugiej. Przed ruchem spójrz też na trzy następne kolory. Jeśli nadchodzi zielony, a masz już cztery zielone w rzędzie, nie zamykaj piątego miejsca. Nikt nie wie, gdzie spadnie nowa kulka, ale może trafić właśnie tam."
+        ]
+      },
+      {
+        "h2": "Błędy, które szybko kończą grę",
+        "paragraphs": [
+          "Plansza ma 81 pól, a na początku leży na niej pięć kulek. Każdy ruch bez linii dokłada trzy, więc po około 25 takich ruchach miejsca już nie ma. Najdroższy błąd to kulka zostawiona na środku wolnego obszaru, bo tam zamyka najwięcej dróg. Drugi to zbieranie wszystkich siedmiu kolorów naraz. Wybierz dwa albo trzy, a resztę odsuwaj na bok."
+        ]
       }
     ],
     "faq": [
@@ -29,33 +54,75 @@
       {
         "q": "Czy da się grać bez myszy?",
         "a": "Tak. Strzałkami przesuwasz kursor, a Enterem lub Spacją wybierasz kulkę i ją przesuwasz."
+      },
+      {
+        "q": "Co robi przycisk Podpowiedź?",
+        "a": "Pokazuje ruch, który w tej chwili tworzy najdłuższy rząd. Kulkę i tak przesuwasz samodzielnie."
       }
     ]
   },
   "game-sudoku": {
-    "lead": "Sudoku to łamigłówka z cyframi na siatce 9×9. Wypełnij każdy wiersz, kolumnę i kwadrat 3×3 cyframi od 1 do 9, używając każdej cyfry raz. Ta plansza ma średni poziom trudności i jedno rozwiązanie.",
+    "lead": "Sudoku to łamigłówka z cyframi na planszy 9×9, ale nic tu nie liczysz. Zastanawiasz się tylko, która cyfra może stać w którym polu. Plansze na tej stronie mają średni poziom i zawsze dokładnie jedno rozwiązanie.",
     "sections": [
       {
         "h2": "Jak grać w sudoku",
         "paragraphs": [
-          "Wybierz pole, a potem naciśnij cyfrę. Każdy wiersz, kolumna i kwadrat musi zawierać każdą cyfrę od 1 do 9 dokładnie raz. Cyfra wpisana w złe pole jest pokazana na czerwono i liczy się jako błąd."
+          "Plansza ma dziewięć wierszy, dziewięć kolumn i dziewięć kwadratów 3×3. W każdym z nich muszą się znaleźć wszystkie cyfry od 1 do 9, każda tylko raz. Cyfry widoczne na początku są stałe. Resztę wpisujesz samodzielnie.",
+          "Wybierz puste pole i dotknij cyfry albo wpisz ją z klawiatury. Wiersz, kolumna i kwadrat tego pola podświetlą się, więc od razu widać, co jest ważne. Cyfra w złym miejscu robi się czerwona i zwiększa licznik błędów, ale gra toczy się dalej."
         ]
       },
       {
-        "h2": "Notatki i podpowiedzi",
+        "h2": "Mały przykład",
         "paragraphs": [
-          "Włącz notatki, aby zapisać małe kandydatury w pustym polu. Wpisana cyfra znika z notatek w swoim wierszu, kolumnie i kwadracie. Podpowiedź wypełnia jedno poprawne pole, gdy utkniesz."
+          "Weź jedno puste pole. W jego wierszu stoją już 1, 4 i 7. W kolumnie są 2 i 9, a w kwadracie 3, 5 i 6. Osiem cyfr odpada i zostaje tylko 8. Pole jest rozwiązane, a zgadywanie nie było potrzebne."
+        ]
+      },
+      {
+        "h2": "Dwie metody na średni poziom",
+        "paragraphs": [
+          "Śledź jedną cyfrę. Załóżmy, że w lewym górnym kwadracie nie ma jeszcze piątki, ale w pierwszym i drugim wierszu stoi ona dalej po prawej. Piątka tego kwadratu musi więc trafić do trzeciego wiersza. Jeśli dwa z jego trzech pól są zajęte, masz już właściwe miejsce.",
+          "Sprawdź jedno pole. Tak zrobiliśmy w przykładzie: patrzysz na pojedyncze pole i skreślasz wszystkie cyfry, które ono „widzi”. Najlepiej zacząć tam, gdzie krzyżują się prawie pełny wiersz i prawie pełna kolumna. Gdy zostają dwie lub trzy możliwości, zapisz je jako notatki i wróć do nich później."
+        ]
+      },
+      {
+        "h2": "Notatki, Podpowiedź i Cofnij",
+        "paragraphs": [
+          "Przycisk Notatki albo klawisz N pozwala wpisywać w pole małe cyfry. Kiedy postawisz właściwą cyfrę, gra sama usunie ją z notatek w tym samym wierszu, kolumnie i kwadracie. Podpowiedź wypełnia jedno pole poprawną cyfrą, a Cofnij wycofuje ostatni krok."
+        ]
+      },
+      {
+        "h2": "Najczęstsze błędy",
+        "paragraphs": [
+          "Wiele osób sprawdza wiersz i kolumnę, a zapomina o kwadracie. Inni widzą dwie możliwości i po prostu próbują jednej z nich, co w połowie przypadków kończy się błędem. Łatwo też zbyt długo patrzeć w jeden róg. Gdy nic się nie rusza, weź inną cyfrę i przejdź na drugą stronę planszy."
+        ]
+      },
+      {
+        "h2": "Co znaczy „średni”?",
+        "paragraphs": [
+          "Na starcie masz 34 cyfry, więc 47 pól czeka na Ciebie. Prawie każdą planszę da się przejść, śledząc cyfry, ale następnego kroku zwykle nie widać od razu: trzeba go szukać kwadrat po kwadracie. Sprawdzanie pojedynczych pól często skraca drogę. Masz ochotę na sumy zamiast cyfr na starcie? Wypróbuj Killer Sudoku."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Czy jest tylko jedno rozwiązanie?",
-        "a": "Tak. Każda łamigłówka na tej stronie została sprawdzona pod kątem jednej odpowiedzi."
+        "q": "Czy na pewno jest tylko jedno rozwiązanie?",
+        "a": "Tak. Komputer rozwiązał każdą planszę i sprawdził, że drugiej odpowiedzi nie ma."
       },
       {
-        "q": "Czy muszę się rejestrować?",
-        "a": "Nie. Gra działa w przeglądarce i zapisuje postęp na tym urządzeniu."
+        "q": "Czy trzeba być dobrym z matematyki?",
+        "a": "Nie. Cyfry to po prostu dziewięć różnych znaków. Z literami gra byłaby taka sama."
+      },
+      {
+        "q": "Czym jest sudoku dnia?",
+        "a": "Przycisk Dzienne daje wszystkim tę samą planszę w danym dniu, więc możesz porównać czas i liczbę błędów ze znajomymi."
+      },
+      {
+        "q": "Czy mogę przerwać i dokończyć później?",
+        "a": "Tak. Plansza zapisuje się na tym urządzeniu po każdym kroku, a konto nie jest potrzebne."
+      },
+      {
+        "q": "Od czego zacząć?",
+        "a": "Od najpełniejszego wiersza, kolumny lub kwadratu. Tam zostaje najmniej możliwości i pierwsze cyfry wpadają szybko."
       }
     ]
   },
@@ -87,6 +154,24 @@
         "h2": "Od czego zacząć",
         "paragraphs": [
           "Włącz notatki i zaznacz klatki, które mają tylko jedną możliwą kombinację. Potem sprawdź zasadę 45 na kwadratach przy brzegu. Gdy wpiszesz cyfrę, zniknie ona z notatek w swoim wierszu, kolumnie, kwadracie i klatce. Jeśli utkniesz, wybierz pole i użyj podpowiedzi."
+        ]
+      },
+      {
+        "h2": "Przykład: jeden wiersz, trzy klatki",
+        "paragraphs": [
+          "W pierwszym wierszu leżą w całości trzy klatki: dwa pola o sumie 16, dwa o sumie 4 i trzy o sumie 11. Pierwsza bierze 7 i 9, druga 1 i 3. Dla trzeciej zostają 2, 4, 5, 6 i 8, a sumę 11 dają tylko 2, 4 i 5. Dwa ostatnie pola wiersza to więc 6 i 8."
+        ]
+      },
+      {
+        "h2": "Na co uważać",
+        "paragraphs": [
+          "Suma mówi, jakie cyfry są w klatce, ale nie mówi, w jakiej kolejności. Dopiero kolumny i kwadraty pokażą, gdzie stoi 9. Częsty błąd to także zapominanie o wierszu: 5 i 4 dają 9, ale nie wtedy, gdy czwórka już w nim stoi."
+        ]
+      },
+      {
+        "h2": "Średni poziom w liczbach",
+        "paragraphs": [
+          "Na początku widzisz tylko od 5 do 9 cyfr, a klatki mają od dwóch do czterech pól. Wszystkie sumy policzysz w pamięci."
         ]
       }
     ],

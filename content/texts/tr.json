@@ -15,6 +15,31 @@
         "paragraphs": [
           "Tahtayı açık tut. Bir rengin yoluna engel yoksa hat yapmak daha kolaydır. Mükemmel hattı beklemek yerine dörtlü bir dizilim hazırlayan küçük bir hamle çoğu zaman daha iyi puan verir. Takıldığında İpucu düğmesini kullan."
         ]
+      },
+      {
+        "h2": "Bir hamlelik örnek",
+        "paragraphs": [
+          "Dördüncü satırda 2, 3, 5 ve 6. sütunlarda dört mavi top duruyor; 4. sütun boş. Beşinci mavi top sağ alt köşede. Köşeden boş kareye kadar açık bir yol varsa topu oraya götür: beşli tamamlanır, beş puan alırsın ve bu hamlede yeni top gelmez.",
+          "Yol kapalıysa paniğe gerek yok. Hangi topun yolu tıkadığını bul. Onu, kendi renginden bir topun yanına taşıyabiliyorsan tek hamleyle iki iş yapmış olursun."
+        ]
+      },
+      {
+        "h2": "Puanlar nasıl hesaplanır?",
+        "paragraphs": [
+          "Silinen her top bir puandır. Altı topluk bir hat altı puan getirir. Aynı topla kesişen iki beşli hat birlikte silinirse dokuz top gider ve dokuz puan yazılır. Bu yüzden bir satırla bir sütunu aynı renkten hazırlamak uğraşmaya değer."
+        ]
+      },
+      {
+        "h2": "Yer açan iki yöntem",
+        "paragraphs": [
+          "Birincisi, bir köşeyi boş tutmaktır. Topları tahtanın bir yarısında topla, öbür yarı yol olarak kalsın. İkincisi, sıradaki renklere bakmaktır. Üç yeni topun rengi önceden görünür: içlerinde yeşil varsa ve yeşil dörtlün hazırsa, bir hamle beklemek işe yarayabilir. Ama yeni topların nereye düşeceği belli değildir."
+        ]
+      },
+      {
+        "h2": "Oyunu erken bitiren hatalar",
+        "paragraphs": [
+          "Tahtada 81 kare vardır ve oyun beş topla başlar. Hat yapmayan her hamle üç top ekler; hiç hat yapmazsan yaklaşık 25 hamlede yer kalmaz. En pahalı hata, sonucu düşünmeden bir topu boş bir alanın ortasına koymaktır, çünkü orada en çok yolu kapatır. Bir başka hata da yedi rengin hepsini aynı anda toplamaya çalışmaktır. İki üç renge odaklan, ötekileri kenara çek."
+        ]
       }
     ],
     "faq": [
@@ -29,87 +54,191 @@
       {
         "q": "Fare olmadan oynayabilir miyim?",
         "a": "Evet. Ok tuşlarıyla imleci taşı, ardından Enter veya Boşluk ile topu seçip taşı."
+      },
+      {
+        "q": "İpucu düğmesi ne yapar?",
+        "a": "O anda en uzun diziyi kuran hamleyi gösterir. Hamleyi senin yerine oynamaz."
       }
     ]
   },
   "game-sudoku": {
-    "lead": "Sudoku, 9×9 bir ızgarada oynanan bir sayı bulmacasıdır. Her satırı, sütunu ve 3×3 kutuyu 1 ile 9 arasındaki rakamlarla, her rakam bir kez olacak şekilde doldur. Bu orta seviye tahtanın tek bir çözümü var.",
+    "lead": "Sudoku, 9×9 karelik bir tabloda oynanan bir sayı bulmacasıdır. Toplama ya da çarpma yapmazsın; yalnızca hangi rakamın nereye gelebileceğini düşünürsün. Bu sayfadaki bulmacalar orta seviyededir ve her birinin tek bir çözümü vardır.",
     "sections": [
       {
-        "h2": "Sudoku nasıl oynanır",
+        "h2": "Sudoku nasıl oynanır?",
         "paragraphs": [
-          "Bir kare seç, sonra bir rakam tuşla. Her satır, sütun ve kutu 1 ile 9 arasındaki rakamların hepsini tam bir kez içermelidir. Yanlış kareye yazdığın rakam kırmızı görünür ve hata sayılır."
+          "Tabloda dokuz satır, dokuz sütun ve 3×3 karelik dokuz kutu vardır. Her satırda, her sütunda ve her kutuda 1’den 9’a kadar bütün rakamlar birer kez bulunmalıdır. Başta verilen rakamlar değişmez, boş kareleri sen doldurursun.",
+          "Bir kare seç, sonra ekrandaki rakama dokun ya da onu klavyeden yaz. Seçtiğin karenin satırı, sütunu ve kutusu renklenir; böylece nereye bakman gerektiğini hemen görürsün. Yanlış kareye yazılan rakam kırmızı olur ve hata sayacına eklenir, ama oyun bu yüzden bitmez."
         ]
       },
       {
-        "h2": "Not almak ve ipucu",
+        "h2": "Küçük bir örnek",
         "paragraphs": [
-          "Notları açınca boş bir kareye küçük adaylar yazabilirsin. Bir rakam yazıldığında o rakam aynı satır, sütun ve kutudaki notlardan silinir. Takılınca İpucu bir doğru kareyi doldurur."
+          "Boş bir kare düşün. Satırında 1, 4 ve 7 var. Sütununda 2 ile 9, kutusunda ise 3, 5 ve 6 duruyor. Bu sekiz rakamın hiçbiri oraya gelemez, geriye yalnızca 8 kalır. Demek ki karenin rakamı 8’dir ve bunu bulmak için tahmin gerekmez."
+        ]
+      },
+      {
+        "h2": "İki temel yöntem",
+        "paragraphs": [
+          "Rakamı izle: bir rakam seç, örneğin 5. Sol üst kutuda henüz 5 olmasın, ama birinci ve ikinci satırın başka kutularında 5 bulunsun. O zaman sol üst kutunun 5’i üçüncü satıra gelmek zorundadır. Kutunun o satırdaki üç karesinden ikisi doluysa 5’in yerini buldun.",
+          "Kareyi incele: yukarıdaki örnekte olduğu gibi tek bir kareye bak ve onu gören bütün rakamları ele. Dolu bir satırla dolu bir sütunun kesiştiği kareler en iyi başlangıçtır. Birden fazla rakam kalıyorsa onları not olarak yaz; notta tek rakam kaldığında kare çözülmüştür."
+        ]
+      },
+      {
+        "h2": "Notlar, ipucu ve geri alma",
+        "paragraphs": [
+          "Not düğmesi ya da klavyedeki N tuşu küçük notları açar. Doğru bir rakam yerleştirdiğinde oyun onu aynı satırın, sütunun ve kutunun notlarından kendisi siler. Takılırsan İpucu bir kareyi doğru rakamla doldurur, Geri al ise son hamleni geri getirir."
+        ]
+      },
+      {
+        "h2": "Sık yapılan hatalar",
+        "paragraphs": [
+          "En yaygın hata, satıra ve sütuna bakıp kutuyu unutmaktır. İkinci hata, iki olasılık kalınca birini öylesine denemektir. Kâğıtta böyle bir yanlış çok sonra ortaya çıkar, burada ise hemen hata yazılır. Üçüncüsü hep aynı köşede kalmaktır. Bir bölge ilerlemiyorsa başka bir rakamla tablonun öbür tarafına geç; oraya yazdığın rakam eski köşeyi de açabilir."
+        ]
+      },
+      {
+        "h2": "Orta seviyenin farkı",
+        "paragraphs": [
+          "Orta seviyede başlangıçta 34 rakam görürsün, yani 47 kareyi sen doldurursun. Kolay seviyeyle aynı mantık işler, ama sıradaki adım artık ilk bakışta görünmez; bir rakamı bütün kutularda takip etmen gerekir. Kare incelemek de çoğu zaman yolu kısaltır. Daha rahat başlamak istersen Kolay Sudoku’yu, kutular arasında ilişki kurmak istersen Zor Sudoku’yu dene."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Tek çözüm var mı?",
-        "a": "Evet. Bu sayfadaki her bulmacanın tam bir çözümü olduğu kontrol edildi."
+        "q": "Bulmacaların gerçekten tek çözümü mü var?",
+        "a": "Evet. Her bulmacayı bilgisayar çözdü ve ikinci bir çözüm olmadığını kontrol etti. Tahmin yürütmen hiçbir zaman gerekmez."
       },
       {
-        "q": "Üyelik gerekir mi?",
-        "a": "Hayır. Oyun tarayıcında çalışır ve kaldığın yeri bu cihazda saklar."
+        "q": "Sudoku için matematik bilmek gerekir mi?",
+        "a": "Hayır. Rakamlar burada yalnızca dokuz farklı işarettir; yerlerine harf koysak da oyun aynı kalırdı."
+      },
+      {
+        "q": "Günün sudokusu nedir?",
+        "a": "Günlük düğmesi, o gün giren herkese aynı bulmacayı verir. Süreni ve hata sayını arkadaşınla karşılaştırabilirsin."
+      },
+      {
+        "q": "Oyunu yarıda bırakabilir miyim?",
+        "a": "Evet. Tablo her hamlede bu cihaza kaydedilir, geri döndüğünde kaldığın yerden sürer. Üye olman gerekmez."
       }
     ]
   },
   "game-sudoku-easy": {
-    "lead": "Kolay sudoku, yeni başlayanlar için çok sayıda verilen rakam içerir. Tek çözümlü bu bulmacalarla satır, sütun ve kutu mantığını adım adım öğrenebilirsin.",
+    "lead": "Kolay sudoku, oyunu ilk kez deneyenler ve kafasını yormadan birkaç dakika geçirmek isteyenler içindir. Tablonun yarısından fazlası baştan doludur. Not almadan, yalnızca bakarak bitirebilirsin.",
     "sections": [
       {
-        "h2": "Kolay bulmacalarda ilk adımlar",
+        "h2": "Üç kural yeter",
         "paragraphs": [
-          "Önce tek olası rakamı olan kareleri bul. Bir satır ya da kutuda eksik olan rakamı aramak, en kolay başlangıç yoludur."
+          "Bir satırda aynı rakam iki kez bulunamaz. Bir sütunda da bulunamaz. 3×3’lük küçük kutularda da durum aynıdır. Dokuz rakamı bu üç kurala uyarak yerleştirdiğinde bulmaca biter.",
+          "Oynamak için boş kareye dokun ve alttaki tuşlardan rakamını seç. Bilgisayarda ok tuşlarıyla gezebilir, rakamı doğrudan yazabilirsin. Yanlış rakam kırmızı görünür. Onu silmek için Sil düğmesine bas ya da üzerine doğrusunu yaz."
         ]
       },
       {
-        "h2": "Notlarla daha hızlı çöz",
+        "h2": "Birlikte çözelim",
         "paragraphs": [
-          "Notları açıp boş karelere adayları yaz. Her doğru rakam, komşu kareleri de sadeleştirir."
+          "Bir satırda sırayla 3, 8, 1, 6, boş kare, 9, 2, 5 ve 4 olsun. 1’den 9’a kadar sayınca yalnızca 7’nin eksik olduğunu görürsün; boş kareye 7 gelir.",
+          "Şimdi iki karesi boş bir satır düşün: eksik rakamlar 2 ve 6. Birinci boş karenin sütununda zaten bir 2 var. Öyleyse oraya 2 gelemez, 6 gelir. İkinci kareye de 2 kalır. Kolay bir sudokunun büyük bölümü işte bu iki adımla ilerler. İkisi de tahmine değil, saymaya ve yandaki çizgiye bakmaya dayanır."
+        ]
+      },
+      {
+        "h2": "Nereden başlamalı?",
+        "paragraphs": [
+          "Önce en dolu satırı, sütunu ya da kutuyu ara. Yedi veya sekiz rakamı olan bir bölge neredeyse kendi kendine tamamlanır. Orası bitince komşu bölgelere bir rakam daha eklenmiş olur ve sıradaki adım kolaylaşır. Boş kareler azaldıkça tablo da hızlanır.",
+          "Sonra sırayla rakamlara bak. Tabloda en çok hangi rakam varsa onunla başla. Diyelim ki 4 yedi kez yazılmış: geriye iki kutu kalır. O kutularda 4’ün girebileceği satır ve sütunları gözünle takip et, çoğu zaman tek bir boş kare göreceksin. Ardından 1’den 9’a kadar öteki rakamlarla devam et."
+        ]
+      },
+      {
+        "h2": "Yeni başlayanların düştüğü tuzaklar",
+        "paragraphs": [
+          "Bir kareye bakarken “buraya 3 olur” demek kolaydır. Doğru soru şudur: buraya 3’ten başka bir şey olabilir mi? Yanıt evetse henüz yazma, başka bir kareye geç.",
+          "Bir başka tuzak acele etmektir. Bir rakam yazdıktan sonra aynı satırı, sütunu ve kutuyu yeniden gözden geçir. Yeni rakam çoğu zaman hemen yanında bir kareyi daha açar; bu küçük zinciri kaçırırsan tablo olduğundan zor görünür."
+        ]
+      },
+      {
+        "h2": "Kolay seviyeyi kolay yapan ne?",
+        "paragraphs": [
+          "Başlangıçta 42 ya da 43 rakam verilir. Daha da önemlisi, çözüm boyunca her zaman bir satırda, sütunda ya da kutuda yalnızca tek bir yere sığan bir rakam bulunur. Uzun zincirler kurman ve olasılıkları aklında tutman gerekmez. Birkaç bulmacayı ipucu kullanmadan bitirdiysen Sudoku Oyna sayfasındaki orta seviyeye hazırsın."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Kolay sudoku ile orta seviye arasındaki fark nedir?",
-        "a": "Kolayda daha çok rakam verilidir ve daha az adım gerekir."
+        "q": "Çocuklar da oynayabilir mi?",
+        "a": "1’den 9’a kadar rakamları tanıyan herkes oynayabilir. İlk bulmacayı birlikte çözmek kuralları anlatmanın en kısa yoludur."
       },
       {
-        "q": "Hata yaparsam ne olur?",
-        "a": "Yanlış rakam kırmızı görünür ve hata sayılır. Karenin rakamını silip tekrar deneyebilirsin."
+        "q": "Kolay sudokuda not almak gerekir mi?",
+        "a": "Gerekmez, ama istersen notları açabilirsin. Bir sonraki seviyeye geçmeden önce alışmak için iyi bir yerdir."
+      },
+      {
+        "q": "Aynı bulmaca tekrar karşıma çıkar mı?",
+        "a": "Kolay seviyede 100 ayrı bulmaca var ve rakamları her oyunda yeniden karıştırılır. Tablo bu yüzden eskisine benzemez."
+      },
+      {
+        "q": "Hata yaparsam kaybeder miyim?",
+        "a": "Hayır, hata sınırı yoktur. Hatalar yalnızca sayılır, sen de doğru rakamı bulup devam edersin."
       }
     ]
   },
   "game-sudoku-hard": {
-    "lead": "Zor sudoku, daha az ipucu ve daha ileri teknikler gerektirir. Bu bulmacaları çözmek için adayları dikkatle takip etmek gerekir. Her bulmacanın tek çözümü vardır.",
+    "lead": "Zor sudoku, tek tek karelere bakmanın yetmediği yerde başlar. Burada iki bölgeyi aynı anda düşünür, bir rakamın nereye gelemeyeceğini kanıtlarsın. Kurallar değişmez; değişen, bir sonraki adımı bulmak için harcadığın dikkattir.",
     "sections": [
       {
-        "h2": "Zor bulmacada nelere dikkat edilmeli",
+        "h2": "Kısaca kurallar",
         "paragraphs": [
-          "Zor tahtalarda tek olası rakam yetmeyebilir. Bir satırda ya da kutuda iki karenin aynı iki adayı taşıdığını görmek gibi kalıplar gerekir."
+          "Her satır, sütun ve 3×3 kutu, dokuz rakamın hepsini birer kez içerir. Zor seviyede de her tablonun tek bir sonucu vardır ve ona mantıkla ulaşılır. Kırmızı bir rakam yanlış demektir; Geri al ile onu kaldırabilirsin, ama hata sayacı bunu unutmaz."
         ]
       },
       {
-        "h2": "Taktik ipuçları",
+        "h2": "Örnek: iki kare bir satırı temizler",
         "paragraphs": [
-          "Notları sık sık güncelle ve kutu kutu tara. Takıldığında İpucu düğmesini kullan, ama önce kendin dene."
+          "Üst sıradaki orta kutuya bakıyorsun ve 4’ü arıyorsun. Kutuda 4’ün girebileceği yalnızca iki kare kalmış, ikisi de ikinci satırda. Hangisi olduğunu bilmiyorsun, ama şunu biliyorsun: bu kutunun 4’ü ikinci satırda olacak.",
+          "Öyleyse ikinci satırın öteki kutularına 4 gelemez. Sağ üst kutuda, aynı satırda notları 4 ve 9 olan bir kare vardı. 4 silinince geriye 9 kalır ve kare çözülür. Tek bir rakam yazmadan başladığın düşünce sana bir rakam kazandırdı."
+        ]
+      },
+      {
+        "h2": "İşaret eden adaylar ve ters yönü",
+        "paragraphs": [
+          "Bu yönteme “işaret eden adaylar” denir. Bir kutuda bir rakamın bütün adayları aynı satıra ya da aynı sütuna düşüyorsa, o çizginin kutu dışında kalan karelerinden bu rakamı sil. Zor bulmacaların anahtarı çoğunlukla budur.",
+          "Düşünceyi tersine de çevirebilirsin. Bir satırda 6 yalnızca tek bir kutunun içindeki karelere sığıyorsa, o kutunun 6’sı kesinlikle bu satırdadır. Kutunun öbür iki satırındaki 6 notlarını silebilirsin.",
+          "İşi kısaltan üçüncü bir kalıp daha vardır: aynı bölgede iki kare yalnızca 2 ve 7 notlarını taşıyorsa, bu iki rakam o karelere aittir. Bölgenin geri kalanında 2 ve 7 aramana gerek kalmaz."
+        ]
+      },
+      {
+        "h2": "Notları doğru kullanmak",
+        "paragraphs": [
+          "Zor seviyede not almadan ilerlemek mümkündür, ama yorucudur. Önce kolay rakamları yerleştir, sonra kalan boş karelere bütün adayları yaz. Oyun, yazdığın her doğru rakamı komşu notlardan siler. Mantıkla elediğin adayları ise kendin silmelisin; onları oyun senin yerine bulmaz."
+        ]
+      },
+      {
+        "h2": "Zaman kaybettiren hatalar",
+        "paragraphs": [
+          "En sık görülen sorun eksik nottur. Bir karede yazmayı unuttuğun tek bir aday, seni yanlış bir “tek olasılığa” götürür. Takıldığında yeni bir teknik aramadan önce notlarını baştan kontrol et.",
+          "İkinci hata, işaret eden adayları yalnızca satırlarda aramaktır. Aynı kalıp sütunlarda da vardır ve orada daha zor göze çarpar."
+        ]
+      },
+      {
+        "h2": "Bu seviyede seni ne bekliyor?",
+        "paragraphs": [
+          "Tablolar 23 ile 30 arasında rakamla başlar, ortalaması 27’dir. Ama zorluğu belirleyen bu sayı değildir. Her bulmaca, yalnızca tek kare aramakla bitmeyecek biçimde seçilmiştir: en az bir yerde kutu ile çizgi arasındaki ilişkiyi kullanman gerekir."
         ]
       }
     ],
     "faq": [
       {
-        "q": "Zor sudoku için not kullanmak şart mı?",
-        "a": "Şart değil, ama zor tahtalarda notlar çözümü çok hızlandırır."
+        "q": "Orta seviyeden zora ne zaman geçmeliyim?",
+        "a": "Orta seviye bulmacaları ipucu almadan bitiriyorsan zamanı gelmiştir. İlk denemelerde bir iki ipucu kullanman çok doğal."
       },
       {
-        "q": "Oyunu yarıda bırakabilir miyim?",
-        "a": "Evet. Oyun bu cihazda kaydedilir ve kaldığın yerden devam edebilirsin."
+        "q": "İpucu hangi kareyi doldurur?",
+        "a": "Boş bir kare seçtiysen onu doldurur. Bu yüzden önce seni en çok uğraştıran kareyi seç, sonra İpucu’na bas."
+      },
+      {
+        "q": "Tahmin etmeden çözülebilir mi?",
+        "a": "Evet. Seviyeyi belirleyen program her tabloyu adım adım, yalnızca mantık kurallarıyla çözmüştür."
+      },
+      {
+        "q": "Az rakam her zaman daha zor mu demektir?",
+        "a": "Hayır. 24 rakamlı bir tablo, doğru yerlerde duran rakamlarla 29 rakamlı bir tablodan kolay olabilir."
       }
     ]
   },
@@ -142,6 +271,25 @@
         "paragraphs": [
           "Notları aç ve tek kombinasyonu olan kafesleri işaretle. Ardından kenardaki kutularda 45 kuralını dene. Bir rakam yerleştirdiğinde, o rakam aynı satır, sütun, kutu ve kafesteki notlardan silinir. Takılırsan bir hücre seç ve İpucu düğmesine bas."
         ]
+      },
+      {
+        "h2": "Örnek: bir satırı toplamlarla çözmek",
+        "paragraphs": [
+          "Birinci satırda üç kafes tamamen satırın içinde olsun. İki hücreli ilk kafesin toplamı 16, iki hücreli ikincinin toplamı 4, üç hücreli üçüncünün toplamı 11. İlk kafes 7 ve 9’u, ikincisi 1 ve 3’ü alır. Üçüncü kafese 2, 4, 5, 6 ve 8’den üç rakam kalır.",
+          "Bunlardan toplamı 11 olan tek üçlü 2, 4 ve 5’tir. Satırın son iki hücresine de 6 ve 8 düşer. Henüz hiçbir rakamı yerleştirmedin, ama dokuz hücrenin hepsi için en çok üç olasılık kaldı."
+        ]
+      },
+      {
+        "h2": "Killer’da sık yapılan hatalar",
+        "paragraphs": [
+          "İlk hata, bir kafesin toplamını tutturup satırı unutmaktır: 5 ile 4 toplamı 9 eder, ama satırda zaten 4 varsa bu çift olmaz. İkinci hata, bulduğun rakamların sırasını da bildiğini sanmaktır. 16’lık kafeste 7 ile 9’un yerini ancak sütunlar ya da kutular belirler. Not al ve kesinleşmeden yazma."
+        ]
+      },
+      {
+        "h2": "Orta seviye Killer’ın farkı",
+        "paragraphs": [
+          "Klasik orta seviyede 34 rakam hazırdır; burada yalnızca 5 ile 9 arasında rakam görürsün. Boşluğu kafesler doldurur. Kafesler en fazla dört hücreli olduğu için kâğıt kaleme gerek kalmadan, kafadan toplayabilirsin."
+        ]
       }
     ],
     "faq": [
@@ -156,6 +304,10 @@
       {
         "q": "Killer Sudoku klasik sudokudan daha mı zor?",
         "a": "Farklıdır. Başlangıçta daha az rakam vardır, ama her toplam ek bir ipucudur. 45’e kadar toplama yapabiliyorsan oynayabilirsin."
+      },
+      {
+        "q": "Hangi kafesle başlamalıyım?",
+        "a": "En küçük ve en büyük toplamlarla. 3, 4, 16 ve 17 olan ikili kafeslerin tek bir kombinasyonu vardır."
       }
     ]
   },
@@ -654,70 +806,70 @@
     ]
   },
   "home": {
-    "lead": "Mindorio, nesillerdir oynanan oyunların sakin adresi: sudoku, solitaire, kelime avı, renkli toplar ve klavye hız testi. Hepsi tarayıcınızda açılır, hepsi ücretsizdir.",
+    "lead": "Mindorio, nesillerdir oynanan oyunların sakin adresi: sudoku, solitaire, kelime avı, renkli toplar ve klavye hız testi. Hepsi tarayıcında açılır, hepsi ücretsizdir.",
     "sections": [
       {
-        "h2": "Oturun ve oynayın",
+        "h2": "Otur ve oyna",
         "paragraphs": [
-          "Kurulacak bir program ya da açılacak bir hesap yok. Bir oyuna girdiğinizde ilk tahta zaten hazırdır. Kartlar ve rakamlar büyüktür; “Büyük yazı” düğmesi her şeyi bir boy daha büyütür.",
-          "Fareyle, parmağınızla ya da klavyeyle oynayabilirsiniz. Renkli Toplar’da her rengin kendi işareti vardır, yani renkleri ayırt etmek zorunda kalmazsınız."
+          "Kurulacak bir program ya da açılacak bir hesap yok. Bir oyuna girdiğinde ilk tahta zaten hazırdır. Kartlar ve rakamlar büyüktür; “Büyük yazı” düğmesi her şeyi bir boy daha büyütür.",
+          "Fareyle, parmağınla ya da klavyeyle oynayabilirsin. Renkli Toplar’da her rengin kendi işareti vardır, yani renkleri ayırt etmek zorunda kalmazsın."
         ]
       },
       {
         "h2": "Bugün hangi oyun?",
         "paragraphs": [
-          "Beş dakikalık bir çay molası için kelime avı ya da tek renkli Örümcek güzel bir seçimdir. Biraz daha kafa yormak isterseniz Killer Sudoku’yu deneyin: orada başlangıç rakamlarının yerini küçük toplamlar alır. Klavye testi ise bir dakikada ne kadar hızlı yazdığınızı gösterir.",
-          "Kararsızsanız günün oyunuyla başlayın. Aynı gün giren herkese aynı kartlar ya da aynı tablo gelir; sonucunuzu bir arkadaşınızla karşılaştırabilirsiniz."
+          "Beş dakikalık bir çay molası için kelime avı ya da tek renkli Örümcek güzel bir seçimdir. Biraz daha kafa yormak istersen Killer Sudoku’yu dene: orada başlangıç rakamlarının yerini küçük toplamlar alır. Klavye testi ise bir dakikada ne kadar hızlı yazdığını gösterir.",
+          "Kararsızsan günün oyunuyla başla. Aynı gün giren herkese aynı kartlar ya da aynı tablo gelir; sonucunu bir arkadaşınla karşılaştırabilirsin."
         ]
       },
       {
-        "h2": "Oyununuz sizi bekler",
+        "h2": "Oyunun seni bekler",
         "paragraphs": [
-          "Oyunun ortasında sayfayı kapatırsanız, aynı cihazda kaldığınız yerden devam edersiniz. En iyi sonuçlarınız ve seriniz de orada durur. Bir günün seriye sayılması için en az bir oyunu bitirmeniz yeterlidir; kazanmanız şart değil."
+          "Oyunun ortasında sayfayı kapatırsan, aynı cihazda kaldığın yerden devam edersin. En iyi sonuçların ve serin de orada durur. Bir günün seriye sayılması için en az bir oyunu bitirmen yeterlidir; kazanman şart değil."
         ]
       }
     ],
     "faq": [
       {
         "q": "Mindorio gerçekten ücretsiz mi?",
-        "a": "Evet, bütün oyunlar ücretsizdir ve üye olmanız gerekmez."
+        "a": "Evet, bütün oyunlar ücretsizdir ve üye olman gerekmez."
       },
       {
         "q": "Telefonda oynayabilir miyim?",
-        "a": "Evet. Tahtalar küçük ekranlara göre hazırlandı, tek parmakla oynayabilirsiniz."
+        "a": "Evet. Tahtalar küçük ekranlara göre hazırlandı, tek parmakla oynayabilirsin."
       },
       {
         "q": "Site hangi dillerde var?",
-        "a": "Türkçe, İngilizce, İtalyanca, Lehçe ve Brezilya Portekizcesi. Dili her sayfanın üstündeki menüden değiştirebilirsiniz."
+        "a": "Türkçe, İngilizce, İtalyanca, Lehçe ve Brezilya Portekizcesi. Dili her sayfanın üstündeki menüden değiştirebilirsin."
       }
     ]
   },
   "hub-games": {
-    "lead": "Bütün oyunlarımız tek sayfada. Birini seçin, hemen açılsın: hesap yok, indirme yok, ödeme yok.",
+    "lead": "Bütün oyunlarımız tek sayfada. Birini seç, hemen açılsın: hesap yok, indirme yok, ödeme yok.",
     "sections": [
       {
         "h2": "Dört tür oyun",
         "paragraphs": [
           "Kart oyunları: Klondike, çoğumuzun bilgisayardan tanıdığı solitaire’dir; daha uzun bir oyun isteyenler için Örümcek vardır. Sayı bulmacaları: farklı seviyelerde klasik sudoku ve toplamlarla oynanan Killer Sudoku.",
-          "Kelime oyunları: on konulu, isterseniz yazdırabileceğiniz kelime avı. Hızlı oyunlar: en yüksek puan için oynanan Renkli Toplar ve bir, üç ya da beş dakikalık klavye testi."
+          "Kelime oyunları: on konulu, istersen yazdırabileceğin kelime avı. Hızlı oyunlar: en yüksek puan için oynanan Renkli Toplar ve bir, üç ya da beş dakikalık klavye testi."
         ]
       },
       {
         "h2": "Her oyunda aynı kolaylıklar",
         "paragraphs": [
-          "Tahta oyunlarında geri alma, takıldığınızda ipucu ve duraklatma düğmesi vardır. Her hamleden sonra oyununuz cihazınıza kaydedilir. Masanın rengini siz seçersiniz: kırmızı, yeşil ya da lacivert.",
-          "Oyunların çoğunda herkese aynı başlangıcı veren bir günlük oyun da bulunur. Oyun bitince size iki oyun daha öneririz; ister devam edin, ister orada bırakın."
+          "Tahta oyunlarında geri alma, takıldığında ipucu ve duraklatma düğmesi vardır. Her hamleden sonra oyunun cihazına kaydedilir. Masanın rengini sen seçersin: kırmızı, yeşil ya da lacivert.",
+          "Oyunların çoğunda herkese aynı başlangıcı veren bir günlük oyun da bulunur. Oyun bitince sana iki oyun daha öneririz; ister devam et, ister orada bırak."
         ]
       }
     ],
     "faq": [
       {
         "q": "Yeni başlayanlar için en kolay oyun hangisi?",
-        "a": "Kelime avını ve Renkli Toplar’ı bir dakikada öğrenirsiniz. Kart oyunlarına tek renkli Örümcek’le başlayın."
+        "a": "Kelime avını ve Renkli Toplar’ı bir dakikada öğrenirsin. Kart oyunlarına tek renkli Örümcek’le başla."
       },
       {
         "q": "Her solitaire oyunu kazanılabilir mi?",
-        "a": "Hayır. Kartlar rastgele karıştırılır ve bazı dağıtımların çıkış yolu yoktur. Hiçbir kart oynamıyorsa yeni bir oyun açın."
+        "a": "Hayır. Kartlar rastgele karıştırılır ve bazı dağıtımların çıkış yolu yoktur. Hiçbir kart oynamıyorsa yeni bir oyun aç."
       }
     ]
   }

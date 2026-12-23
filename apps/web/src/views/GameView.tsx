@@ -6,6 +6,7 @@ import { renderGameIsland } from '@/games';
 import { JsonLd } from '@/components/JsonLd';
 import { Prose } from '@/components/Prose';
 import { SiteRail } from '@/components/RailPanels';
+import { RelatedGames } from '@/components/RelatedGames';
 import { SisterPages } from '@/components/SisterPages';
 import { PageIntro, type ViewProps } from './shared';
 import { adLabelFor } from '@/lib/ads';
@@ -44,6 +45,7 @@ export async function GameView(props: ViewProps) {
       ) : null}
       <p className="max-w-3xl text-[1.0625rem] leading-relaxed text-muted">{text.lead}</p>
       <Prose text={text} faqHeading={t('faq')} />
+      <RelatedGames current={entry} locale={locale} />
     </GameLayout>
   );
 }
