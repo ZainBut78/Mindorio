@@ -25,7 +25,7 @@ export function canPickUp(state: SolitaireState, from: number, count: number): b
 }
 
 /** May these cards be put down on this pile? */
-function canPutDown(state: SolitaireState, cards: readonly Card[], pile: Pile): boolean {
+export function canPutDown(state: SolitaireState, cards: readonly Card[], pile: Pile): boolean {
   const rules = rulesOf(state.config);
   const [first] = cards;
   const top = topCard(pile);

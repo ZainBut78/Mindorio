@@ -1,23 +1,29 @@
-import { describe, expect, it } from 'vitest';
 import { checkEngineContract } from '@mindorio/core/testing';
-import { DEFAULT_CONFIG, ENGINE_STATUS, solitaireEngine } from './index';
+import { describe, expect, it } from 'vitest';
+import { ALL_CONFIGS } from './fixtures';
+import { ENGINE_STATUS, solitaireEngine } from './index';
 
 describe('@mindorio/engine-solitaire', () => {
-  it('honours the GameEngine contract (determinism, immutability, serialisation, random games)', () => {
-    const { violations, report } = checkEngineContract({
-      engine: solitaireEngine,
-      config: DEFAULT_CONFIG,
-      games: 200,
-      // invalidMove: { kind: '…' },  // add one once you have real move kinds
-    });
-    expect(violations).toEqual([]);
-    expect(report.games).toBe(200);
-  });
+  it.each(ALL_CONFIGS)(
+    '%s honours the GameEngine contract',
+    (_, config) => {
+      const { violations, report } = checkEngineContract({
+        engine: solitaireEngine,
+        config,
+        games: 25,
+        maxMoves: 120,
+        // Random moves can turn the stock over, or move a card back and forth, without an end.
+        canGoOnForever: true,
+        invalidMove: { kind: 'cards', from: 0, to: 0, count: 1 },
+      });
+      expect(violations).toEqual([]);
+      expect(report.games).toBe(25);
+    },
+    30_000,
+  );
 
-  it('exposes its engine id and status', () => {
+  it('exposes its engine id and is ready', () => {
     expect(solitaireEngine.id).toBe('solitaire');
-    expect(['skeleton', 'ready']).toContain(ENGINE_STATUS);
+    expect(ENGINE_STATUS).toBe('ready');
   });
-
-  // TODO(engine owner): one test per rule — see ENGINE_GUIDE.md ("100% of the rules are covered").
 });

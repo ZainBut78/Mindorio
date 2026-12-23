@@ -10,6 +10,11 @@ export interface ContractOptions<Config, State, Move> {
   games?: number;
   /** Safety cap per random game (default 2000 moves). */
   maxMoves?: number;
+  /**
+   * Set to true when random moves can go on forever (Klondike has unlimited passes through the
+   * stock). A game that reaches `maxMoves` is then simply stopped and is not a violation.
+   */
+  canGoOnForever?: boolean;
   /** An obviously invalid move, to check `apply` throws `IllegalMoveError` (skip when none exists). */
   invalidMove?: Move;
 }
@@ -165,7 +170,7 @@ export function checkEngineContract<Config, State, Move>(
     else if (engine.isLost?.(state) === true) report.lost += 1;
     else {
       report.stuck += 1;
-      if (moves >= maxMoves)
+      if (moves >= maxMoves && !opts.canGoOnForever)
         fail(`game ${g}: did not finish within ${maxMoves} moves (infinite game?)`);
     }
   }

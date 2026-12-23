@@ -246,6 +246,18 @@ describe('engine contract harness (dummy counter engine)', () => {
     expect(report.won).toBe(200);
   });
 
+  it('reports a game without an end, unless the engine is allowed to go on forever', () => {
+    const endless: typeof counterEngine = {
+      ...counterEngine,
+      apply: (state) => ({ ...state }),
+    };
+    const options = { engine: endless, config: {}, games: 3, maxMoves: 20 };
+    expect(checkEngineContract(options).violations.join()).toMatch(/did not finish/);
+    const allowed = checkEngineContract({ ...options, canGoOnForever: true });
+    expect(allowed.violations).toEqual([]);
+    expect(allowed.report.stuck).toBe(3);
+  });
+
   it('catches mutation, non-determinism and a missing throw', () => {
     let n = 0;
     const bad: typeof counterEngine = {
