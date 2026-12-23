@@ -10,7 +10,7 @@ export async function SisterPages({
   locale,
 }: {
   current: RouteEntry;
-  engineId: 'solitaire' | 'sudoku' | 'wordsearch';
+  engineId: 'solitaire' | 'sudoku' | 'wordsearch' | 'typing';
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: engineId });

@@ -15,6 +15,10 @@ import { wordLists } from '@mindorio/engine-wordsearch/words';
 import { wordSearchConfigFor } from './wordsearch/config';
 import { getWordSearchLabels } from './wordsearch/labels';
 import { WordSearchIsland } from './wordsearch/WordSearchIsland';
+import { typingTexts } from '@mindorio/engine-typing/texts';
+import { getTypingLabels } from './typing/labels';
+import { LessonsIsland } from './typing/LessonsIsland';
+import { TypingIsland } from './typing/TypingIsland';
 
 /**
  * Picks the client island for a registry entry (by `entry.engine.id` + config) and hands it its
@@ -64,6 +68,17 @@ export async function renderGameIsland(entry: RouteEntry, locale: Locale): Promi
           largeLetters={engine.config['largeLetters'] === true}
           labels={labels}
           text={await getWordSearchLabels(locale)}
+        />
+      );
+    case 'typing':
+      if (engine.config['mode'] === 'lessons')
+        return <LessonsIsland labels={labels} text={await getTypingLabels(locale)} />;
+      return (
+        <TypingIsland
+          language={locale}
+          texts={typingTexts(locale)}
+          labels={labels}
+          text={await getTypingLabels(locale)}
         />
       );
     default:

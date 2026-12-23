@@ -7,7 +7,7 @@ import { ToolIcon, type ToolIconName } from './ToolIcon';
 import type { GameLabels, GameLink } from './types';
 import type { GameSession } from './useGameSession';
 
-function formatTime(ms: number): string {
+export function formatTime(ms: number): string {
   const total = Math.floor(ms / 1000);
   const m = Math.floor(total / 60);
   const s = total % 60;
@@ -121,6 +121,24 @@ function pickNextGames({ sameFamily, otherFamilies }: GameLabels, seed: number):
   return [first, random.pick(otherFamilies.filter((link) => link !== first))];
 }
 
+/** "Try next" with two other games. The seed decides which ones. */
+export function NextGames({ labels, seed }: { labels: GameLabels; seed: number }) {
+  return (
+    <nav aria-label={labels.tryNext} className="flex flex-wrap items-center justify-center gap-x-4">
+      <span aria-hidden="true">{labels.tryNext}:</span>
+      {pickNextGames(labels, seed).map(({ name, href }) => (
+        <a
+          key={href}
+          href={href}
+          className="inline-flex min-h-[2.75rem] items-center font-semibold text-gold-light underline"
+        >
+          {name}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 /** What the player sees over the board when the game is over. */
 function EndScreen<State, Move>({
   session,
@@ -131,8 +149,6 @@ function EndScreen<State, Move>({
   labels: GameLabels;
   info: ReactNode;
 }) {
-  // The playing time is the seed: it is different after every game.
-  const nextGames = pickNextGames(labels, session.elapsedMs);
   const numbers = [
     [labels.time, formatTime(session.elapsedMs)],
     [labels.moves, session.moves],
@@ -158,21 +174,8 @@ function EndScreen<State, Move>({
       <Button variant="gold" onClick={() => session.newGame()}>
         {labels.playAgain}
       </Button>
-      <nav
-        aria-label={labels.tryNext}
-        className="flex flex-wrap items-center justify-center gap-x-4"
-      >
-        <span aria-hidden="true">{labels.tryNext}:</span>
-        {nextGames.map(({ name, href }) => (
-          <a
-            key={href}
-            href={href}
-            className="inline-flex min-h-[2.75rem] items-center font-semibold text-gold-light underline"
-          >
-            {name}
-          </a>
-        ))}
-      </nav>
+      {/* The playing time is the seed: it is different after every game. */}
+      <NextGames labels={labels} seed={session.elapsedMs} />
     </div>
   );
 }

@@ -5,12 +5,9 @@ import { useStore } from 'zustand';
 import {
   createGameShell,
   dailyChallenge,
-  recordActivity,
   storageGetJSON,
   storageRemove,
   storageSetJSON,
-  STORAGE_PREFIX,
-  STREAK_KEY,
   type DailyChallenge,
   type Difficulty,
   type EngineId,
@@ -19,6 +16,7 @@ import {
   type Seed,
   type ShellStatus,
 } from '@mindorio/core';
+import { countForStreak } from './countForStreak';
 
 /** Saved game, one per page id. Versioned so a format change simply discards old saves. */
 interface SavedGame {
@@ -52,7 +50,7 @@ const resultKey = (gameId: string, daily: boolean): string =>
 const isDailyPage = (): boolean => new URLSearchParams(window.location.search).get('daily') === '1';
 
 /** A fresh non-deterministic seed (browser only; engines themselves never touch randomness sources). */
-function freshSeed(): number {
+export function freshSeed(): number {
   const buf = new Uint32Array(1);
   crypto.getRandomValues(buf);
   return buf[0] ?? 1;
@@ -238,10 +236,7 @@ export function useGameSession<Config, State, Move>({
         finishedAt: new Date().toISOString(),
       };
       storageSetJSON(resultKey(gameId, daily !== null), result);
-      // Any finished game counts toward the daily streak, won or lost.
-      recordActivity();
-      // Browsers send this event only to other tabs. The streak panel on this page needs it too.
-      window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_PREFIX + STREAK_KEY }));
+      countForStreak();
       clearSave();
     },
     [engine, shell, gameId, difficulty, daily, clearSave],
