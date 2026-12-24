@@ -2,11 +2,16 @@ import type { ReactNode } from 'react';
 import type { Locale } from '@mindorio/core';
 import type { RouteEntry } from '@mindorio/content';
 import { DEFAULT_CONFIG } from '@mindorio/engine-lines';
-import { LinesIsland } from './lines/LinesIsland';
+import {
+  LessonsIsland,
+  LinesIsland,
+  SolitaireIsland,
+  SudokuIsland,
+  TypingIsland,
+  WordSearchIsland,
+} from './islands';
 import { solitaireConfigFor } from './solitaire/config';
 import { getSolitaireLabels } from './solitaire/labels';
-import { SolitaireIsland } from './solitaire/SolitaireIsland';
-import { SudokuIsland } from './sudoku/SudokuIsland';
 import { getSudokuLabels } from './sudoku/labels';
 import { sudokuConfigFor } from './sudoku/config';
 import { getLinesLabels } from './lines/labels';
@@ -14,15 +19,12 @@ import { getGameLabels } from './labels';
 import { wordLists } from '@mindorio/engine-wordsearch/words';
 import { wordSearchConfigFor } from './wordsearch/config';
 import { getWordSearchLabels } from './wordsearch/labels';
-import { WordSearchIsland } from './wordsearch/WordSearchIsland';
 import { typingTexts } from '@mindorio/engine-typing/texts';
 import { getTypingLabels } from './typing/labels';
-import { LessonsIsland } from './typing/LessonsIsland';
-import { TypingIsland } from './typing/TypingIsland';
 
 /**
  * Picks the client island for a registry entry (by `entry.engine.id` + config) and hands it its
- * server-built labels. ADD YOUR GAME HERE: one branch per island, e.g.
+ * server-built labels. ADD YOUR GAME HERE and in islands.tsx: one branch per island, e.g.
  *   case 'sudoku': return <SudokuIsland gameId={entry.id} config={config} labels={labels} />;
  * Returns null for entries that have no island yet; the page then shows only its SEO text.
  */

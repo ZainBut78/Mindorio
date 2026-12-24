@@ -6,7 +6,7 @@ export interface BreadcrumbItem {
   href: string;
 }
 
-/** On phones the trail stays on one line, so that it never pushes a game down. A long name is cut. */
+/** On phones the trail ends before the current page: its name is the heading right below. */
 export function Breadcrumbs({ items, label }: { items: BreadcrumbItem[]; label: string }) {
   return (
     <nav aria-label={label} className="-mb-3 sm:mb-0">
@@ -17,12 +17,12 @@ export function Breadcrumbs({ items, label }: { items: BreadcrumbItem[]; label: 
             <Fragment key={item.href}>
               <li
                 className={cn(
-                  'inline-flex min-h-[2.75rem] items-center',
-                  last ? 'min-w-0' : 'shrink-0',
+                  'min-h-[2.75rem] items-center',
+                  last ? 'hidden sm:inline-flex' : 'inline-flex',
                 )}
               >
                 {last ? (
-                  <span aria-current="page" className="truncate text-text">
+                  <span aria-current="page" className="text-text">
                     {item.name}
                   </span>
                 ) : (
@@ -32,7 +32,10 @@ export function Breadcrumbs({ items, label }: { items: BreadcrumbItem[]; label: 
                 )}
               </li>
               {!last && (
-                <li aria-hidden="true" className="text-faint">
+                <li
+                  aria-hidden="true"
+                  className={cn('text-faint', i === items.length - 2 && 'hidden sm:block')}
+                >
                   /
                 </li>
               )}

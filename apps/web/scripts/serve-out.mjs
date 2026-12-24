@@ -1,9 +1,10 @@
 // Tiny static server for ./out that behaves like Cloudflare Pages: directory index.html,
-// trailing-slash redirects, `_redirects` (exact rules) and `_headers` (path rules incl. trailing /*).
+// trailing-slash redirects, gzip, `_redirects` (exact rules) and `_headers` (path rules incl. trailing /*).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../out');
 const port = Number(process.env.PORT ?? 4173);
@@ -100,9 +101,13 @@ createServer(async (req, res) => {
   }
   try {
     if (!r?.file) throw new Error('not found');
-    const body = await readFile(r.file);
+    const type = MIME[path.extname(r.file)] ?? 'application/octet-stream';
+    const zip = /text|json|xml/.test(type) && /gzip/.test(req.headers['accept-encoding'] ?? '');
+    const file = await readFile(r.file);
+    const body = zip ? gzipSync(file) : file;
     res.writeHead(200, {
-      'Content-Type': MIME[path.extname(r.file)] ?? 'application/octet-stream',
+      'Content-Type': type,
+      ...(zip ? { 'Content-Encoding': 'gzip' } : {}),
       ...extra,
     });
     return res.end(req.method === 'HEAD' ? undefined : body);

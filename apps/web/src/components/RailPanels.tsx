@@ -1,4 +1,3 @@
-import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@mindorio/core';
 import { hasPage } from '@mindorio/content';
@@ -40,12 +39,7 @@ export async function SiteRail({ locale }: { locale: Locale }) {
       </Panel>
       <Panel className="flex flex-col gap-2 p-5">
         <Label>{t('streakTitle')}</Label>
-        <NextIntlClientProvider
-          locale={locale}
-          messages={{ home: { streakDays: t.raw('streakDays'), streakZero: t.raw('streakZero') } }}
-        >
-          <StreakCounter />
-        </NextIntlClientProvider>
+        <StreakCounter locale={locale} startText={t('streakZero')} />
         <div className="text-[0.8125rem] text-muted">{t('streakNote')}</div>
       </Panel>
       <Panel className="flex flex-col gap-1 p-5">

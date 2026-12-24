@@ -25,7 +25,7 @@ import { readBest, saveBest } from './saved';
 import { TypingBox } from './TypingBox';
 import { TypingFrame } from './TypingFrame';
 import { useKeyboardChoice } from './useKeyboardChoice';
-import { useTyping } from './useTyping';
+import { FIRST_SEED, useTyping } from './useTyping';
 
 const MODES: readonly TypingMode[] = ['text', 'words'];
 const LAYOUT_NAMES = { 'tr-q': 'Q', 'tr-f': 'F' };
@@ -71,19 +71,21 @@ export function TypingIsland({
     countForStreak();
   }
 
-  function start(newMode = mode, newSeconds = seconds): void {
+  function start(newMode = mode, newSeconds = seconds, seed?: number): void {
     setMode(newMode);
     setSeconds(newSeconds);
     setBest(readBest(language, newSeconds));
-    session.start(configFor(newMode, newSeconds));
+    session.start(configFor(newMode, newSeconds), seed);
   }
 
-  // The first real text, after mount. Runs once: a new render must not end a test.
+  // The first test, after mount. Runs once: a new render must not end a test.
+  // New visitors keep the text that they already see. Others get a new one.
   const hasStarted = useRef(false);
   useEffect(() => {
     if (hasStarted.current) return;
     hasStarted.current = true;
-    start();
+    const isNewVisitor = readBest(language, seconds) === 0;
+    start(mode, seconds, isNewVisitor ? FIRST_SEED : undefined);
   });
 
   /** On phones the keyboard covers half of the screen, so the time and the text go to the top. */
@@ -151,7 +153,8 @@ export function TypingIsland({
     return (
       <>
         <TypingBox
-          key={session.attempt}
+          // The first test uses the box that is already on the screen. Later ones get an empty box.
+          key={Math.max(session.attempt, 1)}
           text={state.text}
           typed={state.typed}
           // Not when the page opens: that would open the keyboard of a phone.

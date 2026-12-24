@@ -56,7 +56,6 @@
     "todayKiller": "Killer Sudoku · Médio",
     "todayRiddle": "Charada do dia",
     "streakTitle": "Sua sequência",
-    "streakDays": "{days, plural, one {# dia} other {# dias}}",
     "streakNote": "Salva neste dispositivo. Sem conta.",
     "faq": "Perguntas frequentes",
     "catQuizTitleLevels": "{count, plural, one {# nível} other {# níveis}} de charadas",

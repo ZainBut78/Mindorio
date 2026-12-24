@@ -1,6 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { expect, test } from './test';
-import { LOCALES, pathOf, registry } from './registry';
+import { allRoutes, LOCALES, pathOf, registry } from './registry';
 
 const BOARD_GAMES = ['game-lines', 'game-sudoku', 'game-sudoku-killer'];
 const entryOf = (id: string) => registry.find((entry) => entry.id === id)!;
@@ -52,3 +52,19 @@ for (const id of BOARD_GAMES) {
     });
   }
 }
+
+test('375px: no page scrolls sideways, with normal and with large text', async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 375, height: 667 });
+  const tooWide = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+  for (const { entry, locale } of allRoutes) {
+    const url = pathOf(entry, locale);
+    await page.goto(url);
+    expect(await tooWide(), url).toBe(false);
+    await page.evaluate(() => document.documentElement.setAttribute('data-large-text', 'true'));
+    expect(await tooWide(), `${url} large text`).toBe(false);
+  }
+});

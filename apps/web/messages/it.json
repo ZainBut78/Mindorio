@@ -56,7 +56,6 @@
     "todayKiller": "Killer Sudoku · Medio",
     "todayRiddle": "Indovinello del giorno",
     "streakTitle": "La tua serie",
-    "streakDays": "{days, plural, one {# giorno} other {# giorni}}",
     "streakNote": "Salvata su questo dispositivo. Nessun account.",
     "faq": "Domande frequenti",
     "catQuizTitleLevels": "{count, plural, one {# livello} other {# livelli}} di indovinelli",

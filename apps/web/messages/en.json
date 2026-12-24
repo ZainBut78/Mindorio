@@ -52,7 +52,6 @@
     "todayKiller": "Killer Sudoku · Medium",
     "todayRiddle": "Riddle of the day",
     "streakTitle": "Your streak",
-    "streakDays": "{days, plural, one {# day} other {# days}}",
     "streakNote": "Saved on this device. No account needed.",
     "faq": "Frequently asked questions",
     "catQuizTitleLevels": "{count, plural, one {# level} other {# levels}} of riddles",

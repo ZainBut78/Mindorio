@@ -8,6 +8,8 @@ import {
 import { freshSeed } from '../shell/useGameSession';
 
 const TICK_MS = 200;
+/** The text that is already in the page when it opens. */
+export const FIRST_SEED = 0;
 
 /** A move without its time: the hook adds the time. */
 export type TypingAction =
@@ -20,8 +22,8 @@ export type TypingAction =
  * the time here. There is no undo, pause or saved game, so `useGameSession` does not fit.
  */
 export function useTyping(firstConfig: TypingConfig, onFinish: (state: TypingState) => void) {
-  // Server and browser start with the same text. After mount a random one takes its place.
-  const [state, setState] = useState(() => typingEngine.create(firstConfig, 0));
+  // Server and browser start with the same text.
+  const [state, setState] = useState(() => typingEngine.create(firstConfig, FIRST_SEED));
   const [hasLeftTab, setHasLeftTab] = useState(false);
   /** Counts the starts. 0 until the page is ready. */
   const [attempt, setAttempt] = useState(0);
@@ -33,8 +35,8 @@ export function useTyping(firstConfig: TypingConfig, onFinish: (state: TypingSta
     setState(next);
   }
 
-  function start(config: TypingConfig): void {
-    show(typingEngine.create(config, freshSeed()));
+  function start(config: TypingConfig, seed = freshSeed()): void {
+    show(typingEngine.create(config, seed));
     setHasLeftTab(false);
     setAttempt((count) => count + 1);
   }

@@ -53,7 +53,7 @@ Set `ENGINE_STATUS = 'ready'` in `engine.ts` when the engine plays a full game.
 2. `apps/web/src/games/<game>/<Game>Island.tsx` (`'use client'`): `useGameSession({ engine, config, gameId })` +
    `<GameFrame>` (toolbar, timer, undo, moves, score, table colour) around your board view. Copy
    `games/lines/LinesIsland.tsx`, the shortest island, as a start.
-3. Register it in `apps/web/src/games/index.tsx`. SEO text, FAQ and JSON-LD stay server-rendered around the island.
+3. Register it in `apps/web/src/games/islands.tsx` (its own download) and `apps/web/src/games/index.tsx`. SEO text, FAQ and JSON-LD stay server-rendered around the island.
 4. Strings: add keys to `apps/web/messages/*.json` and pass them in as props (islands never load message files).
 
 ## Definition of done for an engine PR

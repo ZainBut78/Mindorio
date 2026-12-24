@@ -19,7 +19,7 @@ function Table({ table }: { table: TextTable }) {
       <thead>
         <tr className="border-b border-border-strong text-text">
           {table.head.map((name) => (
-            <th key={name} scope="col" className="py-2 pr-4">
+            <th key={name} scope="col" className="py-2 pr-4 last:pr-0">
               {name}
             </th>
           ))}
@@ -32,7 +32,7 @@ function Table({ table }: { table: TextTable }) {
               {name}
             </th>
             {cells.map((cell) => (
-              <td key={cell} className="py-2 pr-4">
+              <td key={cell} className="py-2 pr-4 last:pr-0">
                 {cell}
               </td>
             ))}

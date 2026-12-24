@@ -56,7 +56,6 @@
     "todayKiller": "Killer Sudoku · Średnie",
     "todayRiddle": "Zagadka dnia",
     "streakTitle": "Twoja seria",
-    "streakDays": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
     "streakNote": "Zapisana na tym urządzeniu. Bez konta.",
     "faq": "Najczęstsze pytania",
     "catQuizTitleLevels": "{count, plural, one {# poziom} few {# poziomy} many {# poziomów} other {# poziomu}} zagadek",
