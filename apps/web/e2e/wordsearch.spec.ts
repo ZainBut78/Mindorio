@@ -400,7 +400,9 @@ test('the home card opens the game, and the pages of a language link to each oth
     for (const from of here) {
       await open(page, from, locale);
       for (const to of here)
-        await expect(page.locator(`main nav a[href="${pathOf(to, locale)}"]`)).toBeVisible();
+        await expect(
+          page.locator(`main nav[aria-label] a[href="${pathOf(to, locale)}"]`),
+        ).toBeVisible();
     }
   }
 });

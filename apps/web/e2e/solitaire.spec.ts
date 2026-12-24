@@ -83,7 +83,9 @@ test.describe('pages', () => {
       for (const from of here) {
         await page.goto(pathOf(from, locale));
         for (const to of here)
-          await expect(page.locator(`main nav a[href="${pathOf(to, locale)}"]`)).toBeVisible();
+          await expect(
+            page.locator(`main nav[aria-label] a[href="${pathOf(to, locale)}"]`),
+          ).toBeVisible();
       }
     }
   });
